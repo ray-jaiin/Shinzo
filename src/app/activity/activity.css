@@ -1,0 +1,54 @@
+.masthead .account:has(.ac-bell){display:flex;align-items:center;gap:6px}
+.masthead .account:has(.ac-bell) .closed{font-size:0;gap:0}
+.shell:has(.ac-bell) .masthead .closed::before{content:"NSUT";font-size:13px;font-weight:750;color:var(--ink)}
+.account:has(.ac-bell) .closed svg{display:none}
+.ac-bell,.activity header a,.activity header button,.ac-dialog header button{display:grid;place-items:center;min-width:44px;min-height:44px;position:relative}
+.ac-bell i,.ac-row i{display:block;width:8px;height:8px;border-radius:50%;background:var(--violet);flex:none}
+.ac-bell i{position:absolute;top:8px;right:10px;box-shadow:0 0 0 2px white}
+.activity,.ac-dialog{overflow-wrap:anywhere}
+.activity header,.ac-tabs,.ac-line,.ac-dialog header,.ac-test{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);background:white;padding:4px var(--g)}
+.activity header,.ac-dialog header{padding:4px 10px}
+.activity header{position:sticky;top:0;z-index:3}
+.activity h1,.ac-dialog h2{flex:1;padding-left:6px}
+.activity header button,.ac-line button,.ac-empty button,.ac-notice button,.ac-testlink,.ac-test button,.ac-test a{font-weight:700;font-size:14px;color:var(--press)}
+.activity header button:has(svg){color:var(--ink)}
+.ac-tabs{padding:0;gap:0}
+.ac-tabs button{flex:1;min-height:48px;font-weight:650;font-size:15px;color:var(--muted);position:relative}
+.ac-tabs [aria-pressed=true]{color:var(--ink);font-weight:750}
+.ac-tabs [aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:24%;width:52%;height:3px;border-radius:3px;background:var(--violet)}
+.ac-line,.ac-line button,.ac-row,.ac-copy>span,.ac-stats p{display:flex;align-items:center;gap:7px}
+.ac-line,.ac-copy>span,.ac-stats p,.ac-test{justify-content:space-between}
+.ac-line{font-size:14px;min-height:52px;flex-wrap:wrap}
+.ac-line button{font-size:13px}
+.ac-row{padding:17px var(--g);width:100%;gap:12px;text-align:left;border-bottom:1px solid var(--line)}
+.ac-row.fresh{background:#fbfaff}
+.ac-row>svg,.ac-copy time{color:var(--muted)}
+.ac-icon{height:40px;width:40px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--tint);color:var(--press);align-self:flex-start}
+.ac-icon svg{width:20px}
+.ac-icon.Scene{background:#e2f6ef;color:#187761}
+.ac-icon.Safety{background:#fff1e3;color:#97491e}
+.ac-copy{flex:1;min-width:0;display:grid;gap:4px}
+.ac-copy>span{font-size:12px;color:var(--press)}
+.ac-copy strong{font-size:15px;font-weight:620}
+.fresh .ac-copy strong{font-weight:750}
+.ac-copy small{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ac-copy em{font-style:normal;font-size:12px;font-weight:650;background:var(--quiet);padding:4px 9px;border-radius:12px;justify-self:start}
+.ac-notice,.ac-test,.ac-testlink{background:var(--tint);font-size:13px;color:var(--press);padding:10px var(--g)}
+.ac-test{padding-block:0}
+.ac-test a,.ac-test button{display:grid;align-items:center;min-height:44px;font-size:13px}
+.ac-testlink{display:block;text-align:center;min-height:44px}
+.ac-empty,.ac-help{display:grid;gap:16px;padding:24px var(--g);font-size:15px}
+.ac-empty{justify-items:center;padding-block:48px;color:var(--muted)}
+.ac-empty svg{color:var(--violet)}
+.ac-outline{border:1px solid var(--line);border-radius:25px;font-weight:650}
+.ac-error{color:var(--error)}
+.ac-stats{padding:0 var(--g) 6px}
+.ac-stats p{font-size:14px;padding:5px 0}
+.ac-line select{background:var(--quiet);border:none;padding:8px;border-radius:12px;min-height:44px}
+.ac-dialog{border:0;border-radius:22px;background:white;color:var(--ink);padding:0;margin:auto;width:min(464px,100%);max-width:100%;max-height:92dvh;overscroll-behavior:contain}
+.ac-dialog::backdrop{background:#19142761}
+.ac-dialog>.fields{padding:16px var(--g) calc(20px + env(safe-area-inset-bottom))}
+.ac-dialog blockquote{margin:0;border-left:3px solid var(--violet);padding:12px;background:var(--quiet);white-space:pre-wrap}
+.ac-dialog img{width:100%;max-height:260px;object-fit:contain}
+@media(max-width:550px){.ac-dialog{margin:auto auto 0;border-radius:22px 22px 0 0}}
+.ac-stats summary{display:flex;align-items:center;justify-content:space-between}.ac-stats[open] summary svg{transform:rotate(90deg)}

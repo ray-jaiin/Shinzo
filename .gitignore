@@ -1,0 +1,26 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+playwright-report/
+supabase/.temp/
+supabase/.branches/
+.vercel/
+*.log
+
+# Local delivery material. Keep typed review imports and all migrations.
+AfterHours-*.cjs
+AfterHours-*.html
+*.zip
+*.dump
+*.bak
+*.pem
+*.key
+/screens/
+/sources/
+/changes/
+/files/
+/backups/
+*.log.*

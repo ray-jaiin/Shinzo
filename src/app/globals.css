@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "./theme.css";
+.campus-art{height:clamp(96px,20vh,180px);background:url("/campus.webp") right 62%/cover;border-radius:14px}
+.pilot-layout>.campus-art{margin:12px var(--g)}
+.welcome{padding-top:6px}
+.welcome h1{margin:14px 0 4px}
+.pilot-entry{margin-top:16px}
+.directory{padding:0 var(--g)}
+.directory a{display:flex;align-items:center;gap:14px;padding:12px 0}
+.directory a svg:last-child{margin-left:auto;color:var(--muted)}
+.diagnostic{display:flex;align-items:center;padding:16px var(--g) 0;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.result{font-size:13px;color:var(--muted)}
+.result[data-state=online]{color:#166449}
+.result[data-state=failed]{color:var(--error)}
+.retry{color:var(--violet);background:var(--tint);font-size:14px}
+.retry:enabled:active{color:white}
+.notice{padding:8px var(--g)}
+.guide{padding-top:0}
+.guide-intro{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.guide-intro h2{font-size:16px;margin-bottom:8px}
+.rv legend{font-weight:700;margin-bottom:10px}
+.rv-outline{border:1px solid var(--line);border-radius:26px}
+.rv-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rv-photo{aspect-ratio:1;width:100%;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.pilot-panel input[type=file]{overflow:hidden;font-size:14px}
+.rv input::file-selector-button{cursor:pointer;font-weight:700;margin-right:8px}
+@media(max-width:480px){.rv-pair:has(input[type=file]){grid-template-columns:minmax(0,1fr)}}
+.install-help{margin:8px var(--g) 16px;border-top:1px solid var(--line)}
+.install-help summary{display:flex;align-items:center;justify-content:flex-start;gap:8px;color:var(--press);min-height:48px}
+.install-help summary svg:last-child{margin-left:auto}
+.install-help[open] summary svg:last-child{transform:rotate(180deg)}
+.install-help>div{display:grid;gap:12px;font-size:15px;padding:0 0 16px}

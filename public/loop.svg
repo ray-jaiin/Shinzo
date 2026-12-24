@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 128 173 136">
+  <defs><linearGradient id="ribbon" x1="18%" y1="0%" x2="76%" y2="100%">
+    <stop stop-color="#ff936c"/><stop offset="1" stop-color="#ec4476"/>
+  </linearGradient><mask id="gap" maskUnits="userSpaceOnUse" x="40" y="120" width="200" height="160">
+    <rect x="40" y="120" width="200" height="160" fill="white"/>
+    <path d="M85 189C113 189 128 225 156 256" stroke="black" stroke-width="21" fill="none"/>
+  </mask></defs>
+  <g fill="none" stroke="url(#ribbon)" stroke-width="14" stroke-linejoin="round">
+    <g mask="url(#gap)"><path d="M144 213C145 185 144 149 158 139C168 131 183 135 184 150C185 170 164 190 144 213Z"/>
+    <path d="M154 225C160 207 176 192 191 193C205 194 211 205 211 220V256" stroke-linecap="round"/>
+</g>
+    <path d="M125 231C113 244 101 256 85 256C44 256 44 189 85 189C113 189 128 225 156 256" stroke-linecap="round"/>
+  </g>
+</svg>

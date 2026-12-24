@@ -1,0 +1,54 @@
+import { test, expect } from "@playwright/test";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { existsSync } from "node:fs";
+const preview=resolve("AfterHours-Review.html");
+test.skip(!existsSync(preview), "Run node review/build.cjs before offline preview tests");
+for(const width of [320,390,430,768,1440]){
+  test("offline design review at "+width,async({page},info)=>{
+    await page.setViewportSize({width,height:844});
+    const external:string[]=[];
+    page.on("request",r=>{if(/^https?:/.test(r.url()))external.push(r.url())});
+    await page.goto(pathToFileURL(preview).href);
+    const b=(name:string)=>page.getByRole("button",{name,exact:true}).first();
+    const tab=(name:string)=>page.getByRole("link",{name,exact:true});
+    const capture=async(name:string)=>{
+      await page.evaluate(()=>document.fonts.ready.then(()=>true));
+      expect(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll("main,nav a")].every(e=>e.scrollWidth<=e.clientWidth+1))).toBe(true);
+      await page.screenshot({path:info.outputPath(name+".png")});
+    };
+    await expect(tab("Wall")).toHaveAttribute("aria-current","page");
+    await capture("wall");
+    await b("Upvote").click();
+    await expect(b("Upvote")).toHaveAttribute("aria-pressed","true");
+    await b("Polls").click();
+    await b("Cold coffee after 5").click();
+    await b("24 replies").click();
+    await page.goBack();
+    await expect(b("Polls")).toHaveAttribute("aria-pressed","true");
+    await b("New post").click();
+    await expect(b("Post")).toBeDisabled();
+    await capture("composer");
+    await b("Close").click();
+    await tab("Scene").click();
+    await b("Yes · 12").click();
+    await expect(b("Yes · 13")).toBeVisible();
+    await b("No · 3").click();
+    await expect(b("Yes · 12")).toBeVisible();
+    await b("No · 4").click();
+    await capture("scene");
+    await tab("Rendezvous").click();
+    await capture("discovery");
+    await b("Matches").click();
+    await b("Back").click();
+    await b("Like").click();
+    await b("Message").click();
+    await page.getByLabel("Message",{exact:true}).fill("Free at 5?");
+    await b("Send").click();
+    await expect(page.getByText("Free at 5?",{exact:false})).toBeVisible();
+    await capture("chat");
+    await tab("Profile").click();
+    await capture("profile");
+    expect(external).toEqual([]);
+  });
+}
