@@ -73,6 +73,7 @@ export function SceneView({client}:{client:SceneClient}){
  }
  useEffect(()=>{
   function restore(){
+   if(location.protocol!=="file:" && location.pathname!=="/events")return;
    const id=new URLSearchParams(location.search).get("event")??"";
    const index=history.state?.scTab??0;filter(index);say("");navigate(id,id?0:history.state?.scTop??0);
   }

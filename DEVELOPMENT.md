@@ -284,3 +284,16 @@ Laptop sign-in reported working. iPhone Chrome and Safari failed. Send origin on
 
 ## M13G — iPhone Home Screen navigation
 Request the existing same-origin manifest with credentials behind the private pilot. Keep root scope and launch URL. No auth, environment or database changes. Pending real iPhone reinstall and navigation checks.
+
+## 25 December 2026 · M13H · iPhone navigation and private pilot checks
+
+Baseline is the founder's M13G update on main, following M13F 95de155. Laptop and phone sign-in reported working. The M13G manifest change alone did not resolve the iPhone close button returning to Rendezvous. Founder requested a combined fix and testing pass. This checkpoint requires physical device acceptance before any wider pilot.
+
+- Keep the current document across ordinary campus links, profile, sign-in continuation, launch, notifications, moderation links and the logo. Preserve true links for modified clicks, direct entry and no-script fallback. Server checks and per-page data reads still apply. No page prefetch or offline store of student data. Failed offline taps offer explicit navigation retry only.
+- Pilot details opens from the header on the gated site. It shows M13H, current display mode and a local page-change count. It stores and sends no diagnostic information. Reopening the document resets the count. Signing out deliberately clears the current document. Avoid duplicate redirects from the same tab's sign-out notification.
+- Changed src/app/{layout.tsx,page.tsx,globals.css,account/account.tsx,activity/activity.tsx,events/scene.tsx,wall/wall.tsx}, src/components/{navigation.tsx,private-view.ts}, src/lib/destination.ts, DEVELOPMENT.md and TEST-REPORT.md.
+- Added src/components/{app-shell.tsx,route-context.ts}, e2e/shell.spec.ts and tests/shell.test.mjs.
+- No database, grant, auth provider, registration, environment, hosting plan, package or Render startup changes. Read-only staging review found an owner/pilot expiry of 30 December 2027 at 12:52 IST, superseding the 2026 date in earlier notes. Reason for the difference is unverified. Confirm it was intended before expansion.
+- Local Windows order from the main folder with server stopped: node .\AfterHours-M13H.cjs prepare, then git push only after M13H READY. Prepare checks file versions, creates a sibling backup, installs, runs npm run check and the owner gate self-test, then commits only the 16 listed paths. No automatic push. With auto-deploy off, manually deploy the matching commit on the existing Render Free service. Do not run migrations.
+- To undo before committing, use node .\AfterHours-M13H.cjs rollback with no later edits. This restores local files only. For a committed release, revert the specific M13H commit on a clean branch, check, push and deploy that revert. For a hosting failure use the previous working protected Render deployment. Keep the gate enabled.
+- On the phone, close open browser overlays and relaunch from the existing Home Screen icon. Check App details, all four tabs, profile, bell, deep links, keyboard, rotation, offline retry and return after sign-out. Check admin is denied when signed out. Keep the app private. Multiple-account testing, independent review, retention and public onboarding require separate decisions.

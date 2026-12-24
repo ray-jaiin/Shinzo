@@ -30,3 +30,17 @@
 .install-help summary svg:last-child{margin-left:auto}
 .install-help[open] summary svg:last-child{transform:rotate(180deg)}
 .install-help>div{display:grid;gap:12px;font-size:15px;padding:0 0 16px}
+
+/* The phone shell owns the safe areas, including the notch in landscape. */
+.shell{position:relative;padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+.shell[data-routing=pending] .masthead{box-shadow:inset 0 -2px var(--violet)}
+.dock a:active,.pilot-info:active{background:var(--tint);color:var(--press)}
+.pilot-info{min-width:44px;justify-content:center;border-radius:14px}
+.pilot-details{margin:auto;padding:16px 20px 22px;max-height:80dvh;width:min(354px,calc(100% - 32px));border:0;border-radius:22px;background:white;color:var(--ink);box-shadow:0 16px 60px #19142a25}
+.pilot-details::backdrop{background:#19142a66}
+.pilot-details header,.pilot-details dl>div,.route-retry{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pilot-details button,.route-retry button{display:grid;place-items:center;min-width:44px;color:var(--press);font-weight:750}
+.pilot-details dl>div{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pilot-details dd{margin:0;font-weight:750;color:var(--press)}
+.pilot-details p{margin-top:16px;font-size:14px;line-height:1.5;color:var(--muted)}
+.route-retry{position:absolute;z-index:8;inset-inline:calc(var(--g) + env(safe-area-inset-left)) calc(var(--g) + env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));background:white;box-shadow:0 4px 25px #19142a24;border:1px solid var(--line);padding:8px 8px 8px 16px;border-radius:18px;font-size:14px}

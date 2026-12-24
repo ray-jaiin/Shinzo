@@ -4,6 +4,6 @@ import { TabBar } from "./experiences";
 
 export function Navigation() {
   const page = usePathname().slice(1);
-  // Full navigations let the server recheck private routes on each visit.
+  // AppShell handles ordinary taps. Private data still requires a server check.
   return <TabBar current={page==="account"?"profile":page}/>;
 }

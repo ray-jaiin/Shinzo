@@ -1,0 +1,103 @@
+"use client";
+import {useCallback,useContext,useEffect,useRef,useState,useTransition,type MouseEvent,type ReactNode} from "react";
+import {usePathname,useRouter} from "next/navigation";
+import {LockKeyhole, X} from "lucide-react";
+import {campusPath} from "@/lib/destination";
+import {RouteContext,type OpenPage} from "./route-context";
+
+export function AppShell({children}:{children:ReactNode}){
+  const router=useRouter();
+  const pathname=usePathname();
+  const [pending,start]=useTransition();
+  const [retry,setRetry]=useState<{path:string;replace:boolean}>();
+  useEffect(()=>{setRetry(undefined)},[pathname]);
+
+  const open=useCallback<OpenPage>((path,replace=false)=>{
+    if(!campusPath(path))return;
+    if(navigator.onLine===false){
+      setRetry({path,replace});
+      return;
+    }
+    setRetry(undefined);
+    start(()=>{
+      if(path===location.pathname+location.search){
+        document.querySelector("main")?.scrollTo(0,0);
+        router.refresh();
+      }else if(replace)router.replace(path);
+      else router.push(path);
+    });
+  },[router]);
+
+  // Keep ordinary taps inside this document, including links in the
+  // notification portal. Keep real hrefs, modified clicks and native fallback.
+  function follow(event:MouseEvent<HTMLDivElement>){
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||
+       event.shiftKey||event.altKey||!(event.target instanceof Element))return;
+    const link=event.target.closest<HTMLAnchorElement>("a[href]");
+    if(!link||link.target||link.hasAttribute("download")||link.relList.contains("external"))return;
+    const path=link.getAttribute("href")||"";
+    if(link.origin!==location.origin||!campusPath(path))return;
+    event.preventDefault();
+    open(path,path.startsWith("/account?entry=login"));
+  }
+  return <RouteContext.Provider value={open}>
+    <div className="shell" onClick={follow} data-routing={pending?"pending":"ready"}>
+      {children}
+      {retry&&<div className="route-retry" role="alert">
+        <span>You’re offline. Reconnect to open this page.</span>
+        <button onClick={()=>open(retry.path,retry.replace)}>Retry</button>
+        <button aria-label="Dismiss" onClick={()=>setRetry(undefined)}><X size={18}/></button>
+      </div>}
+    </div>
+  </RouteContext.Provider>;
+}
+
+// Let the installed app establish its first document before following the
+// existing account check. The server still decides profile, Wall, or sign-in.
+export function Resume(){
+  const open=useContext(RouteContext);
+  const started=useRef(false);
+  useEffect(()=>{
+    if(open&&!started.current){started.current=true;open("/account?entry=login",true)}
+  },[open]);
+  return <section className="pilot-panel">
+    <p role="status">Checking your session…</p>
+    <a className="pilot-entry" href="/account?entry=login">Continue</a>
+  </section>;
+}
+
+export function PilotInfo(){
+  const dialog=useRef<HTMLDialogElement>(null);
+  const path=usePathname();
+  const previous=useRef(path);
+  const [changes,count]=useState(0);
+  const [installed,setInstalled]=useState(false);
+  useEffect(()=>{
+    if(path!==previous.current){
+      previous.current=path;
+      count(n=>n+1);
+      dialog.current?.close();
+    }
+  },[path]);
+  function show(){
+    setInstalled(matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & {standalone?:boolean}).standalone===true);
+    dialog.current?.showModal();
+  }
+  return <>
+    <button className="closed pilot-info" aria-label="Private pilot · App details" aria-haspopup="dialog" onClick={show}>
+      <LockKeyhole aria-hidden size={15}/>Private pilot
+    </button>
+    <dialog ref={dialog} className="pilot-details" aria-labelledby="pilot-title">
+      <header><h2 id="pilot-title">App details</h2>
+        <button aria-label="Close app details" onClick={()=>dialog.current?.close()}><X size={20}/></button>
+      </header>
+      <dl>
+        <div><dt>Release</dt><dd>M13H</dd></div>
+        <div><dt>Opened in</dt><dd>{installed?"Home Screen":"Browser"}</dd></div>
+        <div><dt>Page changes since load</dt><dd>{changes}</dd></div>
+      </dl>
+      <p>{installed?"Switch tabs and check this count again. It resets on a full reload.":"For a full-screen view on iPhone, open the AfterHours icon on your Home Screen."}</p>
+    </dialog>
+  </>;
+}

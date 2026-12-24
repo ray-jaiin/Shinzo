@@ -1,5 +1,7 @@
 "use client";
-import {useEffect,useRef,useState,type ReactNode} from "react";
+import {RouteContext} from "@/components/route-context";
+import {destination} from "@/lib/destination";
+import {useContext,useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,Bell,CalendarDays,CheckCheck,ChevronRight,Flag,LifeBuoy,MessageCircle,ShieldCheck,X} from "lucide-react";
 import {usePrivateView} from "@/components/private-view";
 import {call,AccessError,type Call,type Report,type ResponseData,type Notice} from "./client";
@@ -20,6 +22,7 @@ function Dialog({title,close,children}:{title:string;close:()=>void;children:Rea
 }
 export default function Activity({client=call,help=false,test=false,onExit,admin=false}:{client?:Call;help?:boolean;test?:boolean;onExit?:()=>void;admin?:boolean}){
  usePrivateView();
+ const navigate=useContext(RouteContext);
  const [home,set]=useState<ResponseData>(),[queue,list]=useState<ResponseData>(),[view,go]=useState(onExit?"queue":help?"help":"home");
  const [item,pick]=useState<Report>(),[attachment,show]=useState<ResponseData>(),[sample,inspect]=useState<Notice>();
  const [section,filter]=useState("All"),[kind,category]=useState("All reports");
@@ -80,7 +83,7 @@ export default function Activity({client=call,help=false,test=false,onExit,admin
   set({...home,items:items.map(i=>i.id===n.id?{...i,seen:true}:i)});
   if(n.category==="Safety"){tab("help");return}
   if(test)inspect(n);
-  else if(/^\/(wall\?post|events\?event)=[a-f0-9-]+$/.test(n.link))location.assign(n.link);
+  else if(destination(n.link))navigate?.(n.link);
  });
  const tabs=(names:string[])=> <div className="ac-tabs">{names.map((name,i)=><button key={name}
    aria-pressed={section===(i?name:"All")} onClick={()=>filter(i?name:"All")}>{name}{desk&&!i?" · "+pending:!desk&&i&&unread?" · "+unread:""}</button>)}</div>;

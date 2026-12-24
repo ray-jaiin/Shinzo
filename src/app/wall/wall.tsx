@@ -70,6 +70,7 @@ export function WallView({client}:{client:WallClient}){
  }
  useEffect(()=>{
   function restore(){
+   if(location.protocol!=="file:" && location.pathname!=="/wall")return;
    const id=new URLSearchParams(location.search).get("post")||"";
    count.current=history.state?.wallLimit||25;more(count.current);
    move(id,history.state?.wallTab||0,id?0:history.state?.wallY||0);

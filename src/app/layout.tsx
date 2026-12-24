@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { settings } from "@/lib/server/settings";
 import { Brand } from "@/components/brand";
-import Link from "next/link";
+import { AppShell, PilotInfo } from "@/components/app-shell";
 import { LockKeyhole } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { OfflineSupport } from "@/components/install";
@@ -23,13 +23,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html lang="en">
       <head><link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" /></head>
       <body>
-        <div className="shell">
+        <AppShell>
           <header className="masthead">
-            <Link href="/" className="wordmark" aria-label="AfterHours home">
+            <a href="/" className="wordmark" aria-label="AfterHours home">
               <Brand />
-            </Link>
+            </a>
             <div className="account">
-              <span className="closed"><LockKeyhole aria-hidden size={15}/>{settings() ? "Private pilot" : "Registration closed"}</span>
+              {settings() ? <PilotInfo/> : <span className="closed"><LockKeyhole aria-hidden size={15}/>Registration closed</span>}
 
             </div>
           </header>
@@ -37,7 +37,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           {children}
           <Navigation />
           <OfflineSupport />
-        </div>
+        </AppShell>
       </body>
     </html>
   );

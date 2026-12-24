@@ -1,7 +1,8 @@
 "use client";
 import {requestJSON} from "@/lib/private-request";
 import {withDestination} from "@/lib/destination";
-import { useEffect, useRef, useState } from "react";
+import { RouteContext } from "@/components/route-context";
+import { useContext, useEffect, useRef, useState } from "react";
 import { notifySignOut, usePrivateView } from "@/components/private-view";
 import { BadgeCheck, Camera, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,7 @@ async function api(path: string, options?: RequestInit, next="") {
 }
 export default function Account({next=""}:{next?:string}) {
   usePrivateView();
+  const navigate=useContext(RouteContext);
   const [p,set] = useState<Profile>(emptyProfile);
   const [topics,setTopics] = useState("");
   const [year,setYear] = useState(0);
@@ -63,7 +65,8 @@ export default function Account({next=""}:{next?:string}) {
         body:JSON.stringify({...p,complete,interests:topics.split(",").map(t=>t.trim()).filter(Boolean)})},next);
       set(data.profile);setTopics(data.profile.interests.join(", "));
       if (!draft && !p.complete && step===2 && data.profile.complete) {
-        window.location.replace(next||"/wall");
+        if(navigate)navigate(next||"/wall",true);
+        else window.location.replace(next||"/wall");
         return;
       }
       if(!draft) go(step+1);
