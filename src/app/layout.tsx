@@ -21,6 +21,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   await connection();
   return (
     <html lang="en">
+      <head><link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" /></head>
       <body>
         <div className="shell">
           <header className="masthead">

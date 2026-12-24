@@ -4,6 +4,7 @@ import sharp from "sharp";
 test("home screen manifest, icons and responsive installation help",async({page,request})=>{
   await page.goto("/?launch=1");
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href","/manifest.webmanifest");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("crossorigin","use-credentials");
   const manifest=await (await request.get("/manifest.webmanifest")).json();
   expect(manifest.start_url).toBe("/?launch=1");
   expect(manifest.display).toBe("standalone");

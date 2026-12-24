@@ -1,6 +1,6 @@
 import type {MetadataRoute} from "next";
 
-export default function manifest():MetadataRoute.Manifest {
+function manifest():MetadataRoute.Manifest {
   return {
     id:"/", name:"AfterHours", short_name:"AfterHours",
     description:"Meet, make plans and join conversations on campus.",
@@ -12,4 +12,9 @@ export default function manifest():MetadataRoute.Manifest {
       {src:"/afterhours-maskable.png",sizes:"512x512",type:"image/png",purpose:"maskable"}
     ]
   };
+}
+
+export const dynamic="force-static";
+export function GET(){
+  return Response.json(manifest(),{headers:{"Content-Type":"application/manifest+json"}});
 }
