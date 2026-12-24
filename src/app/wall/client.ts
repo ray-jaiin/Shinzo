@@ -6,7 +6,7 @@ export const live:WallClient={
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
   try{
    const response=await fetch("/api/wall"+(id?"?post="+encodeURIComponent(id):""),{
-    mode:"same-origin",cache:"no-store",signal:controller.signal});
+    mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error",cache:"no-store",signal:controller.signal});
    const data=await response.json();
    if(!response.ok)throw new WallError(data.error,response.status);
    return data;

@@ -6,7 +6,7 @@ async function request(path:string,data?:Input,file?:File){
   const form=new FormData();
   if(data)form.set("data",JSON.stringify(data));
   if(file)form.set("cover",file);
-  const r=await fetch("/api/scene"+path,{method:data?"POST":"GET",body:data?form:undefined,signal:stop.signal,cache:"no-store",mode:"same-origin"});
+  const r=await fetch("/api/scene"+path,{method:data?"POST":"GET",body:data?form:undefined,signal:stop.signal,cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error"});
   const out=await r.json();
   if(!r.ok)throw new SceneError(out.error,r.status);
   return out;

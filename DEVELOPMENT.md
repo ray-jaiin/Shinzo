@@ -277,3 +277,7 @@ Ten changed paths for the incremental installer
 - TEST-REPORT.md
 
 Next checkpoint is the founder's laptop /admin check and authorised read-only reconciliation of eligibility and grants. No staff renewal or wider access implied.
+
+
+## M13F — iPhone sign-in investigation
+Laptop sign-in reported working. iPhone Chrome and Safari failed. Send origin only on same-origin API fetches, reject redirects, keep exact server checks. Auth timeout 45s, no automatic retries. P1 password gate, P2 host or HTTPS, P3 absent or null origin, P4 foreign origin or cross-site, N1 transport, T1 timeout. No migration or environment changes. Pending hosted iPhone OTP, profile, sign-out and home screen checks.

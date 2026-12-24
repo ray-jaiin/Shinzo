@@ -23,13 +23,18 @@ export default function AccessForm({next=""}:{next?:string}) {
     setError("");
     try {
       const {response:r,data:result} = await requestJSON("/api/auth", {method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify({action,email,code,adult})});
+        body: JSON.stringify({action,email,code,adult})},45000);
       if (!r.ok) { setError(result.error); return; }
       if (result.verified) { setVerified(true); return; }
       setPending(true);
       setWait(60);
       setCode("");
-    } catch { setError("We couldn’t confirm the request. Check your connection and try again."); }
+    } catch (e) {
+      const message=e instanceof Error?e.message:"";
+      setError(message.startsWith("Unexpected sign-in response (")?message:
+        message.startsWith("Request timed out")?"Sign-in timed out (T1). Check your inbox before retrying.":
+        "Sign-in connection interrupted (N1). Reopen this page in Safari and check your inbox before retrying.");
+    }
     finally { setBusy(false); }
   }
   if (verified) return <div className="fields">

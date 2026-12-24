@@ -8,7 +8,7 @@ export const call:Call=async(op,args={})=>{
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{
   const res=await fetch("/api/activity",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...args,op}),
-   signal:controller.signal,cache:"no-store",mode:"same-origin"});
+   signal:controller.signal,cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error"});
   const data=await res.json();
   if([401,403].includes(res.status))throw new AccessError(data.error);
   if(!res.ok)throw Error(data.error);

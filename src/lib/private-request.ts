@@ -4,7 +4,9 @@ export async function requestJSON(url:string, options:RequestInit={}, ms=15000) 
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),ms);
   try {
-    const response=await fetch(url,{...options,cache:"no-store",mode:"same-origin",signal:controller.signal});
+    const response=await fetch(url,{...options,cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error",signal:controller.signal});
+    if(url==="/api/auth" && !response.headers.get("content-type")?.includes("application/json"))
+      throw new Error("Unexpected sign-in response ("+response.status+").");
     const data=await response.json();
     return {response,data};
   } catch(error) {

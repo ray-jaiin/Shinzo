@@ -54,6 +54,14 @@ async function main(){
     const code=check(req.headers,req.method);
     if(code!==200){
       if(code===401) res.setHeader('WWW-Authenticate','Basic realm="Private pilot"');
+      if(req.url==='/api/auth' && req.method==='POST'){
+        const reason=code===401?'P1':req.headers.host!==env.RENDER_EXTERNAL_HOSTNAME ||
+          req.headers['x-forwarded-proto']!=='https' ||
+          (req.headers['x-forwarded-host']??req.headers.host)!==req.headers.host?'P2':
+          !req.headers.origin || req.headers.origin==='null'?'P3':'P4';
+        res.writeHead(code,{'Content-Type':'application/json'});
+        return res.end(JSON.stringify({error:'Private access check failed ('+reason+'). Reopen the sign-in page in Safari.'}));
+      }
       res.writeHead(code);
       return res.end('Private pilot');
     }

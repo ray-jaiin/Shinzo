@@ -15,7 +15,7 @@ export class Denied extends Error{}
 async function request(op:string,args:Input={}){
  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),20000);
  try{
-  const res=await fetch("/api/admin",{method:"POST",cache:"no-store",mode:"same-origin",signal:abort.signal,
+  const res=await fetch("/api/admin",{method:"POST",cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error",signal:abort.signal,
    body:JSON.stringify({...args,op}),headers:{"Content-Type":"application/json"}});
   if(res.status===401||res.status===403)throw new Denied("Your access or assignment changed. Reopen the dashboard.");
   if(!res.ok)throw Error((await res.json()).error||"Request failed.");

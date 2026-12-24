@@ -24,6 +24,9 @@ test('a stalled response body times out without replay and a fresh request works
   t.mock.method(globalThis,'fetch',async (url,options)=>{
     assert.equal(options.cache,'no-store');
     assert.equal(options.mode,'same-origin');
+    assert.equal(options.referrerPolicy,'origin');
+    assert.equal(options.redirect,'error');
+    assert.equal(options.credentials,'same-origin');
     attempts++;
     if(attempts===1)return {json:()=>new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(new Error('aborted'))))};
     return Response.json({ok:true});
