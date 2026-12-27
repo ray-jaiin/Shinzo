@@ -46,3 +46,19 @@ test("offline navigation hides private data, retries the same link and never cac
   expect(page.url()).toContain("/wall?post="+id);
   expect(await page.evaluate(()=>fetch("/api/health").then(r=>r.ok))).toBe(true);
 });
+
+test("online launch and recovery use native requests even with an active worker",async({page})=>{
+  await page.goto("/");
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  for(const url of ["/?launch=1","/profile","/wall","/access","/reconnect.html?next=https://example.org"]){
+    const response=await page.goto(url);
+    expect(response?.fromServiceWorker(),url).toBe(false);
+    expect(response?.ok(),url).toBe(true);
+    if(url==="/access")await expect(page.getByRole("heading",{name:"My profile",exact:true})).toBeVisible();
+  }
+  const enter=page.getByRole("link",{name:"Open AfterHours"});
+  await expect(enter).toHaveAttribute("href","/?launch=1");
+  await enter.click();
+  await expect(page).toHaveURL("/?launch=1");
+  expect(await page.evaluate(()=>caches.keys())).toEqual([]);
+});

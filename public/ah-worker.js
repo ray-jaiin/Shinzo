@@ -1,8 +1,12 @@
 // Only document navigations need an offline fallback. Never store pages, images,
 // API traffic, account information or pending writes. Let the browser handle all
 // other requests normally, including the independent server check.
+// Use the browser's native navigation for online loads and HTTP login prompts.
+// Only replace a failed request when the device reports it is offline.
+self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",event=>{
+ if(self.navigator.onLine!==false)return;
  const request=event.request;
  if(request.method!=="GET"||request.mode!=="navigate")return;
  const url=new URL(request.url);
@@ -40,5 +44,5 @@ span{display:grid;place-items:center;color:#7138d9;width:72px;height:72px;border
   </g>
 </svg>afterhours</header><section>
 <span><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l20 20M2 8a17 17 0 014-2M10 5a17 17 0 0112 3M5 12a10 10 0 015-2M15 10a10 10 0 014 2M8.5 15.5a5 5 0 017 0M12 19h.01"/></svg></span>
-<h1>Can’t reach AfterHours</h1><p>Check your connection and try again. Private pages are unavailable offline.</p>
-<a href="">Try again</a></section></main></html>`;
+<h1>Can’t reach AfterHours</h1><p>Reconnect to Wi-Fi or mobile data, then try again. Private pages are unavailable offline.</p>
+<a href="">Try again</a><a style="margin-top:12px;color:#5724b6;background:white" href="/reconnect.html">Reopen private pilot</a></section></main></html>`;

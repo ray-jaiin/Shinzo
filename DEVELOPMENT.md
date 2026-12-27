@@ -312,3 +312,16 @@ Rachit reported M13H working and approved moving forward. This update builds on 
 - From the actual M13H main folder with the local server stopped, run node .\AfterHours-M14.cjs prepare. It verifies the baseline, creates a sibling backup ending in -before-performance-m14, installs, runs npm run check and the owner gate self-test, then commits the 23 paths locally. Push only after M14 READY. Deploy the matching commit manually on the existing Render Free service with its current gate. Do not run SQL or change environment values.
 - Before commit, node .\AfterHours-M14.cjs rollback restores unedited release files from that backup. It refuses staged release files. After commit, revert the specific M14 commit on a clean main branch, check and deploy the revert if necessary. For immediate hosted recovery, restore the prior working protected deployment.
 - Verify Release M14 on the installed phone. Exercise both sets of filters, tab return with a long feed if available, detail Back, Profile, notifications, sign-out and relaunch. Await founder approval before a new milestone. Wider access, independent review and multi-account testing remain separate decisions.
+
+
+## 27 December 2026 · M14.1 · Private pilot launch recovery
+
+Founder installed and pushed M14 ee59d96. Render showed Live for that commit. The installed app showed the older worker’s connection fallback. The public health endpoint answered ok at 17:35:44 IST. This establishes reachability at that moment only. The original transport failure is unknown.
+
+Changed public/ah-worker.js to leave online navigation and the HTTP login prompt to the browser. If the device reports offline, keep the uncached fallback for failed document loads. A browser reporting online during a network outage may display its own connection error. No change to API traffic, writes, storage, credentials, gate, Supabase, registrations, hosting or billing. The new worker activates on installation.
+
+Added public/reconnect.html and public/reconnect.js for a static same-site recovery page outside the paths handled by the previous worker. It requests an update of the existing AfterHours worker, with a six-second maximum wait on click. It remains behind the host’s private password check, holds no personal data, takes no credentials and links to /?launch=1. Changed src/components/app-shell.tsx for release identification and e2e/release.spec.ts for native-navigation coverage. Appended DEVELOPMENT.md and TEST-REPORT.md.
+
+Use node .\AfterHours-M14.1.cjs prepare from main beside package.json, then git push only after M14.1 READY. Manually deploy that commit on the existing protected Render service. Confirm /reconnect.html, Open AfterHours, Home Screen cold launch and the Private pilot release on the affected device. Leave registration closed. Await device acceptance before M15.
+
+Before commit, use node .\AfterHours-M14.1.cjs rollback only with unchanged, unstaged patch files. The backup folder ends in -before-recovery-m141. After commit, revert the exact patch commit on a clean main branch, check, push and redeploy if needed. Reverting a server build does not immediately replace an installed service worker.

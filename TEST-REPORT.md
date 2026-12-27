@@ -140,3 +140,14 @@ A separate, local HTTPS simulation exercised owner-pilot.cjs and the production 
 - Profile tap used /account directly on the configured host. Checked simulated sign-in, app details, four tabs in one document, activity, owner dashboard, Home Screen launch flow, two-tab sign-out and Back. Signed-out pilot Profile led to sign-in.
 - Pending separate acceptance on actual Windows, Render and iPhone. No live OTP, real student data, new account, production deployment, native Safari measurement or live role changes were used.
 - A disposable copy with Windows-style line endings passed installation, source comparison, repeat installation, edit conflict protection and byte-for-byte local rollback checks.
+
+
+## 27 December 2026 · M14.1 · Connection recovery
+
+M14 deployment ee59d96 reported Live. The founder’s log showed 56 passes and 31 pilot checks. The production health response was reachable during investigation. The shown fallback comes from a rejected worker fetch. That alone cannot distinguish a network failure, browser authentication issue or host interruption.
+
+M14.1 local Linux Node 24 check passed TypeScript, all 56 Node tests, production build and 31 owner gate checks. 68 Chromium tests passed in the first run. Local simulated HTTPS used a disposable transport interruption to reproduce the exact M14 screen. The old worker still controlled some online navigations immediately after a simple recovery link. Added an explicit worker update to the recovery page and verified the old-to-new transition without forcing the update in the test. The recovery document loaded directly, returned no-store and fitted 320, 390, 430, 768 and 1440 px. The updated worker left online launch to the browser. No browser Cache Storage entries were created. Unauthenticated recovery, root, worker and profile API requests were challenged, while health remained available. Authentication and student data were simulated locally only.
+
+Still pending hosted update and affected iPhone confirmation. The phone may require a new private-pilot challenge. A reported online state can be inaccurate, and Render wake-up time is unaffected. No claims about the actual source of the original interruption.
+
+A browser rerun found a race in the new test. In closed mode /access already redirects to /profile. The test immediately navigated to that same page and sometimes received no new document response. It now visits the other pages first and waits for the redirected profile heading. All tested URLs and native response assertions remain in place. The separate simulated signed-in pilot flow passed including two-tab logout and Back. Windows-style text installation, conflict refusal, repeated installation and exact rollback were also exercised in a disposable folder.
