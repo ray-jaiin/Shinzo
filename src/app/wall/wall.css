@@ -89,6 +89,6 @@ main:has(.wall)::-webkit-scrollbar{display:none}
 .w-sheet fieldset{min-inline-size:0}
 .w-head>div,.w-poll button span,.w-sheet strong,.w-reply small{overflow-wrap:anywhere;min-width:0}
 
-.shell:has(.wall) .masthead .closed::before{content:"NSUT ·";color:var(--ink);font-weight:750}
+.shell:has(.wall) .masthead .closed:not(.pilot-info)::before{content:"NSUT ·";color:var(--ink);font-weight:750}
 @media(min-width:820px){.w-add{right:calc((100vw - var(--feed))/2 - 62px)}}
 @media(max-height:620px){.w-sheet .fields textarea{height:76px}.w-sheet{max-height:96dvh}}

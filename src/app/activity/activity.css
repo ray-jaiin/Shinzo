@@ -1,7 +1,7 @@
 .masthead .account:has(.ac-bell){display:flex;align-items:center;gap:6px}
-.masthead .account:has(.ac-bell) .closed{font-size:0;gap:0}
-.shell:has(.ac-bell) .masthead .closed::before{content:"NSUT";font-size:13px;font-weight:750;color:var(--ink)}
-.account:has(.ac-bell) .closed svg{display:none}
+.masthead .account:has(.ac-bell) .closed:not(.pilot-info){font-size:0;gap:0}
+.shell:has(.ac-bell) .masthead .closed:not(.pilot-info)::before{content:"NSUT";font-size:13px;font-weight:750;color:var(--ink)}
+.account:has(.ac-bell) .closed:not(.pilot-info) svg{display:none}
 .ac-bell,.activity header a,.activity header button,.ac-dialog header button{display:grid;place-items:center;min-width:44px;min-height:44px;position:relative}
 .ac-bell i,.ac-row i{display:block;width:8px;height:8px;border-radius:50%;background:var(--violet);flex:none}
 .ac-bell i{position:absolute;top:8px;right:10px;box-shadow:0 0 0 2px white}

@@ -11,7 +11,7 @@ export type Plan={
 };
 export type Feed={events:Plan[];societies:{name:string;id:string}[];now:string};
 export type Input=Record<string,unknown>;
-export type SceneClient={test?:boolean;read:(id?:string)=>Promise<Feed>;write:(data:Input,file?:File)=>Promise<{id?:string;code?:string}>;cover:(e:Plan)=>string};
+export type SceneClient={test?:boolean;read:(id:string|undefined,signal:AbortSignal)=>Promise<Feed>;write:(data:Input,file?:File)=>Promise<{id?:string;code?:string}>;cover:(e:Plan)=>string};
 export const ist=(ms:number)=>new Date(ms+19800000).toISOString().slice(0,16);
 export function eventTime(date:string,time:string){
  const value=date+"T"+time;

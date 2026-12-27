@@ -1,3 +1,4 @@
+import {ListPortrait} from "@/components/list-portrait";
 import {call as activity} from "../activity/client";
 import {Information} from "./information";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
@@ -13,7 +14,7 @@ function time(value:string){
 export function Inbox({items,messages,open,client}:{items:Match[];messages:boolean;open:(id:string)=>void;client:Client}){
   const rows=messages?items.filter(m=>m.last).sort((a,b)=>Date.parse(b.at!)-Date.parse(a.at!)):items;
   return rows.length?rows.map(m=><button key={m.thread} className="rv-person" onClick={()=>open(m.thread)}>
-    <img alt="" src={client.photo(1,{thread:m.thread,revision:m.revision})}/>
+    <ListPortrait src={client.photo(1,{thread:m.thread,revision:m.revision})}/>
     <span><strong>{m.name}</strong><small>{messages?m.last:m.last?"Open conversation":"Start a conversation"}</small></span>
     <small>{time(messages?m.at!:m.matched)}</small>{(m.unread||m.fresh)&&<i className="rv-dot" aria-label="Unread"/>}
   </button>):<p className="rv-empty">{messages?"Start a conversation from Matches.":"No mutual matches yet."}</p>

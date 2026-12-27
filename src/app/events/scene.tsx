@@ -1,6 +1,9 @@
 "use client";
 import {useState,useEffect,useRef,type ReactNode} from "react";
 import {ArrowLeft,BadgeCheck,CalendarDays,Check,ChevronRight,Ellipsis,Link2,MessageCircle,Plus,RefreshCw,X} from "lucide-react";
+import {position} from "@/lib/feed";
+import {useFeedReturn} from "@/components/feed-return";
+import {FeedLoading} from "@/components/feed-loading";
 import {usePrivateView} from "@/components/private-view";
 import {type Input,type Feed,type SceneClient,type Plan,ist,when,ended,modes,reasons,uuid} from "@/lib/scene";
 import {live,SceneError} from "./client";
@@ -34,19 +37,19 @@ export function SceneView({client}:{client:SceneClient}){
  const [sheet,open]=useState<Overlay>(),[current,select]=useState(""),[text,type]=useState("");
  const seq=useRef(0),lock=useRef(false),offset=useRef(0),scrolls=useRef([0,0,0]),target=useRef("");
  const commentToken=useRef(""),hidden=useRef(false);
+ const memory=useFeedReturn("events",!client.test,!!feed&&!checking,!!current,tab);
  const e=sheet?.event;
  const modal=(title:string,event?:Plan,ref?:string,value?:string)=>{fail("");say("");open({title,event,ref,value})};
  function dismiss(){if(!lock.current){open(undefined);fail("")}}
- async function load(id=target.current,restore?:number,quiet=false){
+ async function load(id=target.current,quiet=false){
   const epoch=++seq.current;
   try{
    if(id&&!uuid(id))throw new SceneError(unavailable,404);
-   const data=await client.read(id||undefined);
+   const data=await memory.reads.run(signal=>client.read(id||undefined,signal));
    if(seq.current!==epoch||hidden.current)return;
    if(id&&!data.events.length)throw new SceneError(unavailable,404);
    offset.current=Date.parse(data.now)-Date.now();tick(Date.parse(data.now));set(data);shield(false);
    if(!quiet)fail("");
-   if(restore!==undefined)scroll(restore);
   }catch(err){
    if(seq.current!==epoch)return;
    set(undefined);open(undefined);shield(false);fail(err instanceof Error?err.message:unavailable);
@@ -54,7 +57,7 @@ export function SceneView({client}:{client:SceneClient}){
  }
  function navigate(id:string,y=0){
   seq.current++;target.current=id;select(id);open(undefined);set(undefined);fail("");type("");commentToken.current="";
-  void load(id,y);
+  memory.restore(y);void load(id);
  }
  function detail(id:string){
   scrolls.current[tab]=pos();say("");
@@ -72,21 +75,24 @@ export function SceneView({client}:{client:SceneClient}){
   if(history.state?.scDetail)history.back();else home();
  }
  useEffect(()=>{
-  function restore(){
+  function restore(event?:PopStateEvent){
    if(location.protocol!=="file:" && location.pathname!=="/events")return;
    const id=new URLSearchParams(location.search).get("event")??"";
-   const index=history.state?.scTab??0;filter(index);say("");navigate(id,id?0:history.state?.scTop??0);
+   const saved=!event&&!location.search?memory.saved():undefined;
+   const view=saved??position(history.state?.scTab,history.state?.scTop);
+   scrolls.current[view.tab]=view.top;
+   filter(view.tab);say("");navigate(id,id?0:view.top);
   }
   function visibility(){
    hidden.current=document.hidden;
    if(document.hidden){
     // Retain the file picker and form in memory while rechecking permission on return.
-    seq.current++;shield(true);say("");fail("");
+    seq.current++;memory.reads.cancel();shield(true);say("");fail("");
    }
    else void load();
   }
   restore();
-  const timer=setInterval(()=>{if(!hidden.current&&!lock.current)void load(target.current,undefined,!!document.querySelector(".scene article"))},20000);
+  const timer=setInterval(()=>{if(!hidden.current&&!lock.current)void load(target.current,!!document.querySelector(".scene article"))},20000);
   const clock=setInterval(()=>tick(Date.now()+offset.current),5000);
   window.addEventListener("popstate",restore);document.addEventListener("visibilitychange",visibility);
   return ()=>{seq.current++;clearInterval(timer);clearInterval(clock);window.removeEventListener("popstate",restore);document.removeEventListener("visibilitychange",visibility)};
@@ -97,7 +103,7 @@ export function SceneView({client}:{client:SceneClient}){
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>say(""),4000);return ()=>clearTimeout(t)},[notice]);
  async function write(input:Input,p?:Plan,message="",file?:File){
   if(lock.current)return;
-  lock.current=true;const epoch=++seq.current;work(true);fail("");say("");
+  lock.current=true;const epoch=++seq.current;memory.reads.cancel();work(true);fail("");say("");
   try{
    const out=await client.write({...input,...(p?{id:p.id,revision:p.revision}:{})},file);
    if(epoch!==seq.current||hidden.current)return;
@@ -186,7 +192,7 @@ export function SceneView({client}:{client:SceneClient}){
     }}>{x}</button>)}</div>}
   {notice&&<p className="sc-notice" role="status">{notice}</p>}
   {!sheet&&error&&<div role="alert" className="sc-feedback">{error}<button className="sc-inline" disabled={busy} onClick={()=>{fail("");void load()}}><RefreshCw size={16}/>Retry</button></div>}
-  {!feed&&!error&&<p className="sc-empty" role="status">Loading plans…</p>}
+  {!feed&&!error&&<FeedLoading label={current?"Loading event…":"Loading plans…"} plans/>}
   {feed&&!current&&tab===2&&<button className="sc-code" disabled={busy} onClick={()=>write({op:"code"})}>My Scene code<ChevronRight size={17}/></button>}
   {feed&&!current&&tab===2?<>{group("Organising",upcoming.filter(p=>p.manager))}
     {group("Pending approval",upcoming.filter(p=>!p.manager&&p.status==="pending"))}

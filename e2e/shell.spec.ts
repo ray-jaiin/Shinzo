@@ -78,3 +78,18 @@ test("no unsolicited navigation or private prefetch on idle tabs", async({page})
   await page.waitForLoadState("networkidle");
   expect(seen).toEqual([]);
 });
+
+test("slow route feedback marks the intended tab until navigation completes",async({page})=>{
+  await page.goto("/dating",{waitUntil:"networkidle"});
+  let finish!:()=>void;
+  const delay=new Promise<void>(done=>{finish=done});
+  await page.route("**/events?*",async route=>{await delay;await route.continue()});
+  try{
+    await page.locator('.dock a[href="/events"]').tap();
+    await expect(page.locator('.shell[data-routing=pending]')).toHaveAttribute("data-intent","/events");
+    await expect(page.locator('.dock [aria-current]')).toHaveText("Rendezvous");
+  }finally{finish()}
+  await expect(page.locator('.dock [aria-current]')).toHaveText("Scene");
+  await expect(page.locator('.shell')).toHaveAttribute("data-routing","ready");
+  await expect(page.locator('.shell[data-intent]')).toHaveCount(0);
+});

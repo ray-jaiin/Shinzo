@@ -3,12 +3,14 @@ import {useCallback,useContext,useEffect,useRef,useState,useTransition,type Mous
 import {usePathname,useRouter} from "next/navigation";
 import {LockKeyhole, X} from "lucide-react";
 import {campusPath} from "@/lib/destination";
+import {FeedProvider} from "./feed-return";
 import {RouteContext,type OpenPage} from "./route-context";
 
-export function AppShell({children}:{children:ReactNode}){
+export function AppShell({children,accountShortcut}:{children:ReactNode;accountShortcut:boolean}){
   const router=useRouter();
   const pathname=usePathname();
   const [pending,start]=useTransition();
+  const [intent,setIntent]=useState("");
   const [retry,setRetry]=useState<{path:string;replace:boolean}>();
   useEffect(()=>{setRetry(undefined)},[pathname]);
 
@@ -19,6 +21,9 @@ export function AppShell({children}:{children:ReactNode}){
       return;
     }
     setRetry(undefined);
+    if(accountShortcut&&path==="/profile")path="/account";
+    const destination=path.split("?")[0];
+    setIntent(destination==="/account"?"/profile":destination);
     start(()=>{
       if(path===location.pathname+location.search){
         document.querySelector("main")?.scrollTo(0,0);
@@ -26,7 +31,7 @@ export function AppShell({children}:{children:ReactNode}){
       }else if(replace)router.replace(path);
       else router.push(path);
     });
-  },[router]);
+  },[router,accountShortcut]);
 
   // Keep ordinary taps inside this document, including links in the
   // notification portal. Keep real hrefs, modified clicks and native fallback.
@@ -41,7 +46,8 @@ export function AppShell({children}:{children:ReactNode}){
     open(path,path.startsWith("/account?entry=login"));
   }
   return <RouteContext.Provider value={open}>
-    <div className="shell" onClick={follow} data-routing={pending?"pending":"ready"}>
+    <FeedProvider reset={pathname==="/access"}>
+    <div className="shell" onClick={follow} data-routing={pending?"pending":"ready"} data-intent={pending?intent:undefined}>
       {children}
       {retry&&<div className="route-retry" role="alert">
         <span>You’re offline. Reconnect to open this page.</span>
@@ -49,6 +55,7 @@ export function AppShell({children}:{children:ReactNode}){
         <button aria-label="Dismiss" onClick={()=>setRetry(undefined)}><X size={18}/></button>
       </div>}
     </div>
+    </FeedProvider>
   </RouteContext.Provider>;
 }
 
@@ -93,7 +100,7 @@ export function PilotInfo(){
         <button aria-label="Close app details" onClick={()=>dialog.current?.close()}><X size={20}/></button>
       </header>
       <dl>
-        <div><dt>Release</dt><dd>M13H</dd></div>
+        <div><dt>Release</dt><dd>M14</dd></div>
         <div><dt>Opened in</dt><dd>{installed?"Home Screen":"Browser"}</dd></div>
         <div><dt>Page changes since load</dt><dd>{changes}</dd></div>
       </dl>

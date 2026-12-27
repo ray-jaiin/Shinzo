@@ -8,7 +8,7 @@ export type Item=Identity & {
 export type Feed={now:string;items:Item[];me:Identity & {canAttach:boolean}};
 export type Input=Record<string,unknown>;
 export type WallClient={
- test?:boolean; read:(id?:string)=>Promise<Feed>;
+ test?:boolean; read:(id:string|undefined,signal:AbortSignal)=>Promise<Feed>;
  write:(data:Input,file?:File,progress?:(amount:number)=>void)=>Promise<{id?:string}>;
  media:(item:Item,kind:"image"|"avatar")=>string;
 };

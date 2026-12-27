@@ -44,3 +44,11 @@
 .pilot-details dd{margin:0;font-weight:750;color:var(--press)}
 .pilot-details p{margin-top:16px;font-size:14px;line-height:1.5;color:var(--muted)}
 .route-retry{position:absolute;z-index:8;inset-inline:calc(var(--g) + env(safe-area-inset-left)) calc(var(--g) + env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));background:white;box-shadow:0 4px 25px #19142a24;border:1px solid var(--line);padding:8px 8px 8px 16px;border-radius:18px;font-size:14px}
+
+/* The new tab responds on press while the server checks access. */
+.shell[data-intent="/wall"] .dock a[href="/wall"],
+.shell[data-intent="/events"] .dock a[href="/events"],
+.shell[data-intent="/dating"] .dock a[href="/dating"],
+.shell[data-intent="/profile"] .dock a[href="/profile"]{
+  background:var(--tint);color:var(--press)
+}

@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import { settings } from "@/lib/server/settings";
 import { Brand } from "@/components/brand";
@@ -19,17 +20,20 @@ export const metadata = {
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   await connection();
+  const config = settings();
+  // Mirror /profile's existing redirect only on the configured pilot host.
+  const accountShortcut = !!config && (await headers()).get("host")===new URL(config.origin).host;
   return (
     <html lang="en">
       <head><link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" /></head>
       <body>
-        <AppShell>
+        <AppShell accountShortcut={accountShortcut}>
           <header className="masthead">
             <a href="/" className="wordmark" aria-label="AfterHours home">
               <Brand />
             </a>
             <div className="account">
-              {settings() ? <PilotInfo/> : <span className="closed"><LockKeyhole aria-hidden size={15}/>Registration closed</span>}
+              {config ? <PilotInfo/> : <span className="closed"><LockKeyhole aria-hidden size={15}/>Registration closed</span>}
 
             </div>
           </header>

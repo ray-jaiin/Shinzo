@@ -1,6 +1,9 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {ArrowLeft,ArrowUp,MessageCircle,Plus,RefreshCw,X} from "lucide-react";
+import {position} from "@/lib/feed";
+import {useFeedReturn} from "@/components/feed-return";
+import {FeedLoading} from "@/components/feed-loading";
 import {usePrivateView} from "@/components/private-view";
 import {filters,ordered,threadOrder,reasons,uuid,type Input,type Item,type Feed,type WallClient} from "@/lib/wall";
 import {live,WallError} from "./client";
@@ -19,6 +22,7 @@ export function WallView({client}:{client:WallClient}){
  const [hidden,shield]=useState(false),[limit,more]=useState(25);
  const lock=useRef(false),seq=useRef(0),urlId=useRef(""),tabId=useRef(0),order=useRef<string[]>([]),positions=useRef([0,0,0]);
  const input=useRef<HTMLTextAreaElement>(null),token=useRef(""),suspended=useRef(false),count=useRef(25);
+ const memory=useFeedReturn("wall",!client.test,!!feed&&!hidden,!!thread,tab,limit);
  const p=sheet?.item;
  const show=(title:string,item?:Item)=>{fail("");say("");open({title,item})};
  function dismiss(){if(!lock.current){open(undefined);fail("")}}
@@ -34,12 +38,12 @@ export function WallView({client}:{client:WallClient}){
   const epoch=++seq.current;
   try{
    if(id&&!uuid(id))throw new WallError("This link is unavailable.",404);
-   const data=await client.read(id||undefined);
+   const data=await memory.reads.run(signal=>client.read(id||undefined,signal));
    if(seq.current!==epoch||suspended.current)return;
    if(id&&!data.items.some(x=>x.id===id&&!x.root))throw new WallError("This thread is unavailable.",404);
    if(!id)processFeed(data,tabId.current,freeze);
    set(data);shield(false);if(!passive)fail("");
-   if(y!==undefined)scroll(y);
+   if(y!==undefined)memory.restore(y);
   }catch(err){
    if(epoch!==seq.current)return;
    if(err instanceof WallError&&[401,403,404].includes(err.status))deny();
@@ -49,7 +53,7 @@ export function WallView({client}:{client:WallClient}){
  }
  function move(id:string,idx:number,y=0){
   urlId.current=id;tabId.current=idx;target(id);filter(idx);sort(false);
-  open(undefined);set(undefined);clear();fail("");say("");void load(id,y);
+  open(undefined);set(undefined);clear();fail("");say("");memory.restore(y);void load(id);
  }
  function select(idx:number){
   if(!feed||busy)return;
@@ -69,15 +73,19 @@ export function WallView({client}:{client:WallClient}){
   history.replaceState({...history.state,wallDetail:false,wallY:0},"",url);move("",tabId.current);
  }
  useEffect(()=>{
-  function restore(){
+  function restore(event?:PopStateEvent){
    if(location.protocol!=="file:" && location.pathname!=="/wall")return;
    const id=new URLSearchParams(location.search).get("post")||"";
-   count.current=history.state?.wallLimit||25;more(count.current);
-   move(id,history.state?.wallTab||0,id?0:history.state?.wallY||0);
+   const state=history.state;
+   const saved=!event&&!location.search?memory.saved():undefined;
+   const view=saved??position(state?.wallTab,state?.wallY,state?.wallLimit);
+   count.current=view.limit;more(view.limit);
+   positions.current[view.tab]=view.top;
+   move(id,view.tab,id?0:view.top);
   }
   function visibility(){
    suspended.current=document.hidden;
-   if(document.hidden){seq.current++;shield(true)}else void load();
+   if(document.hidden){seq.current++;memory.reads.cancel();shield(true)}else void load();
   }
   restore();
   window.addEventListener("popstate",restore);document.addEventListener("visibilitychange",visibility);
@@ -91,7 +99,7 @@ export function WallView({client}:{client:WallClient}){
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>say(""),3500);return ()=>clearTimeout(t)},[notice]);
  async function act(data:Input,file?:File){
   if(lock.current)return;
-  const epoch=++seq.current;lock.current=true;work(true);update(0);fail("");say("");
+  const epoch=++seq.current;memory.reads.cancel();lock.current=true;work(true);update(0);fail("");say("");
   try{
    const result=await client.write(data,file,update);
    if(epoch!==seq.current||suspended.current)return;
@@ -125,7 +133,7 @@ export function WallView({client}:{client:WallClient}){
     <div className="w-tabs" aria-label="Wall filters">{filters.map((s,i)=><button key={s} aria-pressed={tab===i} onClick={()=>select(i)}>{s}</button>)}</div>}
   {notice&&<div className="w-notice" role="status">{notice}</div>}
   {!sheet&&error&&<div className="w-alert" role="alert">{error}<button onClick={()=>{fail("");void load()}}>Retry</button></div>}
-  {!feed&&!error&&<p className="w-empty" role="status">Loading the Wall…</p>}
+  {!feed&&!error&&<FeedLoading label={thread?"Loading thread…":"Loading the Wall…"}/>}
   {feed&&!thread&&<>
    {rows.map(render)}
    {!rows.length&&<div className="w-empty"><MessageIcon/><h2>{tab===2?"No polls yet":"Start the conversation"}</h2>

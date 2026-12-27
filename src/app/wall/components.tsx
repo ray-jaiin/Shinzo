@@ -1,3 +1,4 @@
+import {ListPortrait} from "@/components/list-portrait";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {BarChart3,Check,ChevronDown,ChevronUp,Ellipsis,ImagePlus,MessageCircle,Share2,X} from "lucide-react";
 import {validPoll,type Item,type WallClient,type Input,type Feed} from "@/lib/wall";
@@ -17,7 +18,7 @@ export function Byline({item,client}:{item:Item;client:WallClient}){
  const [bad,hide]=useState(false);
  const initials=item.name.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join("");
  return <span className="w-avatar" aria-hidden="true">{item.avatar&&!bad?
-  <img alt="" src={client.media(item,"avatar")} onError={()=>hide(true)}/>:initials}</span>
+  <ListPortrait src={client.media(item,"avatar")} onError={()=>hide(true)}/>:initials}</span>
 }
 export function Attaching({me,checked,toggle}:{me:Feed["me"];checked:boolean;toggle:(v:boolean)=>void}){
  return me.canAttach?<label className="check w-photo"><input type="checkbox" checked={checked}
