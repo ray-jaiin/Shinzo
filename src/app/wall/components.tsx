@@ -24,7 +24,7 @@ export function Attaching({me,checked,toggle}:{me:Feed["me"];checked:boolean;tog
  return me.canAttach?<label className="check w-photo"><input type="checkbox" checked={checked}
    onChange={e=>toggle(e.target.checked)}/>Include my campus photo</label>:null;
 }
-export function Composer({me,busy,progress,error,send,close}:{me:Feed["me"];busy:boolean;progress:number;error:string;
+export function Composer({me,busy,progress,error,send,close,test}:{test?:boolean;me:Feed["me"];busy:boolean;progress:number;error:string;
  send:(d:Input,file?:File)=>void;close:()=>void}){
  const [body,type]=useState(""),[options,poll]=useState<string[]>(),[photo,pick]=useState<File>(),[preview,url]=useState("");
  const [attach,toggle]=useState(false),[discard,ask]=useState(false),[warning,warn]=useState("");
@@ -70,7 +70,7 @@ export function Composer({me,busy,progress,error,send,close}:{me:Feed["me"];busy
      <small>{body.length}/1200</small>
     </div>
     <Attaching me={me} checked={attach} toggle={toggle}/>
-    <small>Visible to eligible NSUT students under your name. Leave out private details and get permission before posting someone’s photo.</small>
+    <small>{test?"Fictional test only. Use sample content.":"Visible to eligible NSUT students under your name. Leave out private details and get permission before posting someone’s photo."}</small>
     {warning&&<div role="alert">{warning} <button type="button" onClick={()=>{warn("");pick(undefined)}}>Clear</button></div>}
     {error&&<div role="alert">{error}</div>}
     {busy&&photo&&<progress max={100} value={progress} aria-label="Image upload"/>}

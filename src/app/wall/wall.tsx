@@ -74,7 +74,7 @@ export function WallView({client}:{client:WallClient}){
  }
  useEffect(()=>{
   function restore(event?:PopStateEvent){
-   if(location.protocol!=="file:" && location.pathname!=="/wall")return;
+   if(location.protocol!=="file:" && location.pathname!=="/wall" && !(client.test&&location.pathname==="/admin"))return;
    const id=new URLSearchParams(location.search).get("post")||"";
    const state=history.state;
    const saved=!event&&!location.search?memory.saved():undefined;
@@ -160,7 +160,7 @@ export function WallView({client}:{client:WallClient}){
      onChange={ev=>{type(ev.target.value);token.current=""}}/><button aria-label="Send reply" className="action" disabled={busy||!text.trim()}><ArrowUp size={21}/></button></div>
    </form>
   </>}
-  {sheet?.title==="New post"&&feed&&<Composer me={feed.me} busy={busy} error={error} progress={progress} close={dismiss} send={act}/>}
+  {sheet?.title==="New post"&&feed&&<Composer test={client.test} me={feed.me} busy={busy} error={error} progress={progress} close={dismiss} send={act}/>}
   {sheet&&p&&<Sheet title={sheet.title} close={dismiss} key={sheet.title}>
    {error&&<p role="alert">{error}</p>}
    {sheet.title==="Options"&&(p.mine?<button className="w-danger" onClick={()=>show("Delete",p)}>Delete {p.root?"reply":"post"}</button>:

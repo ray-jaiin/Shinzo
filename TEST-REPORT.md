@@ -151,3 +151,12 @@ M14.1 local Linux Node 24 check passed TypeScript, all 56 Node tests, production
 Still pending hosted update and affected iPhone confirmation. The phone may require a new private-pilot challenge. A reported online state can be inaccurate, and Render wake-up time is unaffected. No claims about the actual source of the original interruption.
 
 A browser rerun found a race in the new test. In closed mode /access already redirects to /profile. The test immediately navigated to that same page and sometimes received no new document response. It now visits the other pages first and waits for the redirected profile heading. All tested URLs and native response assertions remain in place. The separate simulated signed-in pilot flow passed including two-tab logout and Back. Windows-style text installation, conflict refusal, repeated installation and exact rollback were also exercised in a disposable folder.
+
+## 27 December 2026 · M15 · Test campus
+
+Local tests use scripted fictional data only. No real OTPs, hosted changes or database writes. Deployment and a physical iPhone check remain with the owner.
+
+- npm run check passed (TypeScript, 56 Node tests with no skips and production webpack build). The existing owner-pilot self-test passed 31 checks. Playwright Chromium with three workers passed 78 tests, no skips. This includes 10 new checks in e2e/campus.spec.ts.
+- Tested closed route denial, offline four-tab layouts at 320, 390, 768 and 1440 CSS pixels, switching, Wall replies, notifications, Scene requests and approval, prompt and photo matches, message privacy before mutual interest, third-party inbox isolation, blocking, poll and event reactions, ten likes, and reset. Existing independent previews retain their earlier fixtures.
+- Local HTTPS production rehearsal with simulated identity and database responses passed. Owner entered from notifications, used the test Wall, matched, chatted, switched accounts, opened Scene and exited. No /api/ requests were observed between loading the test feed and exiting it. The account screen and cross-tab logout continued to work. A second rehearsal denied an eligible user without the simulated admin grant at both the shortcut and the direct route.
+- A disposable Windows-style CRLF copy passed install, repeat, conflict refusal and exact rollback. Testing ran under Linux, not on physical Windows or iOS hardware. No claim of live multi-user acceptance, production permission verification or approval for registration.

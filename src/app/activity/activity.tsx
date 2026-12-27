@@ -104,6 +104,7 @@ export default function Activity({client=call,help=false,test=false,onExit,admin
   {notice&&<p className="ac-notice" role="status">{notice}</p>}
   {!error&&(!home||(desk&&!queue))&&<p className="ac-empty" role="status">Checking access…</p>}
   {home&&!desk&&!info&&<>
+    {admin&&home.moderator&&!test&&<a className="ac-testlink" href="/admin?view=campus">Test campus · 14 fictional accounts</a>}
     {admin&&home.moderator&&!test&&<a className="ac-testlink" href="/admin">Admin dashboard</a>}
     {home.restriction&&<p className="ac-notice">{home.restriction} <button onClick={()=>tab("help")}>Appeal</button></p>}
     {tabs(["All","Unread"])}

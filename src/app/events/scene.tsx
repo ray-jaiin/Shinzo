@@ -76,7 +76,7 @@ export function SceneView({client}:{client:SceneClient}){
  }
  useEffect(()=>{
   function restore(event?:PopStateEvent){
-   if(location.protocol!=="file:" && location.pathname!=="/events")return;
+   if(location.protocol!=="file:" && location.pathname!=="/events" && !(client.test&&location.pathname==="/admin"))return;
    const id=new URLSearchParams(location.search).get("event")??"";
    const saved=!event&&!location.search?memory.saved():undefined;
    const view=saved??position(history.state?.scTab,history.state?.scTop);
@@ -207,7 +207,7 @@ export function SceneView({client}:{client:SceneClient}){
   {feed&&!current&&<button className="sc-add" aria-label="Create event" onClick={()=>modal("Create event")}><Plus size={26}/></button>}
   {sheet&&feed&&<Sheet key={sheet.title} title={sheet.title} close={dismiss}>
    {error&&<p role="alert">{error}</p>}
-   {["Create event","Edit event"].includes(sheet.title)&&<Editor feed={feed} plan={e} busy={busy} now={now} save={(d,file)=>write(d,e,"Changes saved.",file)}/>}
+   {["Create event","Edit event"].includes(sheet.title)&&<>{client.test&&<small>Fictional test only. Use sample content.</small>}<Editor feed={feed} plan={e} busy={busy} now={now} save={(d,file)=>write(d,e,"Changes saved.",file)}/></>}
    {sheet.value&&<><p>{sheet.title==="My Scene code"?"Share this code privately with the organiser for an invitation.":"Only eligible students with permission can view this event."}</p>
     <input aria-label={sheet.title} readOnly value={sheet.value} onFocus={ev=>ev.target.select()}/>
     <button className="action" onClick={async()=>{try{await navigator.clipboard.writeText(sheet.value!);dismiss();say("Copied.")}catch{fail("Select the text above to copy manually.")}}}>Copy</button></>}

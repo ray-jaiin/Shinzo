@@ -9,7 +9,7 @@ export function withDestination(path:string, next:string) {
 // Only app-generated page paths belong to the shell. No arbitrary URLs,
 // APIs, development previews, downloads, or unvalidated notification links.
 const pages=new Set(["/","/dating","/events","/wall","/profile","/account","/access",
-  "/activity","/activity?view=help","/admin","/account?entry=login"]);
+  "/activity","/activity?view=help","/admin","/admin?view=campus","/account?entry=login"]);
 
 export function campusPath(path:string):boolean {
   if(pages.has(path)||destination(path))return true;
