@@ -6,7 +6,7 @@ import CampusWall from "./wall";
 import { experiences } from "@/components/experiences";
 import { SectionPreview } from "@/components/section-preview";
 
-import CampusBell from "../activity/bell";
+import {createHash} from "node:crypto";
 
 const section = experiences[2];
 export const metadata = { title: section.name };
@@ -26,7 +26,8 @@ export default async function Wall({searchParams}:{searchParams:Promise<{practic
         const {default:Practice}=await import("../../../review/wall");
         return <Practice/>;
       }
-      return <><CampusBell/><CampusWall/></>;
+      const scope=createHash("sha256").update("wall:"+user.id).digest("hex");
+      return <CampusWall key={scope} scope={scope}/>;
     }
   }
   return <SectionPreview name={section.name} theme={section.id} tagline={section.tagline}

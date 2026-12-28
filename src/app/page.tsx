@@ -1,3 +1,5 @@
+import Welcome from "@/components/afterhours/Welcome";
+import { preload } from "react-dom";
 import { Resume } from "@/components/app-shell";
 import { Install } from "@/components/install";
 import { cookies } from "next/headers";
@@ -10,6 +12,10 @@ export default async function Home({searchParams}:{searchParams:Promise<{launch?
   // Presentation hint only. Private routes always validate the session separately.
   const returning = settings() && (await cookies()).getAll().some(({name}) =>
     name==="ah-session" || name.startsWith("ah-session."));
+  if(settings()&&!returning){
+    preload("/ah-v1/walk.webp",{as:"image",fetchPriority:"high"});
+    return <Welcome/>;
+  }
   if(returning&&(await searchParams).launch==="1")return <Resume/>;
   return <>
     {!returning && <section className="welcome">

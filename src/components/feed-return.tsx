@@ -2,6 +2,7 @@
 import {createContext,useContext,useLayoutEffect,useRef,useState,type RefObject,type ReactNode} from "react";
 import {latestRead,position,type FeedMemory} from "@/lib/feed";
 
+import {WallProvider} from "./afterhours/wall-session";
 const Memory=createContext<RefObject<FeedMemory>|null>(null);
 
 export function FeedProvider({children,reset}:{children:ReactNode;reset:boolean}){
@@ -9,7 +10,7 @@ export function FeedProvider({children,reset}:{children:ReactNode;reset:boolean}
   useLayoutEffect(()=>{
     if(reset)memory.current={};
   },[reset,memory]);
-  return <Memory.Provider value={memory}>{children}</Memory.Provider>;
+  return <Memory.Provider value={memory}><WallProvider reset={reset}>{children}</WallProvider></Memory.Provider>;
 }
 
 // The list is rendered from a new authorised read on every visit. Only

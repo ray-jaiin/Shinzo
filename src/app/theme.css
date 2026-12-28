@@ -99,3 +99,5 @@ details p{padding-bottom:16px}
  .dock a:active svg,.w-bottom button:active svg{transform:scale(.88)}
  .rv-decisions button:active,.w-add:active,.sc-add:active{transform:scale(.94)}
 }
+
+.dock .wa-create,.dock .wa-icon{display:none}

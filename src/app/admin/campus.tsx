@@ -4,6 +4,7 @@ import {createPortal} from "react-dom";
 import {Bell,ChevronDown,ChevronRight,Check,X,RotateCcw,ArrowRightLeft} from "lucide-react";
 import {TabBar,type Tab} from "@/components/experiences";
 import {usePrivateView} from "@/components/private-view";
+import {newWallSession} from "@/components/afterhours/wall-session";
 import {WallView} from "../wall/wall";
 import {SceneView} from "../events/scene";
 import {DatingView} from "../dating/rendezvous";
@@ -32,6 +33,7 @@ function Session({pictures,shell,offline}:Props & {shell:Element}){
  usePrivateView();
  const [,update]=useReducer((n:number)=>n+1,0);
  const [world,replace]=useState(()=>createCampus(pictures,update));
+ const wallView=useRef(newWallSession());
  const [me,as]=useState(0),[tab,select]=useState<Tab>("wall"),[key,remount]=useState(0);
  const [panel,show]=useState<"accounts"|"activity"|"reset"|"guide"|"exit">();
  const {users,notices}=world;
@@ -39,6 +41,7 @@ function Session({pictures,shell,offline}:Props & {shell:Element}){
  const unread=inbox.filter(x=>!x.seen).length;
  const close=()=>show(undefined);
  function go(next:Tab,actor=me,id?:string){
+   if(actor!==me||next==="wall"&&actor===0&&panel==="reset")wallView.current=newWallSession();
    const url=new URL(location.href);
    url.searchParams.delete("post");url.searchParams.delete("event");
    if(id)url.searchParams.set(next==="events"?"event":"post",id);
@@ -89,7 +92,7 @@ function Session({pictures,shell,offline}:Props & {shell:Element}){
   </>,shell)}
   <div key={key} className="tc-view">
     {tab==="dating"?<DatingView client={world.dating[me]}/>:tab==="events"?<SceneView client={world.scene[me]}/>:
-     tab==="wall"?<WallView client={world.wall[me]}/>:profile}
+     tab==="wall"?<WallView client={world.wall[me]} practice={wallView.current}/>:profile}
   </div>
   {panel==="accounts"&&<Modal title="Switch account" close={close}>
     <p>Fictional students · Changes stay in this session. Switching discards unsent drafts.</p>
@@ -116,7 +119,7 @@ function Session({pictures,shell,offline}:Props & {shell:Element}){
     <p>All test activity and drafts will be lost. Your private pilot account stays unchanged.</p>
     <div className="tc-confirm"><button onClick={close}>Cancel</button>
      {panel==="exit"?<a className="action" href="/activity">Exit test campus</a>:
-     <button className="action" onClick={()=>{replace(createCampus(pictures,update));go("wall",0)}}>Reset all accounts</button>}</div>
+     <button className="action" onClick={()=>{wallView.current=newWallSession();replace(createCampus(pictures,update));go("wall",0)}}>Reset all accounts</button>}</div>
   </Modal>}
  </>;
 }

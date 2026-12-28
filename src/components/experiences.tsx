@@ -1,3 +1,5 @@
+import {Fragment} from "react";
+import {Icon} from "./afterhours/Icon";
 import { Star, CalendarDays, House, UserRound } from "lucide-react";
 
 export const experiences = [
@@ -14,10 +16,18 @@ export function SectionMark({ id }: { id: Tab }) {
 
 export function TabBar({current, select}:{current:string;select?:(id:Tab)=>void}) {
   return <nav className="dock" aria-label="Campus">
-    {tabs.map(({id,name})=><a key={id} href={select ? "#"+id : "/"+id}
+    {tabs.map(({id,name},index)=><Fragment key={id}>
+      {current==="wall"&&index===2&&<button className="wa-create" aria-label="New post" onClick={()=>window.dispatchEvent(new Event("ah-wall-create"))}><span><Icon name="plus"/></span></button>}
+      <a href={select ? "#"+id : "/"+id}
       aria-current={current===id?"page":undefined}
-      onClick={select?e=>{e.preventDefault();select(id)}:undefined}>
-      <SectionMark id={id}/>{name}
-    </a>)}
+      onClick={e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        if(id==="wall"&&current==="wall"&&document.querySelector(".wa-feed")){
+          e.preventDefault();window.dispatchEvent(new Event("ah-wall-top"));return
+        }
+        if(select){e.preventDefault();select(id)}
+      }}>
+      <SectionMark id={id}/>{current==="wall"&&<span className="wa-icon"><Icon name={id==="dating"?"heart":id==="events"?"calendar":id==="wall"?"home":"profile"} filled={id==="wall"}/></span>}{name}
+    </a></Fragment>)}
   </nav>;
 }

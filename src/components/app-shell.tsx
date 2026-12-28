@@ -119,7 +119,7 @@ export function PilotInfo(){
         <button aria-label="Close app details" onClick={()=>dialog.current?.close()}><X size={20}/></button>
       </header>
       <dl>
-        <div><dt>Release</dt><dd>M16</dd></div>
+        <div><dt>Release</dt><dd>M16.1</dd></div>
         <div><dt>Opened in</dt><dd>{android?"Android pilot":installed?"Home Screen":"Browser"}</dd></div>
         <div><dt>Page changes since load</dt><dd>{changes}</dd></div>
       </dl>

@@ -1,0 +1,34 @@
+@font-face {
+  font-family: AH-DM;
+  src: url('/ah-v1/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: AH-DM;
+  src: url('/ah-v1/dm-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+.scope {
+  --ink: #18171a;
+  --gray: #66676d;
+  --line: #e9e8eb;
+  --coral: #f44c50;
+  --side: clamp(16px,6.154vw,24px);
+  color-scheme: light;
+  font: 400 1rem/1.4 AH-DM, system-ui, sans-serif;
+  color: var(--ink);
+  background: white;
+  letter-spacing: -.015em;
+  text-align: left;
+  isolation: isolate;
+}
+.scope, .scope *, .scope *::after, .scope *::before { box-sizing:border-box; }
+.scope :where(p,h1,h2,figure,form) { margin:0; }
+.scope :where(button,input) { color:inherit; font:inherit; letter-spacing:inherit; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+.scope :where(button) { cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.scope :where(button:disabled) { cursor:default; }
+.scope :where(button:active:not(:disabled)) { opacity:.72; }
+.scope :where(button,a):focus-visible { outline:3px solid #d94340; outline-offset:-2px; }
+.scope svg { display:block; flex:none; }

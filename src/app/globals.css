@@ -52,3 +52,10 @@
 .shell[data-intent="/profile"] .dock a[href="/profile"]{
   background:var(--tint);color:var(--press)
 }
+
+/* The signed-out screens have their own insets and no member controls. */
+.shell:has([data-entry]){grid-template-rows:minmax(0,1fr);padding:0;--violet:#18171a;--tint:#fff0eb;--press:#18171a}
+.shell:has([data-entry])>:is(.masthead,.dock){display:none}
+main:has([data-entry])>.content{padding:0}
+main:has([data-entry=auth]){overflow:hidden}
+.shell[data-intent="/access"] [data-entry] a{opacity:.74}

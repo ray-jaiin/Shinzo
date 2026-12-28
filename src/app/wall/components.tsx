@@ -1,3 +1,4 @@
+import DesignPost from "@/components/afterhours/Post";
 import {ListPortrait} from "@/components/list-portrait";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {BarChart3,Check,ChevronDown,ChevronUp,Ellipsis,ImagePlus,MessageCircle,Share2,X} from "lucide-react";
@@ -93,11 +94,24 @@ function Poll({p,act,busy}:{p:Item;act:(d:Input)=>void;busy:boolean}){
    <span className="w-fill" style={{width:percent+"%"}}/><span>{option}</span><strong>{selected&&<Check size={15}/>}{percent}%</strong></button>
  })}<small>{total} {total===1?"vote":"votes"}</small></div>;
 }
-export function Post({p,client,now,thread,busy,act,show,discuss,reply,share,zoom}:{
+export function Post({p,client,now,thread,busy,act,show,discuss,reply,share,zoom,saved,toggle}:{
  p:Item;client:WallClient;now:number;thread:boolean;busy:boolean;act:(d:Input)=>void;
- show:()=>void;discuss:()=>void;reply:()=>void;share:()=>void;zoom:()=>void;
+ show:()=>void;discuss:()=>void;reply:()=>void;share:()=>void;zoom:()=>void;saved:boolean;toggle:()=>void;
 }){
  const [bad,broken]=useState(false);
+ if(!thread)return <DesignPost item={{
+   id:p.id,author:p.name,age:relative(p.created,now),meta:p.branch+" · "+p.year,
+   avatar:<Byline item={p} client={client}/>,text:p.text,score:p.score,replies:p.replies,
+   canVote:!p.mine,vote:p.vote===1?1:p.vote===-1?-1:0,pending:busy,saved,
+   media:p.image&&(bad?<button className="w-link" onClick={()=>broken(false)}>Retry image</button>:
+    <button aria-label="View image" data-no-swipe="" onClick={zoom}><img alt="Campus post attachment" loading="lazy" decoding="async" onError={()=>broken(true)} src={client.media(p,"image")}/></button>),
+   poll:p.options?{options:p.options.map((label,i)=>({label,count:p.totals?.[i]??0})),
+    selected:p.pick?p.pick-1:null,showResults:!!p.totals}:undefined
+  }} actions={{
+   thread:discuss,more:show,bookmark:toggle,share:client.test?undefined:share,
+   vote:value=>act({op:"vote",id:p.id,value}),
+   pick:i=>act({op:"poll",id:p.id,value:i===null?0:i+1})
+  }}/>;
  const vote=(v:number)=><button disabled={p.mine||busy} aria-label={v===1?"Upvote":"Downvote"} aria-pressed={p.vote===v}
    onClick={()=>act({op:"vote",id:p.id,value:p.vote===v?0:v})}>{v===1?<ChevronUp/>:<ChevronDown/>}</button>;
  return <article className={"w-post"+(p.parent?" w-nested":"")} id={"item-"+p.id}>

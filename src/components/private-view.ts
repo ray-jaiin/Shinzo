@@ -26,7 +26,7 @@ export function usePrivateView() {
       if (event.persisted) location.reload();
     };
     const expire = () => {
-      cancelTabRead();
+      cancelTabRead();window.dispatchEvent(new Event("ah-clear"));
       if (leaving) return;
       leaving=true;
       cover();
@@ -45,7 +45,7 @@ export function usePrivateView() {
 }
 
 export function notifySignOut(){
-  cancelTabRead();
+  cancelTabRead();window.dispatchEvent(new Event("ah-clear"));
   // Account performs the local redirect after notifying the other tabs.
   leaving=true;
   const channel=sessionChannel();

@@ -1,8 +1,11 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {ArrowLeft,ArrowUp,MessageCircle,Plus,RefreshCw,X} from "lucide-react";
-import {position} from "@/lib/feed";
-import {useFeedReturn} from "@/components/feed-return";
+import {ArrowLeft,ArrowUp,MessageCircle,RefreshCw,X} from "lucide-react";
+import {latestRead} from "@/lib/feed";
+import {Icon} from "@/components/afterhours/Icon";
+import {newWallSession,choices,useWallSession,useWallMotion,type Choice} from "@/components/afterhours/wall-session";
+import CampusBell from "../activity/bell";
+
 import {FeedLoading} from "@/components/feed-loading";
 import {usePrivateView} from "@/components/private-view";
 import {filters,ordered,threadOrder,reasons,uuid,type Input,type Item,type Feed,type WallClient} from "@/lib/wall";
@@ -13,21 +16,42 @@ import "./wall.css";
 type Overlay={title:string;item?:Item};
 const scroll=(top=0)=>requestAnimationFrame(()=>document.querySelector("main")?.scrollTo(0,top));
 const pos=()=>document.querySelector("main")?.scrollTop??0;
-export default function CampusWall(){return <WallView client={live}/>}
-export function WallView({client}:{client:WallClient}){
+export default function CampusWall({scope}:{scope:string}){return <WallView key={scope} scope={scope} client={live}/>}
+export function WallView({client,scope="",practice}:{client:WallClient;scope?:string;practice?:ReturnType<typeof newWallSession>}){
  usePrivateView();
- const [feed,set]=useState<Feed>(),[tab,filter]=useState(0),[thread,target]=useState(""),[newest,sort]=useState(false);
+ const view=useWallSession(scope,practice);
+ const [reads]=useState(latestRead);
+ const [query,search]=useState(""),[choice,choose]=useState<Choice>("All posts");
+ const [,redraw]=useState(0);
+ const [feed,set]=useState<Feed>(),[tab,filter]=useState(view.tab),[thread,target]=useState(""),[newest,sort]=useState(false);
  const [error,fail]=useState(""),[notice,say]=useState(""),[busy,work]=useState(false),[progress,update]=useState(0);
  const [sheet,open]=useState<Overlay>(),[text,type]=useState(""),[parent,to]=useState<Item>(),[attach,toggle]=useState(false);
  const [hidden,shield]=useState(false),[limit,more]=useState(25);
- const lock=useRef(false),seq=useRef(0),urlId=useRef(""),tabId=useRef(0),order=useRef<string[]>([]),positions=useRef([0,0,0]);
+ const lock=useRef(false),seq=useRef(0),urlId=useRef(""),tabId=useRef(view.tab),order=useRef<string[]>([]);
  const input=useRef<HTMLTextAreaElement>(null),token=useRef(""),suspended=useRef(false),count=useRef(25);
- const memory=useFeedReturn("wall",!client.test,!!feed&&!hidden,!!thread,tab,limit);
+ const place=view.places[tab];
+ const bar=useWallMotion(place,!!feed&&!hidden&&!thread,select,tab);
+ function resetTop(){
+  place.top=place.hidden=0;place.anchor="";document.querySelector("main")?.scrollTo(0,0);
+ }
+ function refine(q:string,kind:Choice){
+  place.choice=kind;place.query=q.trim().slice(0,100);
+  place.limit=count.current=25;more(25);dismiss();redraw(x=>x+1);resetTop()
+ }
+ function save(id:string){
+  if(view.saved.has(id))view.saved.delete(id);else view.saved.add(id);
+  redraw(x=>x+1)
+ }
+ useEffect(()=>{
+  function create(){if(feed&&!hidden&&!thread&&!busy&&!sheet)show("New post")}
+  window.addEventListener("ah-wall-create",create);
+  return ()=>window.removeEventListener("ah-wall-create",create);
+ },[feed,hidden,thread,busy,sheet]);
  const p=sheet?.item;
  const show=(title:string,item?:Item)=>{fail("");say("");open({title,item})};
  function dismiss(){if(!lock.current){open(undefined);fail("")}}
  function clear(){to(undefined);type("");toggle(false);token.current=""}
- function deny(){set(undefined);open(undefined);clear();order.current=[];say("")}
+ function deny(){Object.assign(view,newWallSession());set(undefined);open(undefined);clear();order.current=[];say("")}
  function processFeed(data:Feed,idx:number,freeze:boolean){
   const sorted=ordered(data.items,idx,Date.parse(data.now));
   const rank=new Map(order.current.map((id,i)=>[id,i]));
@@ -38,12 +62,16 @@ export function WallView({client}:{client:WallClient}){
   const epoch=++seq.current;
   try{
    if(id&&!uuid(id))throw new WallError("This link is unavailable.",404);
-   const data=await memory.reads.run(signal=>client.read(id||undefined,signal));
+   const data=await reads.run(signal=>client.read(id||undefined,signal));
    if(seq.current!==epoch||suspended.current)return;
    if(id&&!data.items.some(x=>x.id===id&&!x.root))throw new WallError("This thread is unavailable.",404);
-   if(!id)processFeed(data,tabId.current,freeze);
+   if(!id){
+    processFeed(data,tabId.current,freeze);
+    const allowed=new Set(data.items.filter(i=>!i.root).map(i=>i.id));
+    for(const saved of view.saved)if(!allowed.has(saved))view.saved.delete(saved);
+   }
    set(data);shield(false);if(!passive)fail("");
-   if(y!==undefined)memory.restore(y);
+   if(id||y===0)scroll(0);
   }catch(err){
    if(epoch!==seq.current)return;
    if(err instanceof WallError&&[401,403,404].includes(err.status))deny();
@@ -51,18 +79,19 @@ export function WallView({client}:{client:WallClient}){
    shield(false);fail(err instanceof Error?err.message:"Couldn’t load posts.");
   }
  }
- function move(id:string,idx:number,y=0){
+ function move(id:string,idx:number){
   urlId.current=id;tabId.current=idx;target(id);filter(idx);sort(false);
-  open(undefined);set(undefined);clear();fail("");say("");memory.restore(y);void load(id);
+  open(undefined);set(undefined);clear();fail("");say("");order.current=[];void load(id);
  }
  function select(idx:number){
-  if(!feed||busy)return;
-  positions.current[tab]=pos();tabId.current=idx;filter(idx);fail("");say("");
-  processFeed(feed,idx,false);set({...feed});scroll(idx===tab?0:positions.current[idx]);
-  history.replaceState({...history.state,wallTab:idx,wallY:positions.current[idx]},"");
+  if(!feed||busy||sheet)return;
+  if(idx===tab){resetTop();processFeed(feed,idx,false);set({...feed});return}
+  view.tab=idx;tabId.current=idx;filter(idx);fail("");say("");
+  count.current=view.places[idx].limit;more(count.current);
+  processFeed(feed,idx,false);
  }
  function discuss(id:string){
-  positions.current[tab]=pos();
+  window.dispatchEvent(new Event("ah-wall-save"));
   history.replaceState({...history.state,wallTab:tab,wallY:pos(),wallLimit:count.current},"");
   const url=new URL(location.href);url.searchParams.set("post",id);
   history.pushState({...history.state,wallDetail:true,wallTab:tab},"",url);
@@ -73,19 +102,16 @@ export function WallView({client}:{client:WallClient}){
   history.replaceState({...history.state,wallDetail:false,wallY:0},"",url);move("",tabId.current);
  }
  useEffect(()=>{
-  function restore(event?:PopStateEvent){
+  function restore(){
    if(location.protocol!=="file:" && location.pathname!=="/wall" && !(client.test&&location.pathname==="/admin"))return;
    const id=new URLSearchParams(location.search).get("post")||"";
-   const state=history.state;
-   const saved=!event&&!location.search?memory.saved():undefined;
-   const view=saved??position(state?.wallTab,state?.wallY,state?.wallLimit);
-   count.current=view.limit;more(view.limit);
-   positions.current[view.tab]=view.top;
-   move(id,view.tab,id?0:view.top);
+   const current=view.places[view.tab];
+   count.current=current.limit;more(current.limit);
+   move(id,view.tab);
   }
   function visibility(){
    suspended.current=document.hidden;
-   if(document.hidden){seq.current++;memory.reads.cancel();shield(true)}else void load();
+   if(document.hidden){seq.current++;reads.cancel();shield(true)}else void load();
   }
   restore();
   window.addEventListener("popstate",restore);document.addEventListener("visibilitychange",visibility);
@@ -99,17 +125,19 @@ export function WallView({client}:{client:WallClient}){
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>say(""),3500);return ()=>clearTimeout(t)},[notice]);
  async function act(data:Input,file?:File){
   if(lock.current)return;
-  const epoch=++seq.current;memory.reads.cancel();lock.current=true;work(true);update(0);fail("");say("");
+  const epoch=++seq.current;reads.cancel();lock.current=true;work(true);update(0);fail("");say("");
   try{
    const result=await client.write(data,file,update);
    if(epoch!==seq.current||suspended.current)return;
    open(undefined);
    if(data.op==="report"){say(client.test?"Test report only. Nothing was sent.":"Report sent for review.");return}
    if(data.op==="post"){
-    tabId.current=1;filter(1);history.replaceState({...history.state,wallTab:1,wallY:0},"");set(undefined);
+    view.tab=tabId.current=1;view.places[1]=newWallSession().places[1];count.current=25;more(25);filter(1);history.replaceState({...history.state,wallTab:1,wallY:0},"");set(undefined);
     await load("",0,false);say(client.test?"Added to the test feed.":"Posted to the Wall.");return
    }
    if(data.op==="block"||data.op==="delete"){
+    view.saved.delete(String(data.id));
+    if(data.op==="block"){view.saved.clear();view.places=newWallSession().places;count.current=25;more(25)}
     set(undefined);if(thread===data.id){home();return}
    }
    if(data.op==="reply")clear();
@@ -122,27 +150,54 @@ export function WallView({client}:{client:WallClient}){
   }finally{lock.current=false;work(false)}
  }
  const items=feed?.items??[],map=new Map(items.map(i=>[i.id,i]));
- const root=map.get(thread),rows=order.current.slice(0,limit).map(id=>map.get(id)).filter((p):p is Item=>!!p);
+ const root=map.get(thread);
+ const narrowed=!!place.query||place.choice!=="All posts";
+ const matches=order.current.map(id=>map.get(id)).filter((p):p is Item=>!!p&&
+  (place.choice==="All posts"|| (place.choice==="Saved"?view.saved.has(p.id):place.choice==="Photos"?p.image:!p.image&&!p.options))&&
+  (!place.query||[p.text,p.name,p.branch,...p.options??[]].join(" ").toLowerCase().includes(place.query.toLowerCase())));
+ const rows=matches.slice(0,limit);
  function render(i:Item){
-  return <Post key={i.id} p={i} now={Date.parse(feed!.now)} client={client} thread={!!thread} busy={busy} act={act}
+  return <Post saved={view.saved.has(i.id)} toggle={()=>save(i.id)} key={i.id} p={i} now={Date.parse(feed!.now)} client={client} thread={!!thread} busy={busy} act={act}
    show={()=>show("Options",i)} discuss={()=>discuss(i.id)} zoom={()=>show("Photo",i)} share={()=>show("Share post",i)}
    reply={()=>{to(i.root?i:undefined);token.current="";input.current?.focus()}}/>
  }
- return <div className={"wall"+(hidden?" w-covered":"")}>
-  {thread?<header className="w-title"><button aria-label="Back" onClick={()=>history.state?.wallDetail?history.back():home()}><ArrowLeft size={22}/></button><h1>Thread</h1></header>:
-    <div className="w-tabs" aria-label="Wall filters">{filters.map((s,i)=><button key={s} aria-pressed={tab===i} onClick={()=>select(i)}>{s}</button>)}</div>}
+ return <div className={"wall"+(hidden?" w-covered":"")+(thread?"":" wa-feed")+(client.test?"":" wa-live")}>
+  {thread?<header key="thread" className="w-title"><button aria-label="Back" onClick={()=>history.state?.wallDetail?history.back():home()}><ArrowLeft size={22}/></button><h1>Thread</h1></header>:
+    <header key="feed" ref={bar} className="wa-top">
+      <div className="wa-brandRow">
+       {client.test?<div className="wa-brand" role="img" aria-label="afterhours"/>:<a className="wordmark" href="/" aria-label="AfterHours home"><span className="wa-brand"/></a>}
+       <button aria-label="Search Wall" onClick={()=>{search(place.query);show("Search Wall")}}><Icon name="search"/></button>
+       {!client.test&&<CampusBell inline/>}
+      </div>
+      <div className="wa-tabs" aria-label="Wall filters">{filters.map((s,i)=>
+       <button key={s} aria-pressed={tab===i} onClick={()=>select(i)}><span>{i===0&&<Icon name="trend" size={22}/>}{s}</span></button>)}
+       <button aria-label="Filter Wall" aria-expanded={sheet?.title==="Filter Wall"} onClick={()=>{choose(place.choice);show("Filter Wall")}}><Icon name="filter"/></button>
+      </div>
+    </header>}
+  {!thread&&narrowed&&<div className="wa-query"><span>{place.choice}{place.query?" · "+place.query:""}</span><button onClick={()=>refine("","All posts")}>Reset</button></div>}
+  {sheet?.title==="Search Wall"&&<Sheet title={sheet.title} close={dismiss}>
+   <form className="fields" onSubmit={e=>{e.preventDefault();refine(query,place.choice)}}>
+    <label>Search loaded posts in {filters[tab]}<input type="search" autoFocus maxLength={100} value={query} onChange={e=>search(e.target.value)}/></label>
+    <button className="action">Search</button><button type="button" onClick={()=>refine("",place.choice)}>Clear search</button>
+   </form></Sheet>}
+  {sheet?.title==="Filter Wall"&&<Sheet title={sheet.title} close={dismiss}>
+   {choices.map(kind=><button key={kind} aria-pressed={choice===kind} className="wa-choice" onClick={()=>choose(kind)}>{kind}{choice===kind&&<Icon name="tick"/>}</button>)}
+   <p>Saved posts are available only in this tab’s current session, while you still have access.</p>
+   <button className="action" onClick={()=>refine(place.query,choice)}>Apply</button>
+   <button onClick={()=>refine("","All posts")}>Reset</button></Sheet>}
   {notice&&<div className="w-notice" role="status">{notice}</div>}
   {!sheet&&error&&<div className="w-alert" role="alert">{error}<button onClick={()=>{fail("");void load()}}>Retry</button></div>}
   {!feed&&!error&&<FeedLoading label={thread?"Loading thread…":"Loading the Wall…"}/>}
   {feed&&!thread&&<>
    {rows.map(render)}
-   {!rows.length&&<div className="w-empty"><MessageIcon/><h2>{tab===2?"No polls yet":"Start the conversation"}</h2>
+   {!rows.length&&narrowed&&<p className="w-empty">No matching posts in {filters[tab]}.</p>}
+   {!rows.length&&!narrowed&&<div className="w-empty"><MessageIcon/><h2>{tab===2?"No polls yet":"Start the conversation"}</h2>
     <p>{tab===2?"Give your campus a choice.":"Ask a question or share something from NSUT."}</p>
     <button className="action" onClick={()=>show("New post")}>Create a post</button></div>}
-   {order.current.length>limit&&<button className="w-link w-more" onClick={()=>{count.current+=25;more(count.current)}}>Show more</button>}
-   <div className="w-foot"><button disabled={busy} onClick={()=>load("",0,false)}><RefreshCw size={15}/>Refresh</button>
+   {matches.length>limit&&<button className="w-link w-more" onClick={()=>{place.limit=count.current+=25;more(count.current)}}>Show more</button>}
+   <div className="w-foot"><button disabled={busy} onClick={()=>{resetTop();void load("",0,false)}}><RefreshCw size={15}/>Refresh</button>
     {process.env.NODE_ENV==="development"&&!client.test&&<a href="/wall?practice=1">Try fictional posts</a>}</div>
-   <button className="w-add" disabled={busy} aria-label="New post" onClick={()=>show("New post")}><Plus size={27}/></button>
+
   </>}
   {feed&&root&&<>
    {render(root)}
@@ -163,6 +218,7 @@ export function WallView({client}:{client:WallClient}){
   {sheet?.title==="New post"&&feed&&<Composer test={client.test} me={feed.me} busy={busy} error={error} progress={progress} close={dismiss} send={act}/>}
   {sheet&&p&&<Sheet title={sheet.title} close={dismiss} key={sheet.title}>
    {error&&<p role="alert">{error}</p>}
+   {sheet.title==="Options"&&!p.root&&!client.test&&<button onClick={()=>show("Share post",p)}>Share post</button>}
    {sheet.title==="Options"&&(p.mine?<button className="w-danger" onClick={()=>show("Delete",p)}>Delete {p.root?"reply":"post"}</button>:
     <><button onClick={()=>show("Report",p)}>Report</button><button className="w-danger" onClick={()=>show("Block",p)}>Block author</button></>)}
    {sheet.title==="Photo"&&<img className="w-large" src={client.media(p,"image")} alt="Expanded attachment"/>}
