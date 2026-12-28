@@ -9,7 +9,7 @@ interface Prompt extends Event {
 
 export function OfflineSupport(){
   useEffect(()=>{
-    if(process.env.NODE_ENV==="production"&&window.isSecureContext&&"serviceWorker" in navigator){
+    if(!navigator.userAgent.includes("AfterHoursPilot/1")&&process.env.NODE_ENV==="production"&&window.isSecureContext&&"serviceWorker" in navigator){
       // Browsing and authentication must work even when workers are unavailable.
       void navigator.serviceWorker.register("/ah-worker.js",{scope:"/",updateViaCache:"none"}).catch(()=>{});
     }
@@ -24,7 +24,7 @@ export function Install(){
     const standalone=matchMedia("(display-mode: standalone)");
     const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
     function detect(){
-      if(standalone.matches||(navigator as Navigator&{standalone?:boolean}).standalone)setMode("standalone");
+      if(navigator.userAgent.includes("AfterHoursPilot/1")||standalone.matches||(navigator as Navigator&{standalone?:boolean}).standalone)setMode("standalone");
       else if(!window.isSecureContext)setMode("unavailable");
       else setMode(apple?"apple":"browser");
     }

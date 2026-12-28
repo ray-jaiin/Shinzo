@@ -1,3 +1,4 @@
+import {tabFetch} from "../../lib/private-request";
 export const api="/api/rendezvous";
 export class Failure extends Error{
   constructor(message:string,readonly status:number){super(message)}
@@ -19,7 +20,7 @@ export const live:Client={
     try{
       const options:RequestInit=upload?{method:"PUT",body:upload}:op==="read"?{}:{
         method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op,...data})};
-      const res=await fetch(api+(upload?"?slot="+data.slot:""),{...options,cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error",signal:timer.signal});
+      const res=await tabFetch(api+(upload?"?slot="+data.slot:""),{...options,cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error",signal:timer.signal});
       const body=await res.json();
       if(!res.ok)throw new Failure(body.error||"Please try again.",res.status);
       return body;

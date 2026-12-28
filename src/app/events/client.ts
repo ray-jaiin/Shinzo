@@ -1,3 +1,4 @@
+import {tabFetch} from "../../lib/private-request";
 import type {SceneClient,Input} from "@/lib/scene";
 export class SceneError extends Error{constructor(message:string,readonly status:number){super(message)}}
 async function request(path:string,signal:AbortSignal,data?:Input,file?:File){
@@ -5,7 +6,7 @@ async function request(path:string,signal:AbortSignal,data?:Input,file?:File){
   const form=new FormData();
   if(data)form.set("data",JSON.stringify(data));
   if(file)form.set("cover",file);
-  const r=await fetch("/api/scene"+path,{method:data?"POST":"GET",body:data?form:undefined,signal,cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error"});
+  const r=await tabFetch("/api/scene"+path,{method:data?"POST":"GET",body:data?form:undefined,signal,cache:"no-store",mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error"});
   const out=await r.json();
   if(!r.ok)throw new SceneError(out.error,r.status);
   return out;

@@ -1,10 +1,11 @@
+import {tabFetch} from "../../lib/private-request";
 import type {WallClient} from "@/lib/wall";
 export class WallError extends Error{constructor(message:string,readonly status:number){super(message)}}
 const offline="Connection interrupted. Please try again.";
 export const live:WallClient={
  async read(id,signal){
   try{
-   const response=await fetch("/api/wall"+(id?"?post="+encodeURIComponent(id):""),{
+   const response=await tabFetch("/api/wall"+(id?"?post="+encodeURIComponent(id):""),{
     mode:"same-origin",credentials:"same-origin",referrerPolicy:"origin",redirect:"error",cache:"no-store",signal});
    const data=await response.json();
    if(!response.ok)throw new WallError(data.error,response.status);

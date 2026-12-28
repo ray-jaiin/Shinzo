@@ -135,7 +135,7 @@ export function SceneView({client}:{client:SceneClient}){
    <div className="sc-inline sc-when"><CalendarDays size={16}/>{when(p.start,now)}</div>
    <p className="sc-place">{p.visible?p.place:"Location shared after approval"}</p>
    {p.body&&<p className="sc-body">{p.body}</p>}
-   {p.image&&<img key={p.revision} className="sc-cover" loading="lazy" src={client.cover(p)} alt={"Cover for "+p.title}/>}
+   {p.image&&<img key={p.revision} className="sc-cover" loading="lazy" decoding="async" src={client.cover(p)} alt={"Cover for "+p.title}/>}
    <div className="sc-votes">{(["yes","no"] as const).map(v=>{
     const selected=p.choice===v;
     return <button key={v} disabled={busy||done||p.manager||(!selected&&(p.closed||(v==="yes"&&full&&p.mode!=="approval")))}

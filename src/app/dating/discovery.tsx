@@ -44,6 +44,24 @@ export function Safety({chat=false,close,act}:{chat?:boolean;close:()=>void;act:
   </Sheet>
 }
 
+// Reserve each frame, but avoid competing with the leading portrait for bandwidth.
+function CardPhoto({slot,src,onLoad,onError}:{slot:number;src:string;onLoad:()=>void;onError:()=>void}){
+  const image=useRef<HTMLImageElement>(null);
+  const [near,reveal]=useState(slot===1||src.startsWith("data:"));
+  useEffect(()=>{
+    const el=image.current;
+    if(!el||near)return;
+    if(typeof IntersectionObserver==="undefined"){reveal(true);return}
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){observer.disconnect();reveal(true)}
+    },{root:el.closest("main"),rootMargin:"230px 0px"});
+    observer.observe(el);
+    return ()=>observer.disconnect();
+  },[near]);
+  return <img ref={image} alt={"Discovery photo "+slot+" of 3"} decoding="async" fetchPriority={slot===1?"high":"auto"}
+    src={near?src:undefined} onLoad={onLoad} onError={onError}/>;
+}
+
 export function Discovery({card,remaining,decide,reload,photos,manage}:{
   card:DiscoveryCard;remaining:number;photos:string[];manage:()=>void;
   decide:(op:"like"|"pass"|SafetyAction,extra?:{reason?:string}|Introduction)=>void;reload:()=>void;
@@ -64,7 +82,7 @@ export function Discovery({card,remaining,decide,reload,photos,manage}:{
         <p>Photo unavailable. This profile may have paused.</p>
         <button className="rv-outline" onClick={reload}>Refresh discovery</button>
       </div>:<>
-        <img alt={"Discovery photo "+i+" of 3"} src={photos[i-1]}
+        <CardPhoto slot={i} src={photos[i-1]}
           onLoad={()=>update(s=>({...s,[i]:"ready"}))} onError={()=>update(s=>({...s,[i]:"failed"}))}/>
         {!status[i]&&<span role="status">Loading photo…</span>}
         {replyButton(`photo${i}`,"photo "+i,status[i]!=="ready")}

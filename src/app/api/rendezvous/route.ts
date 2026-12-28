@@ -56,9 +56,9 @@ async function handle(req:Request) {
     return list.data.map(p=>p.name as string);
   };
   if(req.method==="GET"){
-    const {details,revision,active,approved,photos,remaining,card}=await rpc("read");
+    const [{details,revision,active,approved,photos,remaining,card},choices]=await Promise.all([rpc("read"),programmes()]);
     return reply({details,revision,active:active===true,approved:approved===true,
-      photos:[0,1,2].map(i=>photos?.[i]===true),remaining,programmes:await programmes(),
+      photos:[0,1,2].map(i=>photos?.[i]===true),remaining,programmes:choices,
       card:active===true&&approved===true?discoveryCard(card):undefined});
   }
   if(req.method!=="POST"||req.headers.get("content-type")?.split(";")[0]!=="application/json"||!size||size>8192)

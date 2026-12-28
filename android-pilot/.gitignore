@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+local.properties
+*.iml
+build/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.properties.local
+
+/gradle/wrapper/gradle-wrapper.jar

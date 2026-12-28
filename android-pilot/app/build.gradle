@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'in.afterhours.pilot'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'in.afterhours.pilot'
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName '0.16.0-pilot'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -108,7 +108,7 @@ export function Post({p,client,now,thread,busy,act,show,discuss,reply,share,zoom
   <div className="w-grid">
    <div>{thread?<p className="w-body">{p.text}</p>:<button className="w-body" onClick={discuss}>{p.text}</button>}
     {p.image&&(bad?<button className="w-link" onClick={()=>broken(false)}>Retry image</button>:
-     <button aria-label="View image" className="w-media" onClick={zoom}><img alt="Campus post attachment" loading="lazy" onError={()=>broken(true)} src={client.media(p,"image")}/></button>)}
+     <button aria-label="View image" className="w-media" onClick={zoom}><img alt="Campus post attachment" loading="lazy" decoding="async" onError={()=>broken(true)} src={client.media(p,"image")}/></button>)}
     {p.options&&<Poll p={p} act={act} busy={busy}/>}
     <div className="w-bottom">
      {!p.root&&<button onClick={thread?reply:discuss}><MessageCircle size={18}/>{p.replies===1?"1 reply":p.replies+" replies"}</button>}

@@ -92,3 +92,10 @@ details p{padding-bottom:16px}
 }
 @keyframes load-turn{to{transform:rotate(1turn)}}
 @keyframes load-fade{to{opacity:.5}}
+
+/* Immediate press feedback. Keep hit areas, layout and reduced-motion behavior intact. */
+@media(prefers-reduced-motion:no-preference){
+ .dock a svg,.rv-decisions button,.w-add,.sc-add,.w-bottom button svg{transition:transform .12s ease-out}
+ .dock a:active svg,.w-bottom button:active svg{transform:scale(.88)}
+ .rv-decisions button:active,.w-add:active,.sc-add:active{transform:scale(.94)}
+}

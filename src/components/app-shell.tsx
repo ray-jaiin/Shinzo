@@ -2,6 +2,7 @@
 import {useCallback,useContext,useEffect,useRef,useState,useTransition,type MouseEvent,type ReactNode} from "react";
 import {usePathname,useRouter} from "next/navigation";
 import {LockKeyhole, X} from "lucide-react";
+import {startTabRead,cancelTabRead} from "@/lib/private-request";
 import {campusPath} from "@/lib/destination";
 import {FeedProvider} from "./feed-return";
 import {RouteContext,type OpenPage} from "./route-context";
@@ -14,14 +15,29 @@ export function AppShell({children,accountShortcut}:{children:ReactNode;accountS
   const [retry,setRetry]=useState<{path:string;replace:boolean}>();
   useEffect(()=>{setRetry(undefined)},[pathname]);
 
+  useEffect(()=>{
+    const events=["pagehide","popstate","offline"] as const;
+    events.forEach(name=>window.addEventListener(name,cancelTabRead));
+    document.addEventListener("visibilitychange",cancelTabRead);
+    return ()=>{
+      cancelTabRead();
+      events.forEach(name=>window.removeEventListener(name,cancelTabRead));
+      document.removeEventListener("visibilitychange",cancelTabRead);
+    };
+  },[]);
   const open=useCallback<OpenPage>((path,replace=false)=>{
     if(!campusPath(path))return;
+    cancelTabRead();
     if(navigator.onLine===false){
       setRetry({path,replace});
       return;
     }
     setRetry(undefined);
     if(accountShortcut&&path==="/profile")path="/account";
+    if(accountShortcut&&["/dating","/events","/wall","/account"].includes(location.pathname)&&
+       !location.search&&document.querySelector("main .member-card,main .wall,main .scene,main .rv")){
+      startTabRead(path);
+    }
     const destination=path.split("?")[0];
     setIntent(destination==="/account"?"/profile":destination);
     start(()=>{
@@ -78,6 +94,7 @@ export function PilotInfo(){
   const path=usePathname();
   const previous=useRef(path);
   const [changes,count]=useState(0);
+  const [android,isAndroid]=useState(false);
   const [installed,setInstalled]=useState(false);
   useEffect(()=>{
     if(path!==previous.current){
@@ -87,7 +104,9 @@ export function PilotInfo(){
     }
   },[path]);
   function show(){
-    setInstalled(matchMedia("(display-mode: standalone)").matches ||
+    const native=navigator.userAgent.includes("AfterHoursPilot/1");
+    isAndroid(native);
+    setInstalled(native||matchMedia("(display-mode: standalone)").matches ||
       (navigator as Navigator & {standalone?:boolean}).standalone===true);
     dialog.current?.showModal();
   }
@@ -100,8 +119,8 @@ export function PilotInfo(){
         <button aria-label="Close app details" onClick={()=>dialog.current?.close()}><X size={20}/></button>
       </header>
       <dl>
-        <div><dt>Release</dt><dd>M15</dd></div>
-        <div><dt>Opened in</dt><dd>{installed?"Home Screen":"Browser"}</dd></div>
+        <div><dt>Release</dt><dd>M16</dd></div>
+        <div><dt>Opened in</dt><dd>{android?"Android pilot":installed?"Home Screen":"Browser"}</dd></div>
         <div><dt>Page changes since load</dt><dd>{changes}</dd></div>
       </dl>
       <p>{installed?"Switch tabs and check this count again. It resets on a full reload.":"For a full-screen view on iPhone, open the AfterHours icon on your Home Screen."}</p>

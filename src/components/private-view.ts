@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { cancelTabRead } from "../lib/private-request";
 
 // BroadcastChannel also delivers to other channel objects in this same tab.
 // Only the first handler here should clear the current document.
@@ -25,6 +26,7 @@ export function usePrivateView() {
       if (event.persisted) location.reload();
     };
     const expire = () => {
+      cancelTabRead();
       if (leaving) return;
       leaving=true;
       cover();
@@ -43,6 +45,7 @@ export function usePrivateView() {
 }
 
 export function notifySignOut(){
+  cancelTabRead();
   // Account performs the local redirect after notifying the other tabs.
   leaving=true;
   const channel=sessionChannel();
