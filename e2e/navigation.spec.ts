@@ -84,8 +84,8 @@ test("every section and profile supports direct entry and refresh", async ({page
 
 test("homepage shortcuts, icon and keyboard focus", async ({page}) => {
   await page.goto("/");
-  await expect(page.locator('link[rel="icon"][href="/ah.svg"]')).toHaveCount(1);
-  expect((await page.request.get("/ah.svg")).ok()).toBe(true);
+  await expect(page.locator('link[rel="icon"][href="/ah2/brand/symbol.svg"]')).toHaveCount(1);
+  expect((await page.request.get("/ah2/brand/symbol.svg")).ok()).toBe(true);
   const logo = page.getByRole("link",{name:"AfterHours home"});
   await page.keyboard.press("Tab");
   await expect(logo).toBeFocused();

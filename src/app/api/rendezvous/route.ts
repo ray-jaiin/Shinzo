@@ -6,6 +6,7 @@ import { discoveryCard, visibleInfo, isRef, subjects, type Match, type Conversat
 
 const validText=(s:unknown,max:number):s is string=>typeof s==="string"&&!!s.trim()&&s.length<=max&&!/[\u0000-\u001f]/.test(s);
 async function handle(req:Request) {
+  if(process.env.AH_RENDEZVOUS_V3==="1"||process.env.AH_RV_HOLD==="1")return fail("Refresh to use Rendezvous.",409);
   if(req.headers.get("sec-fetch-site")==="cross-site" || !allowed(req)) return fail("Private testing only.",403);
   const auth=await member();
   if(!auth) return fail("Sign in again to continue.",401);
@@ -38,7 +39,9 @@ async function handle(req:Request) {
     if(req.method!=="PUT"||ref!==null||thread!==null||!size||size>2097152)return fail("Choose a still image up to 2 MB.");
     const clean=await portrait(Buffer.from(await req.arrayBuffer()),req.headers.get("content-type")??"").catch(()=>null);
     if(!clean||clean.length>2097152)return fail("Use a still JPEG, PNG or WebP up to 2 MB and 16 megapixels.");
-    if(!(await rpc("read")).details)return fail("Save your details first.");
+    const existing=(await rpc("read")).details;
+    if(existing?.answers)return fail("Reopen Rendezvous V3 to edit these photos.",409);
+    if(!existing)return fail("Save your details first.");
     const file=auth.id+"/"+crypto.randomUUID()+".webp";
     if((await bucket.upload(file,clean,{contentType:"image/webp",cacheControl:"0"})).error)
       return fail("Upload failed. Please try again.",503);
@@ -56,9 +59,9 @@ async function handle(req:Request) {
     return list.data.map(p=>p.name as string);
   };
   if(req.method==="GET"){
-    const [{details,revision,active,approved,photos,remaining,card},choices]=await Promise.all([rpc("read"),programmes()]);
+    const [{details,revision,active,approved,photos,card},choices]=await Promise.all([rpc("read"),programmes()]);
     return reply({details,revision,active:active===true,approved:approved===true,
-      photos:[0,1,2].map(i=>photos?.[i]===true),remaining,programmes:choices,
+      photos:[0,1,2].map(i=>photos?.[i]===true),programmes:choices,
       card:active===true&&approved===true?discoveryCard(card):undefined});
   }
   if(req.method!=="POST"||req.headers.get("content-type")?.split(";")[0]!=="application/json"||!size||size>8192)
@@ -66,6 +69,7 @@ async function handle(req:Request) {
   const input=await req.json().catch(()=>null);
   const op=input?.op;
   if(op==="save"){
+    if((await rpc("read")).details?.answers)return fail("Reopen Rendezvous V3 to edit this profile.",409);
     const details=validateDetails(input.details,await programmes());
     if(!details?.visibility)return fail("Check your age range, five different songs, 2–8 interests and two different prompts. Enter height and academic year if you chose to display them.");
     await rpc(op,details);
@@ -98,7 +102,7 @@ async function handle(req:Request) {
     const intro=subject!==undefined||note!==undefined;
     if(intro&&(op!=="like"||!subjects.includes(subject)||!validText(note,240)))return fail("Choose a photo or prompt and write up to 240 characters.");
     const result=await rpc(op,{ref,revision,reason:op==="report"?input.reason:null,...(intro?{subject,note:note.trim()}:{})});
-    if(result.limit)return fail("All ten likes used. Try again after midnight IST.",429);
+    if(result.limit)return fail("You can like more profiles tomorrow.",429);
     if(!result.ok)return fail("This profile has changed. Refresh to continue.",409);
     return reply({ok:true,thread:result.thread??undefined});
   }else return fail("Unknown action.");

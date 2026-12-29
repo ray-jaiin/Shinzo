@@ -7,9 +7,10 @@ function manifest():MetadataRoute.Manifest {
     lang:"en-IN", start_url:"/?launch=1",scope:"/",display:"standalone",
     theme_color:"#ffffff", background_color:"#ffffff",
     icons:[
-      {src:"/afterhours-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
-      {src:"/afterhours-512.png",sizes:"512x512",type:"image/png",purpose:"any"},
-      {src:"/afterhours-maskable.png",sizes:"512x512",type:"image/png",purpose:"maskable"}
+      {src:"/ah2/brand/icon-maskable-192.png",sizes:"192x192",type:"image/png",purpose:"maskable"},
+      {src:"/ah2/brand/icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
+      {src:"/ah2/brand/icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},
+      {src:"/ah2/brand/icon-maskable-512.png",sizes:"512x512",type:"image/png",purpose:"maskable"}
     ]
   };
 }

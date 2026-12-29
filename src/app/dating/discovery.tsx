@@ -97,7 +97,7 @@ export function Discovery({card,remaining,decide,reload,photos,manage}:{
     <div className="row"><h2>{card.first||"Profile #AH-"+card.ref.slice(0,8).toUpperCase()}</h2>
       <button aria-label="Profile options" className="rv-icon" onClick={()=>show(true)}><Ellipsis/></button></div>
     {photo(1)}{prompt(1)}<Information data={card}/>{photo(2)}{prompt(2)}{photo(3)}
-    <p className="rv-count">{remaining?remaining+" of 10 likes left today":"All 10 likes used"} · Resets at midnight IST</p>
+    {remaining>=0&&<p className="rv-count">{remaining?remaining+" of 10 likes left today":"All 10 likes used"} · Resets at midnight IST</p>}
     <button className="rv-outline" onClick={manage}>Profile and preferences</button>
     <div className="rv-decisions">
       <button aria-label="Pass" title="Pass" onClick={()=>decide("pass")}><X/></button>

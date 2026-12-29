@@ -59,3 +59,30 @@
 main:has([data-entry])>.content{padding:0}
 main:has([data-entry=auth]){overflow:hidden}
 .shell[data-intent="/access"] [data-entry] a{opacity:.74}
+
+/* Keep pilot preview and fallback navigation independent. */
+.shell .wa-brandRow .new17{display:none}
+.shell[data-market] .wa-brandRow .new17{display:grid;place-items:center}
+.new17 span{display:grid;place-items:center;background:#191b21;color:white;border-radius:50%;width:32px;height:32px}
+.wa-brandRow .wordmark{margin-right:auto}
+.shell[data-market] .dock.dock17{display:grid;grid-template-columns:1.24fr .87fr 1fr .87fr .99fr;min-height:calc(73px + env(safe-area-inset-bottom));border-color:#e5e8e7}
+.shell[data-market] .dock.dock17 a{color:#666974;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:-.02em}
+.shell[data-market] .dock.dock17 a[aria-current]{color:#191f21}
+.shell[data-market] .dock.dock17 a[aria-current] svg{fill:none}
+.shell[data-market] .dock.dock17 a[aria-current][href="/wall"]{color:#b73550}
+.shell[data-market] .dock.dock17 a[aria-current][href="/market"]{color:#3359de}
+.shell[data-market] .dock.dock17 a[aria-current][href="/dating"]{color:#14756e}
+.shell[data-intent="/market"] .dock a[href="/market"]{background:#edf2ff}
+@media(max-width:350px){.shell[data-market] .dock.dock17 a{font-size:.66rem}}
+
+.shell[data-market][data-intent="/dating"] .dock17 a[href="/dating"]{color:#155e5c;background:#e9f2f0}
+.shell[data-market][data-intent="/market"] .dock17 a[href="/market"]{color:#3359de;background:#edf2ff}
+.shell[data-market] .dock17 a:active{opacity:.65;transition:none;transform:scale(.96)}
+.shell[data-market] .dock17 a{touch-action:manipulation}
+.shell:has([data-entry])>.dock.dock17{display:none}
+
+/* Keep the current tab mounted while the destination is being authorised.
+   Immediate pressed feedback is on the tab itself. Announce longer waits. */
+.shell .route-status17{position:absolute;z-index:10;pointer-events:none;inset:0 0 auto;height:3px;background:var(--press);text-indent:-9999px;overflow:hidden}
+.shell[data-intent="/dating"] .route-status17{background:#155e5c}
+.shell[data-intent="/market"] .route-status17{background:#3359de}

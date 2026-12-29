@@ -1,3 +1,4 @@
+import prompts from "@/components/ah2/prompts.json";
 import {allowed,member,privileged,fail,reply} from "@/lib/server/session";
 import {adminInput} from "@/lib/admin-input";
 
@@ -35,6 +36,7 @@ export async function POST(req:Request){
     return new Response(data,{headers:{"Content-Type":"image/webp","Cache-Control":"private, no-store",
      "X-Content-Type-Options":"nosniff","Cross-Origin-Resource-Policy":"same-origin"}});
   }
+  if(result.review?.prompts)result.review.prompts=result.review.prompts.map(([label,answer]:string[])=>[(prompts.find(p=>p.text===label)?.emoji||"💬")+" "+label,answer]);
   return reply(result);
  }catch{return fail("Admin service unavailable. Try again.",503)}
 }

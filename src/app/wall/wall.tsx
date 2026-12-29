@@ -166,6 +166,7 @@ export function WallView({client,scope="",practice}:{client:WallClient;scope?:st
     <header key="feed" ref={bar} className="wa-top">
       <div className="wa-brandRow">
        {client.test?<div className="wa-brand" role="img" aria-label="afterhours"/>:<a className="wordmark" href="/" aria-label="AfterHours home"><span className="wa-brand"/></a>}
+       {!client.test&&<button className="new17" aria-label="New post" title="Create post" onClick={()=>window.dispatchEvent(new Event("ah-wall-create"))}><span><Icon name="plus" size={20}/></span></button>}
        <button aria-label="Search Wall" onClick={()=>{search(place.query);show("Search Wall")}}><Icon name="search"/></button>
        {!client.test&&<CampusBell inline/>}
       </div>

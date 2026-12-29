@@ -1,3 +1,4 @@
+import {rollout} from "@/lib/server/rollout";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import { settings } from "@/lib/server/settings";
@@ -12,7 +13,7 @@ export const viewport = { themeColor:"#ffffff", width: "device-width", initialSc
 
 export const metadata = {
   title: { default: "AfterHours · NSUT", template: "%s · AfterHours" },
-  icons: { icon: "/ah.svg", apple:"/afterhours-apple.png" },
+  icons: { icon: "/ah2/brand/symbol.svg", apple:"/ah2/brand/icon-180.png" },
   applicationName:"AfterHours",
   appleWebApp:{capable:true,title:"AfterHours",statusBarStyle:"default"},
   robots: { index: false, follow: false }
@@ -27,7 +28,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html lang="en">
       <head><link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" /></head>
       <body>
-        <AppShell accountShortcut={accountShortcut}>
+        <AppShell accountShortcut={accountShortcut} features={config?rollout():undefined}>
           <header className="masthead">
             <a href="/" className="wordmark" aria-label="AfterHours home">
               <Brand />
@@ -39,7 +40,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           </header>
 
           {children}
-          <Navigation />
+          <Navigation market={!!config&&rollout().market}/>
           <OfflineSupport />
         </AppShell>
       </body>

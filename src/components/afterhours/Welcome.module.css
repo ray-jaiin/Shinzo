@@ -37,7 +37,7 @@
 .brand, .content { width: min(100%, 430px); margin-inline: auto; }
 .brand {
   height: 2.125rem;
-  background: url('/ah-v1/afterhours-white.png') left center / contain no-repeat;
+  background: url('/ah2/brand/afterhours-white.svg') left center / 164px auto no-repeat;
 }
 .content h1 {
   font: 700 clamp(2rem, 11.65vw, 3.45rem)/1.03 AHInter, system-ui, sans-serif;

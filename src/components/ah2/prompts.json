@@ -1,0 +1,866 @@
+[
+  {
+    "id": "rv3-01-01",
+    "group": "NSUT",
+    "emoji": "☕",
+    "text": "An NSUT green flag"
+  },
+  {
+    "id": "rv3-01-02",
+    "group": "NSUT",
+    "emoji": "🏓",
+    "text": "My ₹100 date at NSUT"
+  },
+  {
+    "id": "rv3-01-03",
+    "group": "NSUT",
+    "emoji": "🎤",
+    "text": "I’d skip the Moksha headliner for…"
+  },
+  {
+    "id": "rv3-01-04",
+    "group": "NSUT",
+    "emoji": "🎒",
+    "text": "Give me ten minutes to show you NSUT and we’re going to…"
+  },
+  {
+    "id": "rv3-01-05",
+    "group": "NSUT",
+    "emoji": "🌳",
+    "text": "My favourite spot on campus when Delhi finally cools down"
+  },
+  {
+    "id": "rv3-01-06",
+    "group": "NSUT",
+    "emoji": "📸",
+    "text": "The photo I want to recreate before we graduate"
+  },
+  {
+    "id": "rv3-01-07",
+    "group": "NSUT",
+    "emoji": "🎓",
+    "text": "One thing I’d tell you on your first day at NSUT"
+  },
+  {
+    "id": "rv3-01-08",
+    "group": "NSUT",
+    "emoji": "🕓",
+    "text": "If our last class ends early, let’s…"
+  },
+  {
+    "id": "rv3-01-09",
+    "group": "NSUT",
+    "emoji": "🗺️",
+    "text": "A place on campus I still need directions to"
+  },
+  {
+    "id": "rv3-01-10",
+    "group": "NSUT",
+    "emoji": "🪑",
+    "text": "I’d save you a seat at…"
+  },
+  {
+    "id": "rv3-01-11",
+    "group": "NSUT",
+    "emoji": "🥟",
+    "text": "The NSUT food opinion I’m prepared to defend"
+  },
+  {
+    "id": "rv3-01-12",
+    "group": "NSUT",
+    "emoji": "🤝",
+    "text": "The easiest way to spot me at a college fest"
+  },
+  {
+    "id": "rv3-02-01",
+    "group": "Metro",
+    "emoji": "🚇",
+    "text": "I’ll know it’s a date if…"
+  },
+  {
+    "id": "rv3-02-02",
+    "group": "Metro",
+    "emoji": "🎧",
+    "text": "Our Dwarka Mor to Rajiv Chowk soundtrack starts with…"
+  },
+  {
+    "id": "rv3-02-03",
+    "group": "Metro",
+    "emoji": "🪟",
+    "text": "A window seat, a good playlist and…"
+  },
+  {
+    "id": "rv3-02-04",
+    "group": "Metro",
+    "emoji": "🚉",
+    "text": "The station I’d travel across Delhi for"
+  },
+  {
+    "id": "rv3-02-05",
+    "group": "Metro",
+    "emoji": "🗣️",
+    "text": "The conversation that would make me miss my stop"
+  },
+  {
+    "id": "rv3-02-06",
+    "group": "Metro",
+    "emoji": "🛺",
+    "text": "Four of us, one e-rickshaw and a story about…"
+  },
+  {
+    "id": "rv3-02-07",
+    "group": "Metro",
+    "emoji": "🟦",
+    "text": "My Blue Line survival kit"
+  },
+  {
+    "id": "rv3-02-08",
+    "group": "Metro",
+    "emoji": "🥐",
+    "text": "If we take an earlier metro, we’ll have time for…"
+  },
+  {
+    "id": "rv3-02-09",
+    "group": "Metro",
+    "emoji": "🧭",
+    "text": "I’m getting off one stop early for…"
+  },
+  {
+    "id": "rv3-02-10",
+    "group": "Metro",
+    "emoji": "💺",
+    "text": "You can have the last seat if…"
+  },
+  {
+    "id": "rv3-02-11",
+    "group": "Metro",
+    "emoji": "🌧️",
+    "text": "It’s raining outside Dwarka Mor. Our next move?"
+  },
+  {
+    "id": "rv3-02-12",
+    "group": "Metro",
+    "emoji": "🗓️",
+    "text": "My perfect day out using only the metro"
+  },
+  {
+    "id": "rv3-03-01",
+    "group": "Chai & food",
+    "emoji": "🫖",
+    "text": "How to order my chai without asking me"
+  },
+  {
+    "id": "rv3-03-02",
+    "group": "Chai & food",
+    "emoji": "🥟",
+    "text": "The correct ratio of momos to chutney"
+  },
+  {
+    "id": "rv3-03-03",
+    "group": "Chai & food",
+    "emoji": "🍜",
+    "text": "The thing I add to Maggi that surprises people"
+  },
+  {
+    "id": "rv3-03-04",
+    "group": "Chai & food",
+    "emoji": "🧊",
+    "text": "My cold coffee order says this about me"
+  },
+  {
+    "id": "rv3-03-05",
+    "group": "Chai & food",
+    "emoji": "🍟",
+    "text": "If I say I don’t want fries, what I actually mean is…"
+  },
+  {
+    "id": "rv3-03-06",
+    "group": "Chai & food",
+    "emoji": "🥪",
+    "text": "A canteen combo everyone should try once"
+  },
+  {
+    "id": "rv3-03-07",
+    "group": "Chai & food",
+    "emoji": "🥘",
+    "text": "A taste of home I’d bring you in a dabba"
+  },
+  {
+    "id": "rv3-03-08",
+    "group": "Chai & food",
+    "emoji": "🍦",
+    "text": "Ice cream in December is…"
+  },
+  {
+    "id": "rv3-03-09",
+    "group": "Chai & food",
+    "emoji": "🌶️",
+    "text": "On a scale from dahi to red chutney, I’m…"
+  },
+  {
+    "id": "rv3-03-10",
+    "group": "Chai & food",
+    "emoji": "🍳",
+    "text": "The one dish I can cook without a tutorial"
+  },
+  {
+    "id": "rv3-03-11",
+    "group": "Chai & food",
+    "emoji": "🍕",
+    "text": "My non-negotiable at a group dinner"
+  },
+  {
+    "id": "rv3-03-12",
+    "group": "Chai & food",
+    "emoji": "🥤",
+    "text": "I owe you a treat if you can guess…"
+  },
+  {
+    "id": "rv3-04-01",
+    "group": "Class & labs",
+    "emoji": "🧪",
+    "text": "If we get paired up in the lab…"
+  },
+  {
+    "id": "rv3-04-02",
+    "group": "Class & labs",
+    "emoji": "⏰",
+    "text": "My plan for a cancelled 8 am…"
+  },
+  {
+    "id": "rv3-04-03",
+    "group": "Class & labs",
+    "emoji": "📚",
+    "text": "My toxic trait in the library"
+  },
+  {
+    "id": "rv3-04-04",
+    "group": "Class & labs",
+    "emoji": "🧑‍🏫",
+    "text": "The class I’d attend even without attendance"
+  },
+  {
+    "id": "rv3-04-05",
+    "group": "Class & labs",
+    "emoji": "🧫",
+    "text": "I could give a whole viva on…"
+  },
+  {
+    "id": "rv3-04-06",
+    "group": "Class & labs",
+    "emoji": "📄",
+    "text": "What the file named final_final2 actually contains"
+  },
+  {
+    "id": "rv3-04-07",
+    "group": "Class & labs",
+    "emoji": "🧮",
+    "text": "One thing my calculator has seen me through"
+  },
+  {
+    "id": "rv3-04-08",
+    "group": "Class & labs",
+    "emoji": "💻",
+    "text": "Give me a group project and I’m the one who…"
+  },
+  {
+    "id": "rv3-04-09",
+    "group": "Class & labs",
+    "emoji": "📝",
+    "text": "My most creative use of the last page of a notebook"
+  },
+  {
+    "id": "rv3-04-10",
+    "group": "Class & labs",
+    "emoji": "🔬",
+    "text": "An oddly romantic thing to say to a lab partner"
+  },
+  {
+    "id": "rv3-04-11",
+    "group": "Class & labs",
+    "emoji": "🕯️",
+    "text": "The night before an exam, you’ll find me…"
+  },
+  {
+    "id": "rv3-04-12",
+    "group": "Class & labs",
+    "emoji": "🖊️",
+    "text": "I’ll return your pen with a little note saying…"
+  },
+  {
+    "id": "rv3-05-01",
+    "group": "Music",
+    "emoji": "🎧",
+    "text": "The song I’d share one earbud for…"
+  },
+  {
+    "id": "rv3-05-02",
+    "group": "Music",
+    "emoji": "🎵",
+    "text": "The first track on our walk back from class"
+  },
+  {
+    "id": "rv3-05-03",
+    "group": "Music",
+    "emoji": "🎸",
+    "text": "Give me the aux for five minutes and…"
+  },
+  {
+    "id": "rv3-05-04",
+    "group": "Music",
+    "emoji": "🎤",
+    "text": "My karaoke confidence disappears at…"
+  },
+  {
+    "id": "rv3-05-05",
+    "group": "Music",
+    "emoji": "🎶",
+    "text": "A song I’ve played so much my roommate knows the intro"
+  },
+  {
+    "id": "rv3-05-06",
+    "group": "Music",
+    "emoji": "📻",
+    "text": "A very specific title for my current playlist"
+  },
+  {
+    "id": "rv3-05-07",
+    "group": "Music",
+    "emoji": "💿",
+    "text": "An album I wish I could hear again for the first time"
+  },
+  {
+    "id": "rv3-05-08",
+    "group": "Music",
+    "emoji": "🪩",
+    "text": "The song that gets me off the plastic chair at a wedding"
+  },
+  {
+    "id": "rv3-05-09",
+    "group": "Music",
+    "emoji": "🎹",
+    "text": "If our first meeting had background music…"
+  },
+  {
+    "id": "rv3-05-10",
+    "group": "Music",
+    "emoji": "🎙️",
+    "text": "The artist I’d queue up two hours early for"
+  },
+  {
+    "id": "rv3-05-11",
+    "group": "Music",
+    "emoji": "🥁",
+    "text": "Start a band with me. We’ll be called…"
+  },
+  {
+    "id": "rv3-05-12",
+    "group": "Music",
+    "emoji": "🔁",
+    "text": "The song I replay before I get to the gate"
+  },
+  {
+    "id": "rv3-06-01",
+    "group": "Sports & games",
+    "emoji": "🏓",
+    "text": "Loser buys chai. What are we playing?"
+  },
+  {
+    "id": "rv3-06-02",
+    "group": "Sports & games",
+    "emoji": "🏸",
+    "text": "Doubles partners or rivals? My case for…"
+  },
+  {
+    "id": "rv3-06-03",
+    "group": "Sports & games",
+    "emoji": "🏏",
+    "text": "My most controversial gully cricket rule"
+  },
+  {
+    "id": "rv3-06-04",
+    "group": "Sports & games",
+    "emoji": "⚽",
+    "text": "The match that made me lose my voice"
+  },
+  {
+    "id": "rv3-06-05",
+    "group": "Sports & games",
+    "emoji": "♟️",
+    "text": "I’m suspiciously competitive about…"
+  },
+  {
+    "id": "rv3-06-06",
+    "group": "Sports & games",
+    "emoji": "🎮",
+    "text": "My two-player game of choice"
+  },
+  {
+    "id": "rv3-06-07",
+    "group": "Sports & games",
+    "emoji": "🎲",
+    "text": "A board game I should probably apologise for"
+  },
+  {
+    "id": "rv3-06-08",
+    "group": "Sports & games",
+    "emoji": "🏀",
+    "text": "Coach me through one thing you’re good at and I’ll teach you…"
+  },
+  {
+    "id": "rv3-06-09",
+    "group": "Sports & games",
+    "emoji": "🥏",
+    "text": "The sport I’d try if nobody was watching"
+  },
+  {
+    "id": "rv3-06-10",
+    "group": "Sports & games",
+    "emoji": "🏆",
+    "text": "The most ridiculous trophy I’d actually win"
+  },
+  {
+    "id": "rv3-06-11",
+    "group": "Sports & games",
+    "emoji": "🃏",
+    "text": "Our friendship will survive UNO if…"
+  },
+  {
+    "id": "rv3-06-12",
+    "group": "Sports & games",
+    "emoji": "🚲",
+    "text": "My ideal Sunday morning starts with…"
+  },
+  {
+    "id": "rv3-07-01",
+    "group": "Books & films",
+    "emoji": "📖",
+    "text": "The book I’d lend you with a page marked"
+  },
+  {
+    "id": "rv3-07-02",
+    "group": "Books & films",
+    "emoji": "🎬",
+    "text": "A scene I’d love to recreate in Delhi"
+  },
+  {
+    "id": "rv3-07-03",
+    "group": "Books & films",
+    "emoji": "📚",
+    "text": "The fictional character I’d want as a lab partner"
+  },
+  {
+    "id": "rv3-07-04",
+    "group": "Books & films",
+    "emoji": "🍿",
+    "text": "My most rewatched comfort film"
+  },
+  {
+    "id": "rv3-07-05",
+    "group": "Books & films",
+    "emoji": "🎞️",
+    "text": "Pick a genre and I’ll plan a movie night"
+  },
+  {
+    "id": "rv3-07-06",
+    "group": "Books & films",
+    "emoji": "📕",
+    "text": "A book I bought for the cover and stayed for…"
+  },
+  {
+    "id": "rv3-07-07",
+    "group": "Books & films",
+    "emoji": "🎥",
+    "text": "If our campus had a sitcom, I’d play…"
+  },
+  {
+    "id": "rv3-07-08",
+    "group": "Books & films",
+    "emoji": "📝",
+    "text": "The title of my college memoir"
+  },
+  {
+    "id": "rv3-07-09",
+    "group": "Books & films",
+    "emoji": "🕵️",
+    "text": "A harmless campus mystery I’d like to solve"
+  },
+  {
+    "id": "rv3-07-10",
+    "group": "Books & films",
+    "emoji": "🎭",
+    "text": "A character I defend a little too passionately"
+  },
+  {
+    "id": "rv3-07-11",
+    "group": "Books & films",
+    "emoji": "📰",
+    "text": "I could spend an entire train ride reading about…"
+  },
+  {
+    "id": "rv3-07-12",
+    "group": "Books & films",
+    "emoji": "📽️",
+    "text": "Our short film has a budget of ₹50. The plot is…"
+  },
+  {
+    "id": "rv3-08-01",
+    "group": "Delhi",
+    "emoji": "🌇",
+    "text": "A Delhi sunset is better from…"
+  },
+  {
+    "id": "rv3-08-02",
+    "group": "Delhi",
+    "emoji": "🧣",
+    "text": "A winter date in Delhi needs exactly three things"
+  },
+  {
+    "id": "rv3-08-03",
+    "group": "Delhi",
+    "emoji": "📷",
+    "text": "The first thing I’d photograph on an Old Delhi walk"
+  },
+  {
+    "id": "rv3-08-04",
+    "group": "Delhi",
+    "emoji": "🏛️",
+    "text": "Give me one museum and a free afternoon…"
+  },
+  {
+    "id": "rv3-08-05",
+    "group": "Delhi",
+    "emoji": "🛍️",
+    "text": "The best thing I’ve found at a Delhi market"
+  },
+  {
+    "id": "rv3-08-06",
+    "group": "Delhi",
+    "emoji": "🌮",
+    "text": "My pitch for travelling an hour for one snack"
+  },
+  {
+    "id": "rv3-08-07",
+    "group": "Delhi",
+    "emoji": "🌿",
+    "text": "If I packed a picnic for Lodhi Garden, I’d bring…"
+  },
+  {
+    "id": "rv3-08-08",
+    "group": "Delhi",
+    "emoji": "🗺️",
+    "text": "A corner of Dwarka I’d show a friend from out of town"
+  },
+  {
+    "id": "rv3-08-09",
+    "group": "Delhi",
+    "emoji": "🎨",
+    "text": "The colour of Delhi in my camera roll"
+  },
+  {
+    "id": "rv3-08-10",
+    "group": "Delhi",
+    "emoji": "🔍",
+    "text": "My Sunday hunt at Daryaganj would be for…"
+  },
+  {
+    "id": "rv3-08-11",
+    "group": "Delhi",
+    "emoji": "☀️",
+    "text": "A Delhi summer date with a very strict AC requirement"
+  },
+  {
+    "id": "rv3-08-12",
+    "group": "Delhi",
+    "emoji": "🎡",
+    "text": "My plan for showing you my side of the city"
+  },
+  {
+    "id": "rv3-09-01",
+    "group": "Fests & societies",
+    "emoji": "🎟️",
+    "text": "At Moksha you’ll find me…"
+  },
+  {
+    "id": "rv3-09-02",
+    "group": "Fests & societies",
+    "emoji": "🪪",
+    "text": "The society I’d join purely for the people"
+  },
+  {
+    "id": "rv3-09-03",
+    "group": "Fests & societies",
+    "emoji": "🎪",
+    "text": "If I could run one stall at a college fest…"
+  },
+  {
+    "id": "rv3-09-04",
+    "group": "Fests & societies",
+    "emoji": "🎭",
+    "text": "The audition story I can finally laugh about"
+  },
+  {
+    "id": "rv3-09-05",
+    "group": "Fests & societies",
+    "emoji": "📣",
+    "text": "My opening line to get you to join my society"
+  },
+  {
+    "id": "rv3-09-06",
+    "group": "Fests & societies",
+    "emoji": "📸",
+    "text": "My usual role in a squad photo"
+  },
+  {
+    "id": "rv3-09-07",
+    "group": "Fests & societies",
+    "emoji": "🎤",
+    "text": "Give me 30 seconds on the main stage and…"
+  },
+  {
+    "id": "rv3-09-08",
+    "group": "Fests & societies",
+    "emoji": "🪩",
+    "text": "The unofficial after-party is really just…"
+  },
+  {
+    "id": "rv3-09-09",
+    "group": "Fests & societies",
+    "emoji": "🕺",
+    "text": "My one reliable dance move"
+  },
+  {
+    "id": "rv3-09-10",
+    "group": "Fests & societies",
+    "emoji": "🎨",
+    "text": "I’d start an NSUT society dedicated to…"
+  },
+  {
+    "id": "rv3-09-11",
+    "group": "Fests & societies",
+    "emoji": "🪄",
+    "text": "If we had the entire fest budget for one act…"
+  },
+  {
+    "id": "rv3-09-12",
+    "group": "Fests & societies",
+    "emoji": "🎫",
+    "text": "Two passes, one free evening. Who are we seeing?"
+  },
+  {
+    "id": "rv3-10-01",
+    "group": "Hostel & home",
+    "emoji": "🛏️",
+    "text": "The most borrowed thing in my room"
+  },
+  {
+    "id": "rv3-10-02",
+    "group": "Hostel & home",
+    "emoji": "🥡",
+    "text": "My flatmates know I’ve had a good day when…"
+  },
+  {
+    "id": "rv3-10-03",
+    "group": "Hostel & home",
+    "emoji": "🪴",
+    "text": "A little thing that makes a hostel room feel like home"
+  },
+  {
+    "id": "rv3-10-04",
+    "group": "Hostel & home",
+    "emoji": "🌙",
+    "text": "My favourite 1 am conversation topic"
+  },
+  {
+    "id": "rv3-10-05",
+    "group": "Hostel & home",
+    "emoji": "🧦",
+    "text": "Something I packed for college and never used"
+  },
+  {
+    "id": "rv3-10-06",
+    "group": "Hostel & home",
+    "emoji": "🚌",
+    "text": "A day scholar habit I’ll take to my grave"
+  },
+  {
+    "id": "rv3-10-07",
+    "group": "Hostel & home",
+    "emoji": "📦",
+    "text": "My dream care package from home"
+  },
+  {
+    "id": "rv3-10-08",
+    "group": "Hostel & home",
+    "emoji": "🧹",
+    "text": "My roommate’s brutally honest review of me"
+  },
+  {
+    "id": "rv3-10-09",
+    "group": "Hostel & home",
+    "emoji": "🍵",
+    "text": "A tiny ritual that gets me through a long commute"
+  },
+  {
+    "id": "rv3-10-10",
+    "group": "Hostel & home",
+    "emoji": "📞",
+    "text": "The first person I call with good news"
+  },
+  {
+    "id": "rv3-10-11",
+    "group": "Hostel & home",
+    "emoji": "🛋️",
+    "text": "If you visited my hometown, our first stop would be…"
+  },
+  {
+    "id": "rv3-10-12",
+    "group": "Hostel & home",
+    "emoji": "🧺",
+    "text": "One life skill college taught me the hard way"
+  },
+  {
+    "id": "rv3-11-01",
+    "group": "First dates",
+    "emoji": "🗓️",
+    "text": "Let’s turn a free period into…"
+  },
+  {
+    "id": "rv3-11-02",
+    "group": "First dates",
+    "emoji": "🪙",
+    "text": "Our date budget is the change in your bag. We can still…"
+  },
+  {
+    "id": "rv3-11-03",
+    "group": "First dates",
+    "emoji": "🌱",
+    "text": "A small thing that makes me feel looked after"
+  },
+  {
+    "id": "rv3-11-04",
+    "group": "First dates",
+    "emoji": "📵",
+    "text": "I’d forget to check my phone if we were…"
+  },
+  {
+    "id": "rv3-11-05",
+    "group": "First dates",
+    "emoji": "🗣️",
+    "text": "Ask me about this and we’ll be here all afternoon"
+  },
+  {
+    "id": "rv3-11-06",
+    "group": "First dates",
+    "emoji": "🌦️",
+    "text": "Our outdoor plan got rained out. Plan B?"
+  },
+  {
+    "id": "rv3-11-07",
+    "group": "First dates",
+    "emoji": "🚶",
+    "text": "I’d happily take the long way back for…"
+  },
+  {
+    "id": "rv3-11-08",
+    "group": "First dates",
+    "emoji": "🧩",
+    "text": "A weirdly good sign on a first date"
+  },
+  {
+    "id": "rv3-11-09",
+    "group": "First dates",
+    "emoji": "💬",
+    "text": "The text I’d love to get after we meet"
+  },
+  {
+    "id": "rv3-11-10",
+    "group": "First dates",
+    "emoji": "🥐",
+    "text": "Brunch or a late walk? My argument for…"
+  },
+  {
+    "id": "rv3-11-11",
+    "group": "First dates",
+    "emoji": "🖼️",
+    "text": "A tiny souvenir I’d keep from our first date"
+  },
+  {
+    "id": "rv3-11-12",
+    "group": "First dates",
+    "emoji": "💡",
+    "text": "An oddly specific way to impress me"
+  },
+  {
+    "id": "rv3-12-01",
+    "group": "Hinglish",
+    "emoji": "☕",
+    "text": "Chai meri taraf se, bas tum…"
+  },
+  {
+    "id": "rv3-12-02",
+    "group": "Hinglish",
+    "emoji": "🛺",
+    "text": "Metro tak chhodne ka asli reason…"
+  },
+  {
+    "id": "rv3-12-03",
+    "group": "Hinglish",
+    "emoji": "📚",
+    "text": "Padhne aaye the, phir…"
+  },
+  {
+    "id": "rv3-12-04",
+    "group": "Hinglish",
+    "emoji": "🥟",
+    "text": "Momos ke liye kitni door jaana valid hai?"
+  },
+  {
+    "id": "rv3-12-05",
+    "group": "Hinglish",
+    "emoji": "🎧",
+    "text": "Ek gaana jo tumhe zaroor sunana hai…"
+  },
+  {
+    "id": "rv3-12-06",
+    "group": "Hinglish",
+    "emoji": "🧪",
+    "text": "Lab partner aisa ho jo…"
+  },
+  {
+    "id": "rv3-12-07",
+    "group": "Hinglish",
+    "emoji": "🫣",
+    "text": "Mere doston se meri ek bhi story mat poochna, especially…"
+  },
+  {
+    "id": "rv3-12-08",
+    "group": "Hinglish",
+    "emoji": "🗯️",
+    "text": "Mere group chat ka favourite dialogue"
+  },
+  {
+    "id": "rv3-12-09",
+    "group": "Hinglish",
+    "emoji": "🧋",
+    "text": "Canteen mein mera usual order guess karo"
+  },
+  {
+    "id": "rv3-12-10",
+    "group": "Hinglish",
+    "emoji": "⏳",
+    "text": "Mere “bas 5 minute” ka actual matlab…"
+  },
+  {
+    "id": "rv3-12-11",
+    "group": "Hinglish",
+    "emoji": "🎓",
+    "text": "Graduation se pehle ek baar toh…"
+  },
+  {
+    "id": "rv3-12-12",
+    "group": "Hinglish",
+    "emoji": "🎲",
+    "text": "Chalo ek deal karte hain. Tum ___, main ___."
+  }
+]

@@ -154,13 +154,13 @@ export function DatingView({client}:{client:Client}){
             <label className="check"><input type="checkbox" required/>I agree to share my three photos, captions, prompts, answers, profile reference and selected visible fields{d.shareIntro?", including my first name and interests":""} with eligible students in discovery. Matches can also see my dating name, interests, bio, songs and intention. Screenshots are possible.</label>
             <button className="action">{state.approved?"Resume discovery":"Request review"}</button>
           </form>}
-        </section>:card?<Discovery manage={()=>show("manage")} key={card.ref+card.revision} card={card} remaining={state.remaining}
+        </section>:card?<Discovery manage={()=>show("manage")} key={card.ref+card.revision} card={card} remaining={client.practice?state.remaining:-1}
           photos={[1,2,3].map(slot=>client.photo(slot,{ref:card.ref,revision:card.revision}))}
           decide={(op,extra)=>act(op,op==="pass"?"Passed until midnight IST.":op==="like"?"Like saved privately.":op==="block"?"Blocked.":(client.practice?"Test report only. Nothing was sent.":"Report saved for review."),
             {ref:card.ref,revision:card.revision,...extra})} reload={refresh}/>
         :<section className="fields rv-start"><h2>You’re all caught up.</h2>
           <p>No other approved profiles meet both sets of preferences right now.</p>
-          <p>{state.remaining} of 10 likes left today · Resets at midnight IST</p>
+          {client.practice&&<p>{state.remaining} of 10 likes left today · Resets at midnight IST</p>}
           <button className="rv-outline" onClick={refresh}>Refresh discovery</button>
         </section>}
         {!editing&&visible&&!manage&&!card&&<button className="rv-outline" onClick={()=>show("manage")}>Profile and preferences</button>}

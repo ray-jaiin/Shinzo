@@ -130,7 +130,7 @@ main:has(.wall)::-webkit-scrollbar{display:none}
 .wa-post .wa-score strong{color:inherit;font:inherit}
 .wa-brandRow {height:var(--brand-h);display:flex;align-items:center;padding:0 9px 0 18px;}
 /* Actual ink in the approved original WebP is x=18..214, y=12..49 on 264 × 70. */
-.wa-brand {width:142px;height:27px;margin-right:auto;flex:none;background:url("/ah-v1/afterhours.webp") -13px -8.7px / 191.27px auto no-repeat;}
+.wa-brand {width:142px;height:27px;margin-right:auto;flex:none;background:url("/ah2/brand/afterhours.svg") left center / contain no-repeat;}
 .wa-top button {display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;position:relative;background:none;box-shadow:none;padding:0;}
 .wa-brandRow button {width:46px;}
 .wa-unread {position:absolute;top:10px;right:11px;width:11px;height:11px;border-radius:50%;background:#f85c57;border:1.5px solid white;}

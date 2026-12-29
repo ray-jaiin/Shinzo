@@ -1,0 +1,100 @@
+.mk17 .bar17>img{width:136px!important}
+.mk17 .bar17>div>.sell17{background:var(--accent);color:#fff!important;border-radius:26px;min-height:35px;padding:6px 15px!important;margin:0 6px 0 5px}
+.mk17 .bar17 .ic17{min-width:45px}
+.mk17 .searchbar17{padding:8px 10px 11px 16px;gap:6px}
+.mk17 .search17{border-radius:15px;background:#f3f4f6}
+.mk17 .categories17{margin:0 14px 4px 16px;gap:2px}
+.mk17 .categories17>button{min-width:25px;color:var(--muted)}
+.mk17 .categories17 .rail17{flex:1}
+.mk17 .chip17{font-size:.875rem;padding:7px 13px;background:#f3f4f6}
+.mk17 .chip17[aria-pressed=true]{background:var(--ink)}
+.mk17 .heading17{min-height:48px}
+.mk17 .heading17 small,.mk17 .heading17 button{font-size:.85rem;font-weight:700;color:var(--muted)}
+.catalogue17{padding:0 17px 22px}
+.catalogue17>.hint17,.catalogue17>h3,.catalogue17>.ghost17{margin-block:20px}
+.grid17{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px;padding-block:2px 12px}
+.grid17 article{position:relative}
+.product17{display:block;width:100%;font-size:.9rem;text-align:left;font-weight:400;line-height:1.3}
+.tile17,.hero17,.tiny17,.large17,.placeholder17{position:relative;aspect-ratio:1;width:100%;border-radius:14px;overflow:hidden;background:#eff1f4;isolation:isolate;container-type:inline-size;display:grid;place-items:center}
+.tile17 img,.hero17 img,.tiny17 img,.large17 img,.sold17 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.product17 .spread17{margin:6px 0 1px;font-size:1.1rem}
+.product17 .spread17 b{letter-spacing:-.03em}
+.product17 .spread17 small{font-size:.77rem;white-space:nowrap}
+.product17>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bookmark17{min-width:44px;display:grid;place-items:center}
+.grid17 .bookmark17{position:absolute;top:0;right:0;z-index:1}
+.grid17 .bookmark17 svg{background:white;width:31px;height:31px;padding:5px;border-radius:50%;box-shadow:0 1px 4px #0001}
+.bookmark17[aria-pressed=true]{color:var(--accent)}
+.newbadge17{position:absolute;left:9px;top:8px;font-size:.75rem;font-weight:bold;padding:4px 12px;border-radius:22px;color:white;background:var(--accent)}
+.poster17{background:#142c69;color:white;position:absolute;inset:0;text-transform:uppercase;overflow:hidden;text-align:left;padding:7%;display:flex;flex-direction:column;justify-content:space-between;line-height:1.12}
+.poster17 b{font-size:8.3cqw;max-width:92%;letter-spacing:-.04em;max-height:24%;overflow:hidden}
+.poster17 b:first-child{max-width:77%}
+.mk17 .poster17 small{font-size:5cqw;white-space:nowrap;overflow:hidden;color:#d2e3ff}
+.poster17 svg{width:119%;margin:0 -10%;max-height:43%}
+.mk17 .tile17:has(.poster17){background:#142c69}
+.ah2 .mk17 .hero17,.mk17 .hero17{aspect-ratio:1.06;opacity:1!important;border-radius:18px;display:block;margin-bottom:18px}
+.mk17 .hero17:has(.poster17){background:var(--lite)}
+.hero17 .poster17{inset:7% 10%;border-radius:18px}
+.hero17 .poster17 b{font-size:6cqw}
+.hero17 .poster17 small{font-size:3.6cqw}
+.hero17>small{position:absolute;right:14px;bottom:13px;color:white;background:#121319bb;border-radius:30px;padding:5px 10px}
+.mk17 .detail17{padding:0 20px 18px}
+.item17 h1{font-size:1.88rem}
+.item17 h2{margin:8px 0 9px}
+.item17>p{margin-bottom:18px;white-space:pre-line}
+.item17>b{font-size:.91rem}
+.item17 .seller17{border-top:1px solid var(--line);padding:16px 0;margin-top:18px;display:flex;align-items:center;gap:10px}
+.seller17 svg{color:var(--accent)}
+.seller17 small,.mini17 small,.trader17 small,.room17 small{display:block;font-size:.83rem;font-weight:400}
+.seller17 i,.trader17 i,.room17 i{font-style:normal;display:grid;place-items:center;color:var(--accent);background:var(--lite);min-width:40px;height:40px;border-radius:50%;font-size:1.6rem}
+.label17{display:inline-flex;color:var(--accent);background:var(--lite);border-radius:20px;padding:6px 12px;font-size:.77rem}
+.mk17 .detail17+.foot17{border:0}
+.mk17 .detail17+.foot17 .primary17{flex:1.4}
+.mk17 .tiny17{width:64px;min-width:64px;aspect-ratio:1;border-radius:10px}
+.mk17 .tiny17[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.large17{margin-block:24px;border-radius:0}
+.large17 img{object-fit:contain}
+.mk17 .row17 .switch17{width:auto}
+.mk17 .alerttile17,.info17,.offer17,.reserved17{border-radius:17px;background:var(--lite);display:flex;flex-direction:column;padding:17px;gap:13px}
+.alerttile17 svg,.offer17 b{color:var(--accent)}
+.alerttile17 button{background:white;color:var(--accent);border-radius:24px;font-size:.89rem}
+.mk17 .inventory17{border-bottom:1px solid var(--line);padding-bottom:18px;display:flex;flex-direction:column;gap:13px}
+.inventory17 .tiny17{width:84px}
+.mk17 .mini17,.room17{display:flex;gap:12px;align-items:center;width:100%;text-align:left;line-height:1.4}
+.mk17>.mini17{border-block:1px solid var(--line);padding:10px 18px;flex:none}
+.mk17>.mini17 .tiny17{width:51px;min-width:51px}
+.mini17>span,.room17>span{display:flex;flex-direction:column;gap:3px;flex:1;font-size:.95rem}
+.room17{padding:11px 0;border-bottom:1px solid var(--line)}
+.room17>span>span{font-weight:400;font-size:.9rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.mk17 .bar17 .trader17{gap:10px;justify-content:flex-start;text-align:left}
+.mk17 .chat17>.hint17{margin-bottom:16px}
+.mk17 .offer17{margin:14px 0;font-size:.94rem}
+.mk17 .reserved17{color:#116b51;background:#e4f6ed;margin-block:16px}
+.mk17 .reserved17 p{color:var(--ink)}
+.mk17 .info17{margin:16px 0;background:#f4f5f7}
+.tradeactions17{display:flex;align-items:center;padding:6px 16px;gap:7px;font-size:.9rem}
+.tradeactions17 button{flex:1;min-height:43px!important;padding:7px!important}
+.tradeactions17 .cta17{flex:1.3}
+.mk17 .money17{font-size:1.7rem;font-weight:700}
+.mk17 .sold17{position:relative;height:230px;background:var(--lite);border-radius:20px;overflow:hidden;container-type:inline-size}
+.mk17 .sold17 img,.mk17 .sold17 .poster17{width:52%;height:84%;inset:8% 24%;transform:rotate(-8deg);border:5px solid white;border-radius:18px}
+.mk17 .sold17 b:last-child{position:absolute;bottom:18%;right:10%;transform:rotate(7deg);background:#116b51;color:white;padding:10px 20px;border-radius:13px}
+.mk17 .timeline17 li{margin:18px 10px}
+.timeline17 li:before{content:"●";color:var(--accent);margin-right:18px}
+@media(max-width:363px){.mk17 .bar17>img{width:119px!important}.mk17 .bar17 .ic17{min-width:40px}.mk17 .bar17>div>.sell17{margin:0;padding-inline:11px!important}.mk17 .chip17{padding:6px 10px}.mk17 .grid17{column-gap:11px}.mk17 .catalogue17{padding-inline:14px}.mk17 .detail17{padding-inline:15px}.mk17 .foot17 button{font-size:.925rem}}
+
+.mk17 .offer17 b,.mk17 .reserved17 b,.mk17 .seller17 b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mk17 .seller17 b svg,.mk17 .offer17 b svg{display:inline;flex:none}
+.mk17 .offer17,.mk17 .reserved17{gap:7px}
+.mk17 .tradeactions17{flex:none}
+.mk17 .tiny17 .poster17 small{font-size:5cqw}
+.mk17 .mini17 .tiny17{flex-shrink:0}
+.mk17 .item17 .hint17{margin-top:12px}
+.mk17 .poster17 small{letter-spacing:.025em}
+.mk17 .bar17>.bookmark17{min-height:44px}
+.mk17 .grid17 .bookmark17{min-height:44px}
+.mk17 .category17 button{min-height:44px}
+
+.mk17 .catalogue17{contain:layout paint;isolation:isolate}
+.mk17 .grid17 article{contain:layout style}
+.mk17 .tile17{contain:layout paint inline-size}

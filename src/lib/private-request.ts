@@ -21,11 +21,14 @@ export async function requestJSON(url:string, options:RequestInit={}, ms=15000) 
 // access independently. One consumer can claim it for this navigation only.
 const targets=new Map([
   ["/events","/api/scene"],["/wall","/api/wall"],
-  ["/account","/api/profile"],["/dating","/api/rendezvous"]
+  ["/market","/api/market"],["/account","/api/profile"],["/dating","/api/rendezvous"]
 ]);
 type Flight={path:string;url:string;controller:AbortController;until:number;
   timer:ReturnType<typeof setTimeout>;result:Promise<Response>};
 let flight:Flight|undefined;
+let filteredMarket=false
+export function marketCategorySelected(filtered:boolean){filteredMarket=filtered}
+
 export function cancelTabRead(){
   if(!flight)return;
   const old=flight;
@@ -33,10 +36,10 @@ export function cancelTabRead(){
   clearTimeout(old.timer);
   old.controller.abort();
 }
-export function startTabRead(path:string){
+export function startTabRead(path:string,v3=false){
   cancelTabRead();
-  const url=targets.get(path);
-  if(!url||document.hidden||location.pathname===path)return;
+  const url=v3&&path==="/dating"?"/api/rv3":targets.get(path);
+  if(!url||document.hidden||location.pathname===path||(path==="/market"&&filteredMarket))return;
   const controller=new AbortController();
   const result=fetch(url,{signal:controller.signal,cache:"no-store",mode:"same-origin",credentials:"same-origin",
    referrerPolicy:"origin",redirect:"error"});

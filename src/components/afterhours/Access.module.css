@@ -21,7 +21,7 @@
   color:white;
 }
 .brand {position:absolute; width:160px; height:30px; left:50%; top:calc(var(--top) + 14px);
-  transform:translateX(-50%); background:url('/ah-v1/afterhours-white.png') center / contain no-repeat;}
+  transform:translateX(-50%); background:url('/ah2/brand/afterhours-white.svg') center / contain no-repeat;}
 .back {display:grid; place-items:center; width:46px; height:46px; color:white;
   position:absolute; top:calc(var(--top) + 6px); left:max(10px,env(safe-area-inset-left,0px));}
 .form {
@@ -76,3 +76,5 @@
 .copy span{display:inline-block;max-width:100%}
 .form h1{position:relative;top:2px}
 .email span{padding-inline:clamp(10px,5.12vw,20px)}
+.form[aria-busy="true"] .go svg{display:none}
+.form[aria-busy="true"] .go:after{content:"";width:25px;height:22px;position:absolute;right:20px;background:url("/ah2/brand/symbol-white.svg") center / contain no-repeat}

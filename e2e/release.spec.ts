@@ -8,8 +8,8 @@ test("home screen manifest, icons and responsive installation help",async({page,
   const manifest=await (await request.get("/manifest.webmanifest")).json();
   expect(manifest.start_url).toBe("/?launch=1");
   expect(manifest.display).toBe("standalone");
-  expect(manifest.icons.map((i:{sizes:string})=>i.sizes)).toEqual(["192x192","512x512","512x512"]);
-  for(const icon of [...manifest.icons,{src:"/afterhours-apple.png",sizes:"180x180"}]){
+  expect(manifest.icons.map((i:{sizes:string})=>i.sizes)).toEqual(["192x192","192x192","512x512","512x512"]);
+  for(const icon of [...manifest.icons,{src:"/ah2/brand/icon-180.png",sizes:"180x180"}]){
     const response=await request.get(icon.src);
     expect(response.ok()).toBe(true);
     const image=await sharp(await response.body()).metadata();

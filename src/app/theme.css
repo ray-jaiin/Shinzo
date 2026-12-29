@@ -23,7 +23,7 @@ small,.notice,.eyebrow{font-size:13px;color:var(--muted)}
 .masthead{min-height:54px;justify-content:space-between;gap:6px;padding:env(safe-area-inset-top) var(--g) 0}
 .wordmark{min-height:44px}
 .brand{white-space:nowrap;gap:7px;font:850 19px/1 "DM Sans",sans-serif;letter-spacing:-.035em;color:var(--ink)}
-.brand-mark{width:30px;height:26px;background:url("/loop.svg") center/contain no-repeat}
+.brand-mark{width:30px;height:26px;background:url("/ah2/brand/symbol.svg") center/contain no-repeat}
 .closed{gap:5px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.25}
 main{min-width:0;overflow:auto;overscroll-behavior:contain;scroll-padding:12px;overflow-wrap:anywhere}
 .content{padding-bottom:24px}

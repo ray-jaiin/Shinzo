@@ -1,6 +1,7 @@
-// Carry only the two supported share link formats across sign-in.
+// Only approved destinations and typed share links survive sign-in.
 export function destination(value:unknown):string {
-  return typeof value==="string" && /^\/(?:wall\?post|events\?event)=[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value) ? value : "";
+  if(value==="/market"||value==="/dating")return value;
+  return typeof value==="string" && /^\/(?:wall\?post|events\?event|market\?item)=[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value) ? value : "";
 }
 export function withDestination(path:string, next:string) {
   return destination(next) ? path+(path.includes("?")?"&":"?")+"next="+encodeURIComponent(next) : path;
@@ -8,7 +9,7 @@ export function withDestination(path:string, next:string) {
 
 // Only app-generated page paths belong to the shell. No arbitrary URLs,
 // APIs, development previews, downloads, or unvalidated notification links.
-const pages=new Set(["/","/dating","/events","/wall","/profile","/account","/access",
+const pages=new Set(["/","/dating","/events","/wall","/market","/profile","/account","/access",
   "/activity","/activity?view=help","/admin","/admin?view=campus","/account?entry=login"]);
 
 export function campusPath(path:string):boolean {

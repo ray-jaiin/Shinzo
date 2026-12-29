@@ -7,11 +7,18 @@ import {campusPath} from "@/lib/destination";
 import {FeedProvider} from "./feed-return";
 import {RouteContext,type OpenPage} from "./route-context";
 
-export function AppShell({children,accountShortcut}:{children:ReactNode;accountShortcut:boolean}){
+export function AppShell({children,accountShortcut,features}:{children:ReactNode;accountShortcut:boolean;features?:{market:boolean;dating:boolean}}){
   const router=useRouter();
   const pathname=usePathname();
   const [pending,start]=useTransition();
   const [intent,setIntent]=useState("");
+  const [tapped,tap]=useState("")
+  useEffect(()=>{
+    if(!tapped)return
+    if(tapped===pathname){tap("");return}
+    const id=setTimeout(()=>tap(""),2200)
+    return()=>clearTimeout(id)
+  },[tapped,pathname])
   const [retry,setRetry]=useState<{path:string;replace:boolean}>();
   useEffect(()=>{setRetry(undefined)},[pathname]);
 
@@ -34,11 +41,12 @@ export function AppShell({children,accountShortcut}:{children:ReactNode;accountS
     }
     setRetry(undefined);
     if(accountShortcut&&path==="/profile")path="/account";
-    if(accountShortcut&&["/dating","/events","/wall","/account"].includes(location.pathname)&&
-       !location.search&&document.querySelector("main .member-card,main .wall,main .scene,main .rv")){
-      startTabRead(path);
+    if(accountShortcut&&["/dating","/events","/wall","/market","/account"].includes(location.pathname)&&
+       !location.search&&document.querySelector("main .member-card,main .wall,main .scene,main .rv,main .ah2")){
+      startTabRead(path,features?.dating);
     }
     const destination=path.split("?")[0];
+    tap(destination)
     setIntent(destination==="/account"?"/profile":destination);
     start(()=>{
       if(path===location.pathname+location.search){
@@ -47,7 +55,7 @@ export function AppShell({children,accountShortcut}:{children:ReactNode;accountS
       }else if(replace)router.replace(path);
       else router.push(path);
     });
-  },[router,accountShortcut]);
+  },[router,accountShortcut,features]);
 
   // Keep ordinary taps inside this document, including links in the
   // notification portal. Keep real hrefs, modified clicks and native fallback.
@@ -63,8 +71,9 @@ export function AppShell({children,accountShortcut}:{children:ReactNode;accountS
   }
   return <RouteContext.Provider value={open}>
     <FeedProvider reset={pathname==="/access"}>
-    <div className="shell" onClick={follow} data-routing={pending?"pending":"ready"} data-intent={pending?intent:undefined}>
+    <div className="shell" data-market={features?.market||undefined} onClick={follow} data-routing={pending?"pending":"ready"} data-intent={tapped?(tapped==="/account"?"/profile":tapped):pending?intent:undefined}>
       {children}
+      {pending&&<span className="route-status17" role="status">Loading section…</span>}
       {retry&&<div className="route-retry" role="alert">
         <span>You’re offline. Reconnect to open this page.</span>
         <button onClick={()=>open(retry.path,retry.replace)}>Retry</button>
@@ -119,7 +128,7 @@ export function PilotInfo(){
         <button aria-label="Close app details" onClick={()=>dialog.current?.close()}><X size={20}/></button>
       </header>
       <dl>
-        <div><dt>Release</dt><dd>M16.1</dd></div>
+        <div><dt>Release</dt><dd>M17</dd></div>
         <div><dt>Opened in</dt><dd>{android?"Android pilot":installed?"Home Screen":"Browser"}</dd></div>
         <div><dt>Page changes since load</dt><dd>{changes}</dd></div>
       </dl>
