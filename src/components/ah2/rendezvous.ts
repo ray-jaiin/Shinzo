@@ -1,10 +1,10 @@
 // Pure reference helpers. Apply privacy projections on the server before JSON, RSC, push or event delivery.
-export type Prompt = Readonly<{id:string; emoji:string; group:string; text:string}>
+export type Prompt = Readonly<{id:string; emoji?:string; group:string; text:string}>
 export type Answer = {promptId:string; answer:string}
 export type PromptSnapshot = Pick<Prompt,'emoji'|'text'> & {answer:string}
 const indexText=(s:string)=>s.toLowerCase().replace(/[’']/gu,'').replace(/\uFE0F/gu,'').trim()
 export function makeIndex(list:readonly Prompt[]){
-  const rows=list.map(p=>({p,key:indexText([p.emoji,p.group,p.text].join(' '))}))
+  const rows=list.map(p=>({p,key:indexText([p.group,p.text].join(' '))}))
   return (q='',group='',exclude:readonly string[]=[])=>{
     const terms=indexText(q).split(/\s+/u)
     return rows.filter(({p,key})=>(!group||group===p.group)&&!exclude.includes(p.id)&&
@@ -34,7 +34,7 @@ export function toAnonymousReply(r:PrivateReply){
   const t=r.target
   return {ref:r.replyRef,body:r.body,target:t.kind==='photo'
     ? {kind:t.kind,ownSlot:t.ownSlot}
-    : {kind:t.kind,emoji:t.prompt.emoji,text:t.prompt.text,answer:t.prompt.answer}}
+    : {kind:t.kind,text:t.prompt.text,answer:t.prompt.answer}}
 }
 // Only use on already-eligible, already-redacted candidates. Keep the same order within each group.
 export function preferShared<T extends {shared:boolean}>(eligible:readonly T[],enabled:boolean){

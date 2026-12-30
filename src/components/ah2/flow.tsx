@@ -115,6 +115,19 @@ export type Flow=ReturnType<typeof useFlow>
 export function Frame({f,children,full=false,kind=""}:{f:Flow;children:ReactNode;full?:boolean;kind?:string}){
  const frame=useRef<HTMLDivElement>(null)
  useEffect(()=>{
+  const node=frame.current,feed=node?.querySelector<HTMLElement>(".fold18"),bar=node?.querySelector<HTMLElement>(".bar17")
+  if(!feed||!bar||!node||f.page!=="home")return
+  let y=0
+  function scroll(){
+    const top=feed!.scrollTop
+    if(top<8||top<y-1||top>y+1&&top>32)node!.toggleAttribute("data-down",top>=8&&top>y)
+    y=top
+  }
+  const reveal=()=>node.removeAttribute("data-down")
+  feed.addEventListener("scroll",scroll,{passive:true});bar.addEventListener("focusin",reveal)
+  return()=>{feed.removeEventListener("scroll",scroll);bar.removeEventListener("focusin",reveal);reveal()}
+ })
+ useEffect(()=>{
   const vv=window.visualViewport
   const sync=()=>{if(frame.current&&vv&&vv.scale===1){
     frame.current.style.setProperty("--vh17",Math.min(innerHeight,vv.height)+"px")
@@ -126,7 +139,7 @@ export function Frame({f,children,full=false,kind=""}:{f:Flow;children:ReactNode
  return <div ref={frame} className={"ah2 "+(f.api==="/api/market"?"mk17":"rd17")+" "+kind+(full?" full17":"")} aria-busy={f.busy}>
   {f.busy&&<div className="progress17" aria-label="Working" role="progressbar"/>}
   {children}
-  {(f.error||f.notice)&&<div className="toast17" role={f.error?"alert":"status"}>{f.error||f.notice}<button aria-label="Dismiss" onClick={()=>{f.warn("");f.tell("")}}><X/></button></div>}
+  {(f.error||f.notice)&&<div className="toast17" role={f.error?"alert":"status"} data-started={f.notice==="✓ You’re in"||undefined}>{f.error||f.notice}<button aria-label="Dismiss" onClick={()=>{f.warn("");f.tell("")}}><X/></button></div>}
  </div>
 }
 export function Bar({back,title,children}:{back?:()=>void;title?:ReactNode;children?:ReactNode}){
@@ -208,15 +221,16 @@ export function Photos({f,images,change,limit,captions}:{f:Flow;images:string[];
   const reorder=(items:string[])=>{const v=items.slice();v.splice(to,0,v.splice(from,1)[0]);return v}
   change(reorder(images),captions&&reorder(captions))
  }
+ const [moving,choose]=useState(-1)
  const count=limit===3?3:Math.min(limit,images.length+1)
  return <>
   <div className={"photos17 "+(limit===3?"three17":"")}>
    {Array.from({length:count},(_,i)=>{
     const src=progress?.slot===i?progress.preview:images[i]?imageUrl(f.api,{asset:images[i]}):""
-    return <div key={i} className="photo17" data-photo={i} draggable={!!src} onDragStart={()=>drag.current=i} onDragOver={e=>e.preventDefault()} onDrop={()=>move(drag.current,i)}
+    return <div key={images[i]||i} className="photo17" data-moving={moving===i||undefined} onClick={e=>{if(progress||!src||!(e.target instanceof HTMLImageElement))return;if(moving>=0){move(moving,i);choose(-1)}else choose(i)}} data-photo={i} draggable={!!src} onDragStart={()=>drag.current=i} onDragOver={e=>e.preventDefault()} onDrop={()=>move(drag.current,i)}
      onTouchStart={()=>drag.current=i} onTouchEnd={e=>{const a=e.changedTouches[0],node=document.elementFromPoint(a.clientX,a.clientY)?.closest<HTMLElement>("[data-photo]");if(node&&Number(node.dataset.photo)!==i){e.preventDefault();move(i,Number(node.dataset.photo))}}}>
      {src&&<img alt={"Photo "+(i+1)} src={src}/>}
-     {!i&&src&&<small>{limit===3?"Lead":"Cover"}</small>}
+     {limit===3?<small>{i+1}</small>:!i&&src&&<small>Cover</small>}
      <label><Camera size={20}/>{!src&&"Add"}<input aria-label={"Choose photo "+(i+1)} type="file" disabled={!!progress||i>images.length} accept="image/webp,image/png,image/jpeg" onChange={e=>{const file=e.target.files?.[0];if(file)upload(file,i);e.target.value=""}}/></label>
      {src&&!progress&&<div>
       {i>0&&<IconButton name={"Move photo "+(i+1)+" earlier"} click={()=>move(i,i-1)}><ChevronLeft size={17}/></IconButton>}

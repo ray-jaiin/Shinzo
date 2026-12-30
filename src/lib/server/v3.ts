@@ -1,4 +1,5 @@
 import "server-only";
+import {features} from "@/shinzo/flags";
 import {after} from "next/server";
 import {createHash} from "node:crypto";
 import sharp from "sharp";
@@ -90,7 +91,10 @@ export function endpoint(area:"rv"|"market"){
    if(size>16384||mime!=="application/json")return fail("Invalid request.")
    let input
    try{input=parseV3(area,await req.json())}catch{return fail("Check the required fields, amounts and text. Leave out private details, codes and payment links.")}
-   const result=await run(input.op,input.p)
+   if(area==="market"&&["watch","toggle","unwatch","save","saved"].includes(input.op))return fail("This action is no longer available.",410)
+   if(area==="rv"&&["submit","activate"].includes(input.op)&&!features().activation)return fail("Activation is currently paused.",409)
+   if(area==="rv"&&input.op==="draft")return fail("Finish your profile to save it.",409)
+   const result=await run(input.op,area==="rv"&&input.op==="submit"?{...input.p,instant:true}:input.p)
    if(!result.error&&["delete","publish","submit","draft"].includes(input.op))retire()
    return output(result)
   }catch{return fail("Service unavailable. Check your connection and try again.",503)}

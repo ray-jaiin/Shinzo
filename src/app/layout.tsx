@@ -1,3 +1,4 @@
+import {features} from "@/shinzo/flags"
 import {rollout} from "@/lib/server/rollout";
 import { headers } from "next/headers";
 import { connection } from "next/server";
@@ -8,14 +9,16 @@ import { LockKeyhole } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { OfflineSupport } from "@/components/install";
 import "./globals.css";
+import "../shinzo/shell.css";
+import "../shinzo/theme.css";
 
 export const viewport = { themeColor:"#ffffff", width: "device-width", initialScale: 1, viewportFit:"cover" as const, interactiveWidget:"resizes-content" as const };
 
 export const metadata = {
-  title: { default: "AfterHours · NSUT", template: "%s · AfterHours" },
-  icons: { icon: "/ah2/brand/symbol.svg", apple:"/ah2/brand/icon-180.png" },
-  applicationName:"AfterHours",
-  appleWebApp:{capable:true,title:"AfterHours",statusBarStyle:"default"},
+  title: { default: "Shinzo · NSUT", template: "%s · Shinzo" },
+  icons: { icon: "/shinzo/icon-32.png", apple:"/shinzo/icon-180.png" },
+  applicationName:"Shinzo", description:"Dates, plans & campus buzz.", openGraph:{title:"Shinzo · NSUT",description:"Open Shinzo to see this campus conversation."},
+  appleWebApp:{capable:true,title:"Shinzo",statusBarStyle:"default"},
   robots: { index: false, follow: false }
 };
 
@@ -26,15 +29,18 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const accountShortcut = !!config && (await headers()).get("host")===new URL(config.origin).host;
   return (
     <html lang="en">
-      <head><link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" /></head>
+      <head>
+        <link rel="manifest" href="/manifest.webmanifest"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+      </head>
       <body>
-        <AppShell accountShortcut={accountShortcut} features={config?rollout():undefined}>
+        <AppShell accountShortcut={accountShortcut} features={config?{...rollout(),...features()}:undefined}>
           <header className="masthead">
-            <a href="/" className="wordmark" aria-label="AfterHours home">
+            <a href="/" className="wordmark" aria-label="Shinzo home">
               <Brand />
             </a>
             <div className="account">
-              {config ? <PilotInfo/> : <span className="closed"><LockKeyhole aria-hidden size={15}/>Registration closed</span>}
+
 
             </div>
           </header>

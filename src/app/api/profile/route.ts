@@ -1,3 +1,4 @@
+import {nameSuggestion} from "@/shinzo/core"
 import { allowed, fail, member, reply } from "@/lib/server/session";
 import { emptyProfile, validateProfile } from "@/lib/validation";
 
@@ -29,7 +30,7 @@ async function handle(req: Request) {
   if (list.error) return fail("Programme settings unavailable.",503);
   const programmes=list.data.map(x=>x.name as string);
   if (record.error) return fail("Profile unavailable. Try again.",503);
-  return reply({profile:record.data ?? emptyProfile,programmes,year,
+  return reply({suggestion:!(record.data as unknown as typeof emptyProfile)?.complete?nameSuggestion(auth.verifiedEmail):"",profile:record.data ?? emptyProfile,programmes,year,
     photo:photos.data?.some(x=>x.name==="portrait.webp") ?? false, storageError:!!photos.error});
 }
 async function route(req: Request) {

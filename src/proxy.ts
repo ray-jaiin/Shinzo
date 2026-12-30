@@ -8,8 +8,8 @@ export async function proxy(req: NextRequest) {
   const config = settings();
   if (config?.origin.startsWith("https:") && !trustedHost(req.headers,config.origin))
     return new NextResponse("Use the approved pilot address.",{status:403,headers:{"Cache-Control":"private, no-store"}});
-  if (["/","/profile","/access"].includes(req.nextUrl.pathname)) return NextResponse.next();
-  if (!config && ["/dating","/events","/wall","/market"].includes(req.nextUrl.pathname)) return NextResponse.next();
+  if (["/profile","/access"].includes(req.nextUrl.pathname)) return NextResponse.next();
+  if (!config && ["/","/dating","/events","/wall","/market"].includes(req.nextUrl.pathname)) return NextResponse.next();
   if (!config || req.headers.get("host") !== new URL(config.origin).host)
     return NextResponse.redirect(new URL("/profile",req.url));
   let response = NextResponse.next({request:req});
@@ -27,7 +27,7 @@ export async function proxy(req: NextRequest) {
   // Refresh cookies only. Never authorise a request with a local session
   // value. Both section pages await sectionAccess (getUser + RLS + eligibility)
   // and every API and media request independently verifies membership.
-  const section=req.nextUrl.pathname==="/market"||req.nextUrl.pathname==="/dating";
+  const section=["/","/wall","/events","/account","/market","/dating"].includes(req.nextUrl.pathname);
   if(section)await db.auth.getSession();
   else await db.auth.getUser();
   response.headers.set("Cache-Control","private, no-store");

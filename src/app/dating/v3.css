@@ -1,7 +1,7 @@
 .rd17 .bar17>div{gap:4px}
 .rd17 .bar17:not(.back17){border-bottom:1px solid #fff}
 .rd17 .avatar17,.person17 img{width:34px;height:34px;border-radius:50%;object-fit:cover}
-.rd17 .cover17{background:linear-gradient(180deg,#0006,transparent 45%),url('/ah2/rendezvous-cover.webp') center 45%/cover;height:max(42%,calc(100% - 420px));padding:26px 22px 0}
+.rd17 .cover17{background:linear-gradient(180deg,#0006,transparent 45%),url('/shinzo/rendezvous-cover.webp') center 45%/cover;height:max(42%,calc(100% - 420px));padding:26px 22px 0}
 .rd17 .pitch17{background:white;border-radius:27px 27px 0 0;margin-top:-30px;position:relative;padding:24px 22px 8px}
 .pitch17 h1{font-size:clamp(2.35rem,10.6vw,2.75rem);width:max-content;position:relative}
 .pitch17 h1 span{color:var(--accent)}
@@ -74,7 +74,7 @@
 .rd17 .chat17 .paper17{margin-top:16px}
 .rd17 .portrait17 .ic17,.rd17 .answer17 .ic17{min-width:44px;min-height:44px}
 .rd17 .paper17 .line17{margin-top:5px}
-.rd17 .passing17{pointer-events:none;overflow:hidden}
+.rd17 .passing17{podm-sans-events:none;overflow:hidden}
 .rd17 .editor17 .line17>img{flex:none}
 .rd17 .pitch17 .cta17 svg{top:calc(50% - 12px)}
 

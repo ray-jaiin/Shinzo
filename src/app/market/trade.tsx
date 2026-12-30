@@ -16,7 +16,7 @@ export function Inbox({f}:{f:Flow}){
   {t.selling?<i>✦</i>:<div className="tiny17"><Photo l={t.listing} thumb/></div>}
   <span><b>{t.peer}{t.winner?" · Reserved":""}</b><small>{title(t.listing)}</small>
   <span className={t.unread?"accent17":""}>{t.listing.state==="sold"?"Sold · Chat closed":t.last||"Start a conversation"}</span></span>{t.unread&&<b className="accent17">●</b>}</button>
- return <><Bar back={f.back} title="Market chats"/><Tabs list={["Buying","Selling"]} value={tab} set={v=>{set(v);f.data.tab=v;delete f.data.ref}}/>
+ return <><Bar back={f.back} title="UniTrade chats"/><Tabs list={["Buying","Selling"]} value={tab} set={v=>{set(v);f.data.tab=v;delete f.data.ref}}/>
   {!rooms?<Loading f={f}/>:<div className="scroll17 pad17 stack17">
    {!list.length&&<p>No {tab.toLowerCase()} conversations yet.</p>}
    {tab==="Selling"?[...new Set(list.map(r=>r.listing.ref))].map(ref=>{

@@ -52,6 +52,18 @@ async function main(){
       return res.end(JSON.stringify({status:'ok',checkedAt:new Date().toISOString()}));
     }
     const code=check(req.headers,req.method);
+    // Only the exact installation resources — never proxy untrusted paths or query strings.
+    const install = code===401 && ["GET","HEAD"].includes(req.method) &&
+      ["/manifest.webmanifest",...["icon-32","icon-180","icon-192","icon-512","maskable-192","maskable-512","email-black","email-white"].map(x=>"/shinzo/"+x+".png")].includes(req.url);
+    if(install){
+      const fs=require("node:fs/promises"), path=require("node:path");
+      const json=req.url==="/manifest.webmanifest";
+      const bytes=await fs.readFile(path.join(__dirname,json?".next/server/app/manifest.webmanifest.body":"public"+req.url)).catch(()=>null);
+      res.setHeader("Content-Type",json?"application/manifest+json":"image/png");
+      res.setHeader("X-Content-Type-Options","nosniff");
+      res.writeHead(bytes?200:404);
+      return res.end(bytes||"");
+    }
     if(code!==200){
       if(code===401) res.setHeader('WWW-Authenticate','Basic realm="Private pilot"');
       if(req.url==='/api/auth' && req.method==='POST'){
@@ -83,9 +95,10 @@ async function main(){
       res.resume(); resolve(res.statusCode);
     }).on('error',reject);
   });
-  for(const path of ['/','/admin','/api/profile','/api/auth','/api/health?x','/campus.webp','/manifest.webmanifest','/_next/static/test'])
+  for(const path of ['/','/admin','/api/profile','/api/auth','/api/health?x','/campus.webp','/manifest.webmanifest?x','/_next/static/test','/shinzo/campus.webp','/shinzo/../api/auth'])
     assert.equal(await request(path),401);
   assert.equal(await request('/api/health'),200);
+  for (const path of ['/manifest.webmanifest','/shinzo/icon-180.png','/shinzo/icon-512.png'])assert.equal(await request(path),200);
   assert.equal(await request('/',{authorization:'Basic invalid'}),401);
   assert.equal(await request('/',{host:'other.example'}),403);
   assert.equal(await request('/',{'x-forwarded-proto':'http'}),403);
@@ -105,7 +118,7 @@ async function main(){
   assert.equal(verify({...headers,origin:'https://other.example'},'POST'),403);
   assert.equal(verify({...headers,origin:stage.AH_ORIGIN},'POST'),200);
   assert.equal(verify({...headers,authorization:''}),401);
-  console.log('31 private pilot checks passed');
+  console.log('36 private pilot checks passed');
   process.exit(0);
 }
 main().catch(()=>{console.error('Pilot startup or test failed. Check closed configuration and build.');process.exit(1)});

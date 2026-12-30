@@ -28,7 +28,7 @@ function profile(d:Bag,ready:boolean){
  const answers=d.answers.map((a:Bag)=>{
   const prompt=prompts.find(x=>x.id===a.id)||prompts.find(x=>x.text===a.id)
   const label=prompt?.text||choice(legacy,a.id)
-  return {v:3,id:prompt?.id||label,text:label,emoji:prompt?.emoji||"💬",answer:text(a.answer,150,ready)}
+  return {v:3,id:prompt?.id||label,text:label,answer:text(a.answer,150,ready)}
  })
  const name=text(d.name,50,ready),bio=text(d.bio,280,ready),v=d.visibility
  guard(!name.includes("@")&&!name.includes("\n"))

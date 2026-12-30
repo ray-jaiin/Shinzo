@@ -13,7 +13,7 @@ const display=(p:Data)=>[p.name||"NSUT student",p.age].filter(Boolean).join(", "
 const ordinal=(n:number)=>n+({1:"st",2:"nd",3:"rd"}[n]||"th")+" year"
 export function Quote({a,reply}:{a:Data;reply?:()=>void}){
  return <div className={"paper17"+(reply?" answer17":"")}>
-  <div><b>{a.text}</b><span aria-hidden>{a.emoji||"💬"}</span></div><p>{a.answer}</p>
+  <div><b>{a.text}</b></div><p>{a.answer}</p>
   {reply&&<IconButton name={"Reply to "+a.text} click={reply}><MessageCircle size={21}/></IconButton>}
  </div>
 }
@@ -124,11 +124,12 @@ function Inbox({f,own}:{f:Flow;own:Data}){
   {options&&<Safety f={f} subject={options} close={()=>menu(undefined)} reset={()=>{menu(undefined);f.refresh()}}/>}
  </>
 }
-export default function V3({scope}:{scope:string}){
+export default function V3({scope,initial=""}:{scope:string;initial?:string}){
  const place=usePosition("/api/rv3",scope)
  const f=useFlow("/api/rv3")
+ const jump=useRef(initial)
  const [state,set]=useState<Data>(),[compact,shrink]=useState(false),[safety,menu]=useState<Data>(),[reply,write]=useState("")
- const [haptic,vibrate]=useState(false),[pair,matched]=useState<Data>()
+ const [pair,matched]=useState<Data>()
  const lead=useRef<HTMLDivElement>(null),consumed=useRef(new Set<string>())
  const home=f.page==="home"
  useEffect(()=>{
@@ -141,7 +142,7 @@ export default function V3({scope}:{scope:string}){
   document.addEventListener("visibilitychange",check)
   return()=>{a.abort();document.removeEventListener("visibilitychange",check)}
  },[home,f.reload,f.read])
- useEffect(()=>{try{vibrate(localStorage.getItem("ah-haptic")==="yes")}catch{}},[])
+
  const p=state?.cards[0],own=state?.details,active=state?.active&&state.approved
  useLayoutEffect(()=>{
   if(!p||!home)return
@@ -154,20 +155,19 @@ export default function V3({scope}:{scope:string}){
   const image=new Image();image.fetchPriority="low";image.src=url(next)
   return()=>{image.removeAttribute("src")}
  },[home,state?.cards?.[1]?.ref])
+ useEffect(()=>{if(state&&jump.current){const target=jump.current;jump.current="";if(state.details)f.go(target,target==="edit"?{step:3}:{})}},[state])
  if(!state)return <Frame f={f}><Loading f={f}/></Frame>
  const create=(step=0)=>f.go("edit",{step})
- if(f.page==="edit")return <Frame f={f} full><Editor f={f} state={state} saved={v=>set({...state,...v})}/></Frame>
+ if(f.page==="edit")return <Frame f={f} full><Editor f={f} state={state} saved={()=>set(undefined)}/></Frame>
  if(f.page==="messages")return <Frame f={f}><Inbox f={f} own={own}/></Frame>
  if(f.page==="chat")return <Frame f={f} full><Conversation f={f} thread={f.data.thread}/></Frame>
  if(f.page==="mine")return <Frame f={f} full>
   <Bar back={f.back} title="My Rendezvous"><button onClick={()=>create()}>Edit</button></Bar>
   <div className="scroll17"><div className="pad17 stack17">
-   <Hint>{active?"Visible to compatible students":state.active?"Submitted for approval. Your profile stays private until approved.":"Your dating profile is hidden."}</Hint>
-   <button className="ghost17" onClick={()=>create(3)}>Preferences & visibility</button>
-   {state.draft&&<button className="ghost17" onClick={()=>create(state.draft.step||0)}>Resume draft</button>}
-   <Switch label="Vibrate on Like" on={haptic} change={v=>{vibrate(v);try{localStorage.setItem("ah-haptic",v?"yes":"no")}catch{}}}/>
-   {(state.active||state.approved)&&<button className="cta17" onClick={()=>f.write(state.active?"pause":"activate",{revision:state.revision,consent:true},f.reset)}>{state.active?"Pause Rendezvous":"Resume discovery"}</button>}
-  </div>{own&&<Profile p={{...own,programme:state.programme}}/>}</div>
+  </div>{own&&<Profile p={{...own,programme:state.programme}}/>}
+    <div className="pad17 stack17"><button className="row17" onClick={()=>create(3)}>Dating preferences <ChevronRight/></button>
+    {state.approved?<button className="ghost17" disabled={f.busy} onClick={()=>f.write(state.active?"pause":"activate",{revision:state.revision,consent:true},()=>{set(undefined);f.reset()})}>{state.active?"Pause Rendezvous":"Resume Rendezvous"}</button>:<button className="cta17" onClick={()=>create()}>Review and start</button>}
+    <small>Pausing hides you from discovery. Existing matches can still message you.</small></div></div>
  </Frame>
  const action=(op:string,extra:Data={})=>{
   if(f.busy||!p)return
@@ -209,26 +209,25 @@ export default function V3({scope}:{scope:string}){
   <div className="scroll17"><div className="cover17"><Logo white width={142}/></div><section className="pitch17">
    <h1>Rendezvous<span>.</span></h1><p>Meet someone from NSUT you might<br/> never run into between classes.</p>
    <div><LockKeyhole/>Your dating profile is separate.</div><div><Heart/>Likes stay private until you match.</div><div><MessageCircle/>Prompt replies start anonymous.</div>
-   <button className="cta17" onClick={()=>create(state.draft?.step||0)}>{state.draft?"Resume draft":"Create my profile"}<ArrowRight/></button>
+   <button className="cta17" onClick={()=>create()}>Create my profile<ArrowRight/></button>
    <button onClick={()=>history.length>1?history.back():location.replace("/wall")}>Maybe later</button>
   </section></div></Frame>
  const opts=()=>menu({ref:p.ref,revision:p.revision})
  return <Frame f={f}>
-  {compact&&p?<header className="bar17"><button className="person17" onClick={()=>lead.current?.scrollTo(0,0)}><img alt="" src={url(p)}/>{display(p)}</button><IconButton name="Profile options" click={opts}><Ellipsis/></IconButton></header>:
-   <Bar><IconButton name="Preferences" click={()=>create(3)}><SlidersHorizontal size={21}/></IconButton>
+  {<Bar><IconButton name="Preferences" click={()=>create(3)}><SlidersHorizontal size={21}/></IconButton>
     <IconButton name="Messages" dot={state.unread} click={()=>f.go("messages")}><MessagesSquare/></IconButton>
     <IconButton name="My dating profile" click={()=>f.go("mine")}>{own?.images?.[0]?<img className="avatar17" src={url(own)} alt=""/>:<UserRound/>}</IconButton>
    </Bar>}
-  <div className="scroll17" ref={lead} onScroll={e=>{place.top=e.currentTarget.scrollTop;const next=place.top>310;if(compact!==next)shrink(next)}}>
+  <div className="scroll17 fold18" ref={lead} onScroll={e=>{place.top=e.currentTarget.scrollTop;const next=place.top>310;if(compact!==next)shrink(next)}}>
   {p&&active?<Profile p={p} options={opts} reply={(kind,slot)=>{write("");f.go("reply",{profile:p,kind,slot})}}/>:
-   <div className="empty17"><Heart size={40}/><h2>{active?"You’re all caught up":state.active?"Your profile is in review":"Your profile is hidden"}</h2>
-    <p className="muted17">{active?"Check back for new profiles.":state.active?"Only you and your reviewer can see your profile.":"Review your details before returning to discovery."}</p>
+   <div className="empty17"><Heart size={40}/><h2>{active?"You’re all caught up":state.active?"Confirm your profile":"Your profile is hidden"}</h2>
+    <p className="muted17">{active?"Check back for new profiles.":state.active?"Review your details and choose Start Rendezvous.":"Review your details before returning to discovery."}</p>
     <button className="cta17" onClick={()=>f.go("mine")}>My profile <ChevronRight/></button>
     <button className="accent17" onClick={f.refresh}>Refresh</button></div>}
   </div>
   {p&&active&&<div className="foot17 decisions17">
    <button disabled={f.busy} className="ghost17" onClick={()=>action("pass")}><X size={21}/>Pass</button>
-   <button disabled={f.busy} className="cta17 primary17" onClick={e=>{play(e.currentTarget.querySelector("svg"),"like",haptic);action("like")}}><Heart size={21} fill="currentColor"/>Like</button>
+   <button disabled={f.busy} className="cta17 primary17" onClick={e=>{play(e.currentTarget.querySelector("svg"),"like");action("like")}}><Heart size={21} fill="currentColor"/>Like</button>
   </div>}
   {safety&&<Safety f={f} subject={safety} close={()=>menu(undefined)} reset={f.reset}/>}
  </Frame>

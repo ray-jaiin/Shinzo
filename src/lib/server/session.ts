@@ -38,11 +38,11 @@ export async function member(readOnly = false) {
   const s = settings();
   if (!s) return null;
   const db = await session(readOnly);
-  const { data: { user }, error } = await db.auth.getUser();
+  const [{data:{user},error},access]=await Promise.all([db.auth.getUser(),db.rpc("ah_eligible")]);
   if (error || !user?.email_confirmed_at || user.email?.toLowerCase() !== s.email) return null;
-  const access = await db.rpc("ah_eligible");
+
   if (access.error || access.data !== true) return null;
-  return { db, id: user.id };
+  return { db, id: user.id, verifiedEmail:user.email! };
 }
 
 export async function clearSession() {

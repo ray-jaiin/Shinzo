@@ -124,7 +124,7 @@ export default function Activity({client=call,help=false,test=false,onExit,admin
   {home&&info&&<div className="ac-help">
    <h2>Community guidelines</h2>
    <p>Be respectful. No threats, harassment, hate speech, spam or impersonation. Use your own photos and ask permission before sharing someone else’s.</p>
-   <p>Keep personal details and private conversations off public feeds. Report unsafe content from its menu. A report requests review. Blocking stops contact across AfterHours.</p>
+   <p>Keep personal details and private conversations off public feeds. Report unsafe content from its menu. A report requests review. Blocking stops contact across Shinzo.</p>
    <h2>Decisions and requests</h2>
    <p>Explain what happened and when. Leave out passwords, codes and other students’ private information.</p>
    <button className="action" onClick={()=>ask("appeal")}>Appeal a decision</button>

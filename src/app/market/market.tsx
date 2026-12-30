@@ -36,7 +36,7 @@ function Inventory({f}:{f:Flow}){
  const perform=(l:Data,op:string,extra:Data={})=>f.write(op,{ref:l.ref,rev:l.rev,...extra},()=>{
   menu(undefined);choose(undefined);f.tell(op==="vote"?"Vote submitted privately.":"Listing updated.");f.refresh()
  })
- return <><Bar back={f.back} title={review?"Campus review":"My listings"}>
+ return <><Bar back={f.back} title={review?"Moderation":"My listings"}>
   {!review&&<IconButton name="Sell another item" click={()=>f.go("sell")}><Plus/></IconButton>}</Bar>
   {!review&&<Tabs list={["Selling","Drafts","Sold"]} value={tab} set={v=>{set(v);f.data.tab=v}}/>}
   {!items?<Loading f={f}/>:<div className="scroll17 pad17 stack17">
@@ -58,12 +58,12 @@ function Inventory({f}:{f:Flow}){
    {!end&&<button className="ghost17" onClick={async()=>{
     try{const r=await f.read(review?"review":"mine",{cursor:data?.at(-1)?.ref});fill([...(data||[]),...r.items]);last(r.items.length<16)}catch(e:any){f.warn(e.message)}
    }}>Load more</button>}
-   {!review&&<button className="accent17" onClick={()=>f.go("rules")}>Market rules</button>}
+   {!review&&<button className="accent17" onClick={()=>f.go("rules")}>UniTrade rules</button>}
   </div>}
   {selected&&<Sheet title={review?"Cast your vote":title(selected)} close={()=>menu(undefined)} busy={f.busy} error={f.error}>
    {review?<><Hint>Votes are private. Two authorised reviewers must agree. One vote cannot remove or restore a listing.</Hint>
-    <div className="pair17"><button className="chip17" aria-pressed={keep===true} onClick={()=>{choose(true);pick("Meets Market rules")}}>Keep</button><button className="chip17" aria-pressed={keep===false} onClick={()=>{choose(false);pick(reasons[0])}}>Remove</button></div>
-    <label>Reason<select value={why} onChange={e=>pick(e.target.value)}>{(keep?["Meets Market rules"]:reasons).map(r=><option key={r}>{r}</option>)}</select></label>
+    <div className="pair17"><button className="chip17" aria-pressed={keep===true} onClick={()=>{choose(true);pick("Meets UniTrade rules")}}>Keep</button><button className="chip17" aria-pressed={keep===false} onClick={()=>{choose(false);pick(reasons[0])}}>Remove</button></div>
+    <label>Reason<select value={why} onChange={e=>pick(e.target.value)}>{(keep?["Meets UniTrade rules"]:reasons).map(r=><option key={r}>{r}</option>)}</select></label>
     <button className="cta17" disabled={keep===undefined} onClick={()=>perform(selected,"vote",{keep,reason:why})}>Submit vote</button></>:
     selected.state==="reserved"?<button onClick={()=>f.go("inbox",{tab:"Selling",ref:selected.ref})}>Manage reservation in chat</button>:<>
      {selected.state==="active"&&<button onClick={()=>perform(selected,"pause")}>Pause listing</button>}
@@ -79,25 +79,25 @@ function Status({f}:{f:Flow}){
  return <><Bar back={f.back} title="Listing status"/><div className="scroll17 pad17 stack17">
   <Mini l={l}/><h1>{removed?"Listing removed":"We’re checking this listing"}</h1>
   <p>{l.reason}.</p><p>Hidden from buyers. Your draft and photos are still here.</p>
-  <ol className="timeline17"><li>Listing submitted</li><li>Flagged for review</li><li>Campus review</li><li>{removed?"Removed by vote":"Decision pending"}</li></ol>
+  <ol className="timeline17"><li>Listing submitted</li><li>Flagged for review</li><li>Moderation</li><li>{removed?"Removed by vote":"Decision pending"}</li></ol>
   <Hint>Remove any private details and payment requests. An edited listing stays hidden until it passes review.</Hint>
   <button className="cta17" onClick={()=>f.go("sell",{l})}>Edit and resubmit</button>
   {removed&&<button className="accent17" onClick={()=>f.write("appeal",{ref:l.ref,rev:l.rev},()=>f.go("mine",{},true))}>Request another review</button>}
-  <button onClick={()=>f.go("rules")}>Read Market rules</button>
+  <button onClick={()=>f.go("rules")}>Read UniTrade rules</button>
  </div></>
 }
-export default function Market({initial,scope}:{initial:string;scope:string}){
+export default function UniTrade({initial,scope,panel}:{initial:string;scope:string;panel?:string}){
  const place=usePosition("/api/market",scope)
- const f=useFlow("/api/market",initial?{page:"detail",data:{ref:initial},offset:0}:{page:"home",data:{filters:{category:place.category},pages:place.pages},offset:place.top})
+ const f=useFlow("/api/market",panel?{page:panel,data:{},offset:0}:initial?{page:"detail",data:{ref:initial},offset:0}:{page:"home",data:{filters:{category:place.category},pages:place.pages},offset:place.top})
  const {page,data}=f
  return <Frame f={f} full={!["home","search","inbox","saved","mine"].includes(page)}>
   {page==="sell"?<Sell f={f}/>:page==="detail"?<Detail key={data.ref} f={f}/>:page==="inbox"?<Inbox f={f}/>:page==="chat"?<Trade key={data.thread} f={f}/>:
    page==="mine"||page==="review"?<Inventory key={page} f={f}/>:page==="report"?<Report f={f}/>:page==="status"?<Status f={f}/>:
-   page==="rules"?<><Bar back={f.back} title="Market rules"/><div className="scroll17 pad17 stack17"><Rules/><button className="cta17" onClick={f.back}>Got it</button></div></>:
+   page==="rules"?<><Bar back={f.back} title="UniTrade rules"/><div className="scroll17 pad17 stack17"><Rules/><button className="cta17" onClick={f.back}>Got it</button></div></>:
    page==="received"?<><Bar title="Report received"><IconButton name="Close" click={f.reset}><X/></IconButton></Bar><div className="scroll17 pad17 stack17 center17">
     <ShieldCheck size={68} className="accent17" style={{margin:"35px auto"}}/><h1>Report sent</h1>{data.block&&<p>You’ve blocked this member. Their listings and chats are hidden.</p>}
-    <Hint>Your report is private. Campus review receives the evidence you shared.</Hint>
-    <button className="cta17" onClick={f.reset}>Back to Market</button></div></>:
+    <Hint>Your report is private. Moderation receives the evidence you shared.</Hint>
+    <button className="cta17" onClick={f.reset}>Back to UniTrade</button></div></>:
    page==="sold"?<><Bar><IconButton name="Close" click={f.reset}><X/></IconButton></Bar><div className="scroll17 pad17 stack17 center17">
     <Animate motion="confirm" styleName="sold17"><Photo l={data.l}/><b>✓ Sold</b></Animate>
     <h1>Sold on campus.</h1><div className="info17"><p className="spread17">Sold to <b>{data.buyer}</b></p><p className="spread17">Agreed price <b>{money(data.price)}</b></p><p className="spread17">Payment <b>Direct</b></p></div>
