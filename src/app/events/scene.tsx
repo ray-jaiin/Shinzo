@@ -219,7 +219,7 @@ export function SceneView({client}:{client:SceneClient}){
    {e&&sheet.title==="Report"&&<form className="fields" onSubmit={ev=>{ev.preventDefault();void write({op:"report",ref:sheet.ref,reason:new FormData(ev.currentTarget).get("reason")},e,client.test?"Simulated report only.":"Report sent for review.")}}>
     <label>Reason<select name="reason" required>{reasons.map(r=><option key={r}>{r}</option>)}</select></label>
     <button className="action" disabled={busy}>Submit report</button></form>}
-   {e&&sheet.title==="Block"&&<><p>You’ll stop seeing each other across AfterHours. This also stops chat access.</p>
+   {e&&sheet.title==="Block"&&<><p>You’ll stop seeing each other across Shinzo. This also stops chat access.</p>
     <button disabled={busy} className="action" onClick={()=>write({op:"block",ref:sheet.ref},e,"Blocked in Scene.")}>Confirm block</button></>}
    {e&&sheet.title==="Cancel event"&&<><p>Cancel “{e.title}”? Responses will close permanently.</p>
     <button disabled={busy} className="action" onClick={()=>write({op:"cancel"},e,"Event cancelled.")}>Confirm cancellation</button></>}

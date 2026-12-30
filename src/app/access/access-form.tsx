@@ -1,6 +1,8 @@
 "use client";
 import { requestJSON } from "@/lib/private-request";
 import { withDestination } from "@/lib/destination";
+import {useRouter} from "next/navigation";
+import {Launch} from "@/shinzo/Launch";
 import { useState } from "react";
 import Access, {type Operation,type Result} from "@/components/afterhours/Access";
 
@@ -22,10 +24,9 @@ async function request(op:Operation):Promise<Result>{
   }
 }
 export default function AccessForm({next}:{next:string}) {
-  const [verified,finish]=useState(false);
+  const router=useRouter();const [verified,finish]=useState(false);
   const target=withDestination("/account?entry=login",next);
-  if(verified)return <section className="pilot-panel"><p role="status">NSUT email verified. Checking your profile…</p>
-    <a className="pilot-entry" href={target}>Continue</a></section>;
-  return <Access request={request} onVerified={()=>{finish(true);location.replace(target)}}
-    onBack={()=>location.replace("/")} digits={emailDigits} requireAdult resendSeconds={60}/>;
+  if(verified)return <div data-entry="boot"><Launch/></div>;
+  return <Access request={request} onVerified={()=>{finish(true);router.replace(target)}}
+    onBack={()=>router.replace("/")} digits={emailDigits} requireAdult resendSeconds={60}/>;
 }

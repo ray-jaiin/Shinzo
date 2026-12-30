@@ -165,7 +165,7 @@ export function WallView({client,scope="",practice}:{client:WallClient;scope?:st
   {thread?<header key="thread" className="w-title"><button aria-label="Back" onClick={()=>history.state?.wallDetail?history.back():home()}><ArrowLeft size={22}/></button><h1>Thread</h1></header>:
     <header key="feed" ref={bar} className="wa-top">
       <div className="wa-brandRow">
-       {client.test?<div className="wa-brand" role="img" aria-label="afterhours"/>:<a className="wordmark" href="/" aria-label="AfterHours home"><span className="wa-brand"/></a>}
+       {client.test?<div className="wa-brand" role="img" aria-label="afterhours"/>:<a className="wordmark" href="/" aria-label="Shinzo home"><span className="wa-brand"/></a>}
        {!client.test&&<button className="new17" aria-label="New post" title="Create post" onClick={()=>window.dispatchEvent(new Event("ah-wall-create"))}><span><Icon name="plus" size={20}/></span></button>}
        <button aria-label="Search Wall" onClick={()=>{search(place.query);show("Search Wall")}}><Icon name="search"/></button>
        {!client.test&&<CampusBell inline/>}
@@ -234,7 +234,7 @@ export function WallView({client,scope="",practice}:{client:WallClient;scope?:st
     <button className="action" disabled={busy}>Submit report</button>
    </form>}
    {sheet.title==="Delete"&&<><p>This will hide this {p.root?"reply":"post"} and its replies from the Wall.</p><button className="action" disabled={busy} onClick={()=>act({op:"delete",id:p.id})}>Confirm deletion</button></>}
-   {sheet.title==="Block"&&<><p>You and {p.name} will stop seeing each other’s posts and replies across AfterHours. This also stops chat access.</p><button className="action" disabled={busy} onClick={()=>act({op:"block",id:p.id})}>Confirm block</button></>}
+   {sheet.title==="Block"&&<><p>You and {p.name} will stop seeing each other’s posts and replies across Shinzo. This also stops chat access.</p><button className="action" disabled={busy} onClick={()=>act({op:"block",id:p.id})}>Confirm block</button></>}
   </Sheet>}
  </div>
 }

@@ -1,18 +1,18 @@
 @font-face {
   font-family: AHInter;
-  src: url('/ah-v1/inter-400.woff2') format('woff2');
+  src: url('/shinzo/dm-sans-400.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: AHInter;
-  src: url('/ah-v1/inter-700.woff2') format('woff2');
+  src: url('/shinzo/dm-sans-700.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }
 .screen {
   color-scheme: light;
-  --photo: url('/ah-v1/walk.webp');
+  --photo: url('/shinzo/walk.webp');
   --side: clamp(20px, 5.85vw, 32px);
   --fade: 46%;
   box-sizing: border-box;
@@ -37,7 +37,7 @@
 .brand, .content { width: min(100%, 430px); margin-inline: auto; }
 .brand {
   height: 2.125rem;
-  background: url('/ah2/brand/afterhours-white.svg') left center / 164px auto no-repeat;
+  background:none;
 }
 .content h1 {
   font: 700 clamp(2rem, 11.65vw, 3.45rem)/1.03 AHInter, system-ui, sans-serif;

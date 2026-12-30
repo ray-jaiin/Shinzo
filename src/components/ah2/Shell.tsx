@@ -1,38 +1,24 @@
-'use client'
-import {useId} from 'react'
-const ids=['dating','events','market','wall','profile']
+"use client"
+import {type CSSProperties} from "react"
 
-const sections=['Rendezvous','Scene','Market','Wall','Profile'] as const
-export type Section=typeof sections[number]
-const icons=[
-'M0 9C-19 -3 -7 -15 0 -6C7 -15 19 -3 0 9Z',
-'M-9 -5Q-9 -8 -6 -8H6Q9 -8 9 -5V7Q9 10 6 10H-6Q-9 10 -9 7ZM-5 -10V-6M5 -10V-6M-9 -2H9M-4 2H-3M2 2H3',
-'M-8 0V9H8V0M-3 9V3H2V9M-11 -3L-8 -10H8L11 -3ZM-11 -3Q-11 3 -5.5 0Q-3 3 0 0Q2.5 3 5.5 0Q11 3 11 -3',
-'M-10 -1L0 -10 10 -1V8Q10 10 8 10H3V3H-3V10H-8Q-10 10 -10 8Z',
-'M-8 9C-8 -1 8 -1 8 9M0 0A5 5 0 1 1 .01 0']
-export function Logo({white=false,width=142}:{white?:boolean;width?:number}){
-  return <img src={'/ah2/brand/afterhours'+(white?'-white':'')+'.svg'} alt="afterhours"
-    width="197" height="37" style={{display:'block',width,maxWidth:'100%',height:'auto',flexShrink:0}}/>
+const tabs=[
+ ["dating","Rendezvous","#0B6D64","M12 21C-6 10 4 -1 12 6C20 -1 30 10 12 21Z"],
+ ["events","Scene","#B84A0D","M4 5H20Q21 5 21 7V20Q21 21 20 21H4Q3 21 3 20V7Q3 5 4 5ZM7 3V7M17 3V7"],
+ ["wall","Wall","#283609","M2 11L12 2L22 11V21H15V14H9V21H2Z"],
+ ["market","UniTrade","#3057D6","M4 3H20L23 10Q20 14 17 10Q12 14 7 10Q4 14 1 10ZM4 12V21H20V12"],
+ ["profile","Profile","#7042BB","M12 12a4.6 4.6 0 1 0 0-9.2A4.6 4.6 0 1 0 12 12ZM4 21C4 11 20 11 20 21Z"]
+] as const
+export type Section=typeof tabs[number][1]
+export function Logo({white=false}:{white?:boolean;width?:number}){
+ return <span className={"sz-lockup"+(white?" inverse":"")}><img alt="" src="/shinzo/tile.svg" width={34} height={34}/><span><img alt="Shinzo" src={"/shinzo/word-"+(white?"white":"black")+".svg"} width={80} height={21}/><small aria-label="Netaji Subhas University of Technology">NSUT</small></span></span>
 }
 export function CampusNav({current}:{current:string}){
- const id="wall"+useId().replace(/[^a-z0-9]/gi,"")
- return <nav className="dock dock17" aria-label="Campus">
- {sections.map((name,i)=>{
-  const page=ids[i],on=current===page,paint=on&&i===3?'url(#'+id+')':'currentColor'
-  return <a href={'/'+page} key={page} aria-current={on?'page':undefined} onClick={e=>{
-    if(on&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&document.querySelector('.wa-feed,.ah2')){
-      e.preventDefault()
-      window.dispatchEvent(new Event('ah-'+page+'-top'))
-    }
-  }}>
-        <svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true">
-          {name==='Wall'&&<defs><linearGradient id={id} x1="18%" y1="0%" x2="76%" y2="100%">
-          <stop stopColor="#ff936c"/><stop offset="1" stopColor="#ec4476"/></linearGradient></defs>}
-          <path d={icons[i]} stroke={paint} strokeWidth={on?2.1:1.8} strokeLinecap="round" strokeLinejoin="round"
-            fill={on&&(i===0||i===3)?paint:'none'}/>
-        </svg>
-        <span>{name}</span>
-  </a>
- })}
- </nav>
+ return <nav className="dock sz-nav" aria-label="Campus">{tabs.map(([id,label,color,d])=>{
+  const on=current===id
+  return <a key={id} href={"/"+id} data-id={id} aria-current={on?"page":undefined} style={{"--active":color} as CSSProperties}
+   onClick={e=>{if(on&&!location.search&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();document.querySelector("main")?.scrollTo(0,0);window.dispatchEvent(new Event("ah-"+id+"-top"))}}}>
+   <svg aria-hidden viewBox="0 0 24 24" stroke="currentColor" fill={on?"currentColor":"none"} strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round"><path d={d}/>
+   {id==="events"&&<path d="M4 10H20M8 15H9M14 15H15" stroke={on?"white":"currentColor"}/>}
+   {id==="market"&&<path d="M10 21V16H14V21" fill={on?"white":"none"} stroke={on?"white":"currentColor"}/>}</svg>{label}</a>
+ })}</nav>
 }

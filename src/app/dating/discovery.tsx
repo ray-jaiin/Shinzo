@@ -21,7 +21,7 @@ export function Sheet({title,close,children}:{title:string;close:()=>void;childr
 
 export type SafetyAction="unmatch"|"block"|"report"|"clear";
 const warnings={
-  block:"You’ll stop seeing each other across AfterHours and both lose chat access.",
+  block:"You’ll stop seeing each other across Shinzo and both lose chat access.",
   report:"A reviewer can see your report and reason. You’ll stop seeing each other in Rendezvous.",
   unmatch:"Both of you will lose access to this match and conversation.",
   clear:"This removes messages from your view only. Your match keeps their copy."

@@ -23,7 +23,7 @@ export async function campus(options={}){
  `)
  const root=new URL('../supabase/migrations/',import.meta.url)
  for (const f of (await readdir(root)).sort()){
-  if(!f.endsWith('.sql')||options.legacy&&f.endsWith('_afterhours_v3.sql'))continue
+  if(!f.endsWith('.sql')||options.legacy&&(f.endsWith('_afterhours_v3.sql')||f.includes('_shinzo')))continue
   const sql=await readFile(new URL(f,root),'utf8')
   try {await db.exec(sql)}catch(e){throw Error(f+': '+e.message+' '+e.where+' '+sql.slice(+e.position-100,+e.position+50))}
  }

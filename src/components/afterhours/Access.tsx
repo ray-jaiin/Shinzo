@@ -1,4 +1,5 @@
 'use client'
+import {Logo} from '../ah2/Shell'
 
 import {useEffect, useRef, useState} from 'react'
 import type {FormEvent} from 'react'
@@ -151,7 +152,7 @@ export default function Access({request,onVerified,onBack,digits,requireAdult,
   const clock=Math.floor(wait/60)+':'+String(wait%60).padStart(2,'0')
   return <section data-entry="auth" ref={screen} className={face.scope+' '+s.access}>
     <div className={s.banner}>
-      <div className={s.brand} role="img" aria-label="afterhours"/>
+      <div className={s.brand}><Logo white/></div>
       <button className={s.back} type="button" aria-label={otp?'Edit email':'Back to welcome'}
         onClick={otp?edit:onBack} disabled={!!busy}><Arrow back/></button>
     </div>
@@ -159,11 +160,11 @@ export default function Access({request,onVerified,onBack,digits,requireAdult,
       <h1>{otp?'Check your inbox':'Your college email'}</h1>
       {otp ? <>
         <p className={s.copy}>Enter the {lengthText}code we sent to</p>
-        <div className={s.recipient}><strong>{sentTo}</strong><button type="button" disabled={!!busy} onClick={edit}>Edit</button></div>
+        <div className={s.recipient}><strong>{sentTo}</strong></div>
         <span className="sr-only" role="status">The newest email code expires after 10 minutes.</span>
         <label className={s.code}>
           {n && <span aria-hidden="true" className={s.boxes} style={{gridTemplateColumns:'repeat('+n+',minmax(0,1fr))'}}>
-            {Array.from({length:n},(_,i)=><span key={i} data-current={i===Math.min(n-1,code.length,cursor)}>{code[i]}</span>)}
+            {Array.from({length:n},(_,i)=><span key={i} data-current={i===Math.min(n-1,code.length,cursor)}>{code[i]?'•':''}</span>)}
           </span>}
           <input ref={input} type="text" inputMode="numeric" autoComplete="one-time-code" enterKeyHint="done"
             aria-label="Verification code" aria-describedby="ah-code-help" aria-invalid={!!problem}
@@ -175,7 +176,7 @@ export default function Access({request,onVerified,onBack,digits,requireAdult,
         <div className={s.help} id="ah-code-help">{wait ? 'Resend code in '+clock :
           <button type="button" onClick={()=>void run('send')} disabled={!!busy}>Resend code</button>}</div>
       </> : <>
-        <p className={s.copy}>Enter your NSUT email and we’ll send <span>you {n===8?'an':'a'} {lengthText}login code.</span></p>
+        <p className={s.copy}>We’ll send a sign-in code to your NSUT email.</p>
         <label className={s.email}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" stroke="currentColor" fill="none" strokeWidth="1.8">
             <rect x="1.6" y="4.3" width="20.8" height="15.4" rx="3"/><path d="m2 6 10 7 10-7"/>
@@ -194,8 +195,9 @@ export default function Access({request,onVerified,onBack,digits,requireAdult,
       {problem && <p role="alert" className={s.problem}>{problem}</p>}
       <div className={s.anchor}>
         <button type="submit" className={s.go} disabled={!!busy || (!otp && !!wait)}>
-          {busy==='send'?'Sending…':busy==='verify'?'Verifying…':otp?'Verify and continue':'Send code'}<Arrow/>
+          {busy==='send'?'Sending…':busy==='verify'?'Verifying…':otp?'Verify & continue':'Send code'}
         </button>
+        {otp&&<button type="button" style={{display:"block",margin:"10px auto",minHeight:44}} disabled={!!busy} onClick={edit}>Change email</button>}
       </div>
     </form>
   </section>

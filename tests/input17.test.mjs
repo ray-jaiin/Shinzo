@@ -14,16 +14,17 @@ new Function('require','exports',code)(path=>({'../discovery':discovery,'../rend
  '../../components/ah2/market':market,'../../components/ah2/prompts.json':prompts})[path],input)
 const token=crypto.randomUUID(),thread=crypto.randomUUID()
 const parse=(op,p,area='market')=>input.parseV3(area,{token,op,...p}).p
-test('All 144 canonical snapshots and emoji search, no caller-assigned text or identity',()=>{
+test('All 144 canonical snapshots and text search, no caller-assigned text or identity',()=>{
  assert.equal(new Set(prompts.map(p=>p.id)).size,144)
  const lookup=makeIndex(prompts)
+ assert.equal(new Set(prompts.map(a=>a.group)).size,6)
  const details={age:25,name:'Alex',gender:'Man',intent:'Dating',bio:'Hi',songs:[],interests:['Music','Books'],seeking:['Woman'],
   captions:['','',''],shared:false,shareIntro:false,images:[token,thread,crypto.randomUUID()],visibility:{studyYear:false,branch:false,age:false,height:false}}
  for(const [i,a] of prompts.entries()){
-  assert.ok(a.emoji&&lookup(a.emoji).includes(a))
+  assert.ok(!('emoji' in a)&&lookup(a.text).includes(a))
   const answers=[a,prompts[(i+1)%144]].map(({id})=>({id,text:'Caller text',emoji:'?',answer:'Good'}))
   const {details:d}=parse('submit',{details:{...details,answers}},'rv')
-  assert.deepEqual(d.answers[0],{v:3,id:a.id,text:a.text,emoji:a.emoji,answer:'Good'})
+  assert.deepEqual(d.answers[0],{v:3,id:a.id,text:a.text,answer:'Good'})
  }
  assert.equal(new Set(draw(prompts,[prompts[0].id],144)).size,143)
  assert.deepEqual(parse('send',{thread,text:'Hello',actor:token,seller:thread,moderator:true}),{token,thread,text:'Hello'})

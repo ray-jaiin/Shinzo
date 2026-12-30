@@ -1,19 +1,18 @@
-import {destination,withDestination} from "@/lib/destination";
-import { redirect } from "next/navigation";
-import { member } from "@/lib/server/session";
-import { settings } from "@/lib/server/settings";
-import Account from "./account";
-
-export const metadata = { title: "My profile" };
-export default async function PrivateAccount({searchParams}:{searchParams:Promise<{entry?:string;next?:string}>}) {
-  if (!settings()) redirect("/profile");
-  const q=await searchParams;
-  const next=destination(q.next);
-  const user = await member(true);
-  if (!user) redirect(withDestination("/access",next));
-  if (q.entry === "login") {
-    const {data} = await user.db.from("ah_profiles").select("complete").eq("user_id",user.id).maybeSingle();
-    if (data?.complete) redirect(next||"/wall");
-  }
-  return <Account next={next} />;
+import Dashboard from "@/shinzo/Profile"
+import {redirect} from "next/navigation"
+import {guard} from "@/shinzo/gate"
+import {viewScope,rollout} from "@/lib/server/rollout"
+import {features} from "@/shinzo/flags"
+import {destination} from "@/lib/destination"
+import Account from "./account"
+export const metadata={title:"Profile"}
+export default async function Page({searchParams}:{searchParams:Promise<Record<string,string|undefined>>}){
+ const q=await searchParams, path=destination(q.next)
+ const u=await guard(path,true)
+ if(!("id" in u))return u
+ const scope=await viewScope("account",u.id)
+ const flags=features()
+ if(q.entry==="login"&&u.complete)redirect(path||"/wall")
+ if(flags.identity)return <Dashboard key={scope+q.view} complete={u.complete} view={q.view} next={path} {...rollout()}/>
+ return <Account next={path}/>
 }

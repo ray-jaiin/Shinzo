@@ -4,19 +4,20 @@ import {usePathname,useRouter} from "next/navigation";
 import {LockKeyhole, X} from "lucide-react";
 import {startTabRead,cancelTabRead} from "@/lib/private-request";
 import {campusPath} from "@/lib/destination";
+import {Opening} from "@/shinzo/Opening"
 import {FeedProvider} from "./feed-return";
 import {RouteContext,type OpenPage} from "./route-context";
 
-export function AppShell({children,accountShortcut,features}:{children:ReactNode;accountShortcut:boolean;features?:{market:boolean;dating:boolean}}){
+export function AppShell({children,accountShortcut,features}:{children:ReactNode;accountShortcut:boolean;features?:{market:boolean;dating:boolean;scene:boolean;wall:boolean}}){
   const router=useRouter();
   const pathname=usePathname();
   const [pending,start]=useTransition();
   const [intent,setIntent]=useState("");
+  const [opening,preview]=useState("")
   const [tapped,tap]=useState("")
   useEffect(()=>{
     if(!tapped)return
-    if(tapped===pathname){tap("");return}
-    const id=setTimeout(()=>tap(""),2200)
+    const id=setTimeout(()=>tap(""),tapped===pathname?95:2200)
     return()=>clearTimeout(id)
   },[tapped,pathname])
   const [retry,setRetry]=useState<{path:string;replace:boolean}>();
@@ -41,9 +42,11 @@ export function AppShell({children,accountShortcut,features}:{children:ReactNode
     }
     setRetry(undefined);
     if(accountShortcut&&path==="/profile")path="/account";
+    preview("")
     if(accountShortcut&&["/dating","/events","/wall","/market","/account"].includes(location.pathname)&&
-       !location.search&&document.querySelector("main .member-card,main .wall,main .scene,main .rv,main .ah2")){
-      startTabRead(path,features?.dating);
+       !location.search&&document.querySelector("main .member-card,main .wall,main .scene,main .rv,main .ah2, main .sz[data-campus]")){
+      if((path==="/wall"&&features?.wall||path==="/events"&&features?.scene)&&path!==location.pathname)preview(path)
+      startTabRead(path,features?.dating,path==="/wall"?features?.wall:features?.scene);
     }
     const destination=path.split("?")[0];
     tap(destination)
@@ -73,6 +76,7 @@ export function AppShell({children,accountShortcut,features}:{children:ReactNode
     <FeedProvider reset={pathname==="/access"}>
     <div className="shell" data-market={features?.market||undefined} onClick={follow} data-routing={pending?"pending":"ready"} data-intent={tapped?(tapped==="/account"?"/profile":tapped):pending?intent:undefined}>
       {children}
+      {opening&&opening===tapped&&opening!==pathname&&<Opening path={opening}/>}
       {pending&&<span className="route-status17" role="status">Loading section…</span>}
       {retry&&<div className="route-retry" role="alert">
         <span>You’re offline. Reconnect to open this page.</span>

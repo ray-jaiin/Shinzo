@@ -36,9 +36,9 @@ export function cancelTabRead(){
   clearTimeout(old.timer);
   old.controller.abort();
 }
-export function startTabRead(path:string,v3=false){
+export function startTabRead(path:string,v3=false,shinzo=false){
   cancelTabRead();
-  const url=v3&&path==="/dating"?"/api/rv3":targets.get(path);
+  const url=shinzo&&path==="/events"?"/api/shinzo?area=scene":shinzo&&path==="/wall"?"/api/shinzo?area=wall":v3&&path==="/dating"?"/api/rv3":targets.get(path);
   if(!url||document.hidden||location.pathname===path||(path==="/market"&&filteredMarket))return;
   const controller=new AbortController();
   const result=fetch(url,{signal:controller.signal,cache:"no-store",mode:"same-origin",credentials:"same-origin",

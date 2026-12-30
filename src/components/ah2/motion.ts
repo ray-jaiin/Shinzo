@@ -19,9 +19,7 @@ export function play(el:Element|null,key:Motion,haptic=false){
   if(!el||typeof window==='undefined')return
   running.get(el)?.cancel()
   if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
-  if(haptic&&key==='like'){
-    try{window.navigator.vibrate?.(8)}catch{/* optional tactile feedback */}
-  }
+
   if(typeof el.animate!=='function')return
   const [duration,frames]=motions[key]
   const a=el.animate(frames,{duration,easing:'cubic-bezier(.2,.75,.26,1)'})
